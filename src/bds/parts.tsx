@@ -66,7 +66,9 @@ export const MediaView: React.FC<{media: Media; zoom?: boolean}> = ({media, zoom
     width: '100%',
     height: '100%',
     objectFit: 'cover',
+    objectPosition: media.focus ?? '50% 50%',
     transform: `scale(${scale})`,
+    transformOrigin: media.focus ?? '50% 50%',
   };
   if (media.kind === 'video') {
     return (
@@ -351,6 +353,26 @@ export const NameCard: React.FC<{data: LowerThird; top: number; series: Series}>
     </div>
   );
 };
+
+/** Dòng ghi nguồn ảnh (tác giả / giấy phép / "ảnh minh hoạ") */
+export const CreditTag: React.FC<{text?: string; style?: React.CSSProperties}> = ({text, style}) =>
+  text ? (
+    <div
+      style={{
+        position: 'absolute',
+        fontFamily: FONT,
+        fontSize: 20,
+        color: 'rgba(255,255,255,0.9)',
+        background: 'rgba(0,0,0,0.45)',
+        padding: '4px 12px',
+        borderRadius: 6,
+        maxWidth: 1000,
+        ...style,
+      }}
+    >
+      {text}
+    </div>
+  ) : null;
 
 export const Handle: React.FC = () => (
   <div

@@ -48,6 +48,12 @@ Mọi segment luôn có: nguồn góc trên trái · logo góc trên phải · h
 6. **Preview:** `npm run preview` → chọn composition `Bds-epXXX`
 7. **Render:** `npx remotion render src/index.ts Bds-epXXX outputs/bds/epXXX.mp4 --codec h264 --pixel-format yuv420p`
 
+### Ảnh & nguồn ảnh
+- Mỗi media có thể thêm `credit` (dòng nhỏ trên ảnh) và `focus` (vùng lấy nét khi ảnh bị cắt, vd `'80% 35%'`).
+- Ảnh Wikimedia Commons (CC BY / CC BY-SA) **bắt buộc** ghi tác giả + giấy phép trong `credit`.
+- Ảnh chỉ minh hoạ khu vực (không phải chính căn nhà) → ghi rõ "Ảnh minh hoạ …" trong `credit`.
+- Ảnh/clip lấy từ báo → `credit: 'Ảnh: <tên báo>'`.
+
 ## 4. Checklist trước khi đăng
 
 - [ ] Mọi con số đã đối chiếu với bài gốc (đúng đơn vị, đúng thời điểm)
@@ -57,6 +63,8 @@ Mọi segment luôn có: nguồn góc trên trái · logo góc trên phải · h
 - [ ] Phụ đề ≤ 2 dòng / lần hiện
 - [ ] Không còn `[ngoặc vuông]` hay placeholder "CHƯA CÓ"
 - [ ] Footage của bên thứ ba: dùng đoạn ngắn, có bình luận/biên tập, ghi nguồn
+- [ ] Ảnh CC có `credit` đủ tác giả + giấy phép; ảnh minh hoạ ghi rõ "minh hoạ"
+- [ ] `voice` là giọng thật (không phải `voice-draft.wav`) và `voiceSec` đúng độ dài file
 
 ## 5. Nhận diện kênh (Golden Sea Studio)
 

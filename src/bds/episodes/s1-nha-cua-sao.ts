@@ -20,8 +20,11 @@ export const ep001: Episode = {
   id: 'ep001',
   series: 'celeb',
   date: '01/12/2026',
-  source: ['Nguồn: idealista, báo chí Bồ Đào Nha', 'Hình ảnh tổng hợp'],
-  title: {headline: ['Bên trong biệt thự', '35 triệu euro', 'của Ronaldo']},
+  source: ['Nguồn: idealista, báo chí Bồ Đào Nha', 'Ảnh: Wikimedia Commons'],
+  title: {
+    headline: ['Bên trong biệt thự', '35 triệu euro', 'của Ronaldo'],
+    media: {kind: 'image', src: 'bds/ep001/ronaldo-3.jpg', credit: 'Cristiano Ronaldo · Mehrdad Esfahani / SNN', focus: '80% 35%'},
+  },
   script:
     'Cristiano Ronaldo vừa hoàn thiện căn biệt thự được báo chí gọi là một trong những căn nhà đắt nhất Bồ Đào Nha. ' +
     'Căn nhà nằm ở khu Quinta da Marinha, thị trấn Cascais, chỉ cách bờ Đại Tây Dương khoảng hai trăm mét. ' +
@@ -36,15 +39,44 @@ export const ep001: Episode = {
     'https://www.elespectador.com/revista-vea/famosos/cristiano-ronaldo-y-georgina-estrenan-mansion-seria-la-mas-cara-de-portugal-cuanto-cuesta/',
     'https://www.band.com.br/entretenimento/melhor-da-tarde/noticias/veja-mansao-de-r-215-milhoes-de-cristiano-ronaldo-com-garagem-subterranea-202601201447',
   ],
+  // Ảnh Wikimedia Commons (giấy phép tự do, bắt buộc ghi tác giả). CHƯA có ảnh chính căn biệt thự:
+  // khi có ảnh/clip từ báo (idealista…), thay vào segment 2–5 và sửa credit thành 'Ảnh: <tên báo>'.
   segments: [
-    {media: vid('Flycam biệt thự Ronaldo ở Cascais'), sec: 6},
-    {media: img('Bản đồ / toàn cảnh Quinta da Marinha, biển Đại Tây Dương'), sec: 6, facts: [{label: 'VỊ TRÍ', value: 'CASCAIS · BỒ ĐÀO NHA'}, {label: 'CÁCH BIỂN', value: 'KHOẢNG 200 M'}]},
-    {media: img('Ảnh mặt tiền biệt thự'), sec: 8, facts: [{label: 'CHI PHÍ', value: 'KHOẢNG 35 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 1.000 TỶ ĐỒNG'}]},
-    {media: img('Ảnh toàn khu đất từ trên cao'), sec: 6, facts: [{label: 'KHU ĐẤT', value: 'KHOẢNG 12.000 M²'}, {label: 'XÂY DỰNG', value: 'KHOẢNG 5.000 M²'}]},
-    {media: vid('Ronaldo bên bộ sưu tập siêu xe'), sec: 8, facts: [{label: 'GARA', value: 'KHOẢNG 30 XE'}, {label: 'TIỆN ÍCH', value: '2 HỒ BƠI · RẠP PHIM'}]},
-    {media: vid('Ronaldo cùng Georgina và các con'), sec: 5},
-    {media: vid('Ronaldo ăn mừng / cảnh kết'), sec: 7},
+    {
+      media: {kind: 'image', src: 'bds/ep001/cascais-1000ft.jpg', credit: 'Vịnh Cascais · Marco Alioli / CC BY 2.0'},
+      sec: 6,
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep001/quinta-marinha-1.jpg', credit: 'Ảnh minh hoạ khu Quinta da Marinha · Vitor Oliveira / CC BY-SA 2.0'},
+      sec: 6,
+      facts: [{label: 'VỊ TRÍ', value: 'CASCAIS · BỒ ĐÀO NHA'}, {label: 'CÁCH BIỂN', value: 'KHOẢNG 200 M'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep001/cascais-dusk.jpg', credit: 'Vịnh Cascais lúc hoàng hôn · pedrik / CC BY 2.0'},
+      sec: 8,
+      facts: [{label: 'CHI PHÍ', value: 'KHOẢNG 35 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 1.000 TỶ ĐỒNG'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep001/quinta-marinha-2.jpg', credit: 'Ảnh minh hoạ khu Quinta da Marinha · Vitor Oliveira / CC BY-SA 2.0'},
+      sec: 6,
+      facts: [{label: 'KHU ĐẤT', value: 'KHOẢNG 12.000 M²'}, {label: 'XÂY DỰNG', value: 'KHOẢNG 5.000 M²'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep001/ronaldo-2.jpg', credit: 'Cristiano Ronaldo · Akbar Dadashzadeh / CC BY 4.0'},
+      sec: 8,
+      facts: [{label: 'GARA', value: 'KHOẢNG 30 XE'}, {label: 'TIỆN ÍCH', value: '2 HỒ BƠI · RẠP PHIM'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep001/guincho.jpg', credit: 'Bãi biển Guincho, Cascais · Alvesgaspar / CC BY-SA 3.0'},
+      sec: 5,
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep001/ronaldo-1.jpg', credit: 'Cristiano Ronaldo · Mohammadreza Abbasi / Mehr News / CC BY 4.0', focus: '15% 30%'},
+      sec: 7,
+    },
   ],
+  voice: 'bds/ep001/voice-draft.wav', // GIỌNG TẠM (Google TTS) — thay bằng voice.wav từ OmniVoice
+  voiceSec: 44.3,
 };
 
 // ─── TẬP 2 · MESSI ──────────────────────────────────────────────────────────

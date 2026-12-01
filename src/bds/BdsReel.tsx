@@ -13,6 +13,7 @@ import type {CalculateMetadataFunction} from 'remotion';
 import {BRAND, COLOR, FPS, SERIES, FONT, fontCss} from './brand';
 import {
   BlurBackdrop,
+  CreditTag,
   Captions,
   DateTag,
   FactCards,
@@ -65,6 +66,7 @@ const TitleCard: React.FC<{ep: Episode}> = ({ep}) => {
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: PANEL_TOP + 40, overflow: 'hidden'}}>
         <MediaView media={media} />
       </div>
+      <CreditTag text={media.credit} style={{right: 30, top: PANEL_TOP - 100}} />
       <div style={{position: 'absolute', left: 60, top: 150}}>
         <SourceLabel lines={ep.source} />
       </div>
@@ -150,6 +152,7 @@ const SegmentView: React.FC<{seg: Segment; ep: Episode}> = ({seg, ep}) => {
           <div style={{position: 'absolute', left: 60, top: BAND_TOP + BAND_H - 70}}>
             <DateTag date={ep.date} />
           </div>
+          <CreditTag text={seg.media.credit} style={{right: 30, top: BAND_TOP + 18}} />
         </>
       ) : (
         <>
@@ -179,6 +182,7 @@ const SegmentView: React.FC<{seg: Segment; ep: Episode}> = ({seg, ep}) => {
       ) : null}
       {hasCaps ? <Captions captions={seg.captions!} top={isBand ? BAND_TOP + BAND_H + 40 : 1000} /> : null}
 
+      {!isBand ? <CreditTag text={seg.media.credit} style={{left: 50, bottom: 200}} /> : null}
       <Handle />
     </AbsoluteFill>
   );

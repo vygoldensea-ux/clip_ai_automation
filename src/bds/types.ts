@@ -15,6 +15,13 @@ export type Media = {
   startFrom?: number;
   /** Ghi chú hiện trên placeholder khi chưa có file */
   hint?: string;
+  /**
+   * Dòng nhỏ dưới ảnh: mô tả + tác giả/giấy phép.
+   * BẮT BUỘC với ảnh CC BY / CC BY-SA, vd 'Ảnh minh hoạ khu Quinta da Marinha · Vitor Oliveira / CC BY-SA 2.0'
+   */
+  credit?: string;
+  /** Điểm lấy nét khi ảnh bị cắt (CSS object-position), vd '80% 40%' = lệch phải, hơi lên trên */
+  focus?: string;
 };
 
 export type Caption = {
