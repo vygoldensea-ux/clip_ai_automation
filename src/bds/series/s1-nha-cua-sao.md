@@ -38,13 +38,13 @@ Mở bằng ngôi sao lớn nhất (Ronaldo) → đối thủ (Messi) → góc �
 
 | # | Giây | Cảnh cần tìm | Thẻ số liệu |
 |---|---|---|---|
-| 1 | 6s | ✅ `bds/ep001/cascais-1000ft.jpg` — Vịnh Cascais · Marco Alioli / CC BY 2.0 | — |
-| 2 | 6s | ✅ `bds/ep001/quinta-marinha-1.jpg` — Ảnh minh hoạ khu Quinta da Marinha · Vitor Oliveira / CC BY-SA 2.0 | VỊ TRÍ: CASCAIS · BỒ ĐÀO NHA · CÁCH BIỂN: KHOẢNG 200 M |
-| 3 | 8s | ✅ `bds/ep001/cascais-dusk.jpg` — Vịnh Cascais lúc hoàng hôn · pedrik / CC BY 2.0 | CHI PHÍ: KHOẢNG 35 TRIỆU EURO · QUY ĐỔI: HƠN 1.000 TỶ ĐỒNG |
-| 4 | 6s | ✅ `bds/ep001/quinta-marinha-2.jpg` — Ảnh minh hoạ khu Quinta da Marinha · Vitor Oliveira / CC BY-SA 2.0 | KHU ĐẤT: KHOẢNG 12.000 M² · XÂY DỰNG: KHOẢNG 5.000 M² |
-| 5 | 8s | ✅ `bds/ep001/ronaldo-2.jpg` — Cristiano Ronaldo · Akbar Dadashzadeh / CC BY 4.0 | GARA: KHOẢNG 30 XE · TIỆN ÍCH: 2 HỒ BƠI · RẠP PHIM |
-| 6 | 5s | ✅ `bds/ep001/guincho.jpg` — Bãi biển Guincho, Cascais · Alvesgaspar / CC BY-SA 3.0 | — |
-| 7 | 7s | ✅ `bds/ep001/ronaldo-1.jpg` — Cristiano Ronaldo · Mohammadreza Abbasi / Mehr News / CC BY 4.0 | — |
+| 1 | 2.4s | ✅ `bds/ep001/villa-render-couple.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | — |
+| 2 | 6.5s | ✅ `bds/ep001/villa-aerial.jpg` — Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp | VỊ TRÍ: CASCAIS · BỒ ĐÀO NHA · CÁCH BIỂN: KHOẢNG 200 M |
+| 3 | 8.3s | ✅ `bds/ep001/villa-render-front.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | CHI PHÍ: KHOẢNG 35 TRIỆU EURO · QUY ĐỔI: HƠN 1.000 TỶ ĐỒNG |
+| 4 | 4.7s | ✅ `bds/ep001/villa-aerial.jpg` — Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp | KHU ĐẤT: KHOẢNG 12.000 M² · XÂY DỰNG: KHOẢNG 5.000 M² |
+| 5 | 7s | ✅ `bds/ep001/villa-render-couple.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | GARA: KHOẢNG 30 XE · TIỆN ÍCH: 2 HỒ BƠI · RẠP PHIM |
+| 6 | 3.9s | ✅ `bds/ep001/ronaldo-3.jpg` — Cristiano Ronaldo · Mehrdad Esfahani / SNN | — |
+| 7 | 8.6s | ✅ `bds/ep001/villa-render-front.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | — |
 
 **Caption đăng bài:** Ronaldo vừa hoàn thiện biệt thự 35 triệu euro để nghỉ hưu 🏡⚽ Bạn thấy có xứng đáng không?
 

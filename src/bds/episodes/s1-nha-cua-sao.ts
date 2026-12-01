@@ -20,10 +20,10 @@ export const ep001: Episode = {
   id: 'ep001',
   series: 'celeb',
   date: '01/12/2026',
-  source: ['Nguồn: idealista, báo chí Bồ Đào Nha', 'Ảnh: Wikimedia Commons'],
+  source: ['Nguồn: idealista, báo chí Bồ Đào Nha', 'Hình ảnh tổng hợp'],
   title: {
     headline: ['Bên trong biệt thự', '35 triệu euro', 'của Ronaldo'],
-    media: {kind: 'image', src: 'bds/ep001/ronaldo-3.jpg', credit: 'Cristiano Ronaldo · Mehrdad Esfahani / SNN', focus: '80% 35%'},
+    media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 45%'},
   },
   script:
     'Cristiano Ronaldo vừa hoàn thiện căn biệt thự được báo chí gọi là một trong những căn nhà đắt nhất Bồ Đào Nha. ' +
@@ -39,41 +39,36 @@ export const ep001: Episode = {
     'https://www.elespectador.com/revista-vea/famosos/cristiano-ronaldo-y-georgina-estrenan-mansion-seria-la-mas-cara-de-portugal-cuanto-cuesta/',
     'https://www.band.com.br/entretenimento/melhor-da-tarde/noticias/veja-mansao-de-r-215-milhoes-de-cristiano-ronaldo-com-garagem-subterranea-202601201447',
   ],
-  // Ảnh Wikimedia Commons (giấy phép tự do, bắt buộc ghi tác giả). CHƯA có ảnh chính căn biệt thự:
-  // khi có ảnh/clip từ báo (idealista…), thay vào segment 2–5 và sửa credit thành 'Ảnh: <tên báo>'.
+  // Ảnh căn biệt thự: flycam (villa-aerial) + 2 ảnh phối cảnh thiết kế (render) — nguồn tổng hợp.
+  // Ảnh Ronaldo: Wikimedia Commons (bắt buộc ghi tác giả). Chi tiết: public/bds/ep001/CREDITS.md
+  // sec = thời lượng từng đoạn, canh theo mốc kết thúc câu của voice; voiceSec tự co giãn khi đổi giọng
   segments: [
+    {media: {kind: 'image', src: 'bds/ep001/villa-render-couple.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '0% 50%'}, sec: 2.4},
     {
-      media: {kind: 'image', src: 'bds/ep001/cascais-1000ft.jpg', credit: 'Vịnh Cascais · Marco Alioli / CC BY 2.0'},
-      sec: 6,
-    },
-    {
-      media: {kind: 'image', src: 'bds/ep001/quinta-marinha-1.jpg', credit: 'Ảnh minh hoạ khu Quinta da Marinha · Vitor Oliveira / CC BY-SA 2.0'},
-      sec: 6,
+      media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 15%'},
+      sec: 6.5,
       facts: [{label: 'VỊ TRÍ', value: 'CASCAIS · BỒ ĐÀO NHA'}, {label: 'CÁCH BIỂN', value: 'KHOẢNG 200 M'}],
     },
     {
-      media: {kind: 'image', src: 'bds/ep001/cascais-dusk.jpg', credit: 'Vịnh Cascais lúc hoàng hôn · pedrik / CC BY 2.0'},
-      sec: 8,
+      media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '35% 50%'},
+      sec: 8.3,
       facts: [{label: 'CHI PHÍ', value: 'KHOẢNG 35 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 1.000 TỶ ĐỒNG'}],
     },
     {
-      media: {kind: 'image', src: 'bds/ep001/quinta-marinha-2.jpg', credit: 'Ảnh minh hoạ khu Quinta da Marinha · Vitor Oliveira / CC BY-SA 2.0'},
-      sec: 6,
+      media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 60%'},
+      sec: 4.7,
       facts: [{label: 'KHU ĐẤT', value: 'KHOẢNG 12.000 M²'}, {label: 'XÂY DỰNG', value: 'KHOẢNG 5.000 M²'}],
     },
     {
-      media: {kind: 'image', src: 'bds/ep001/ronaldo-2.jpg', credit: 'Cristiano Ronaldo · Akbar Dadashzadeh / CC BY 4.0'},
-      sec: 8,
+      media: {kind: 'image', src: 'bds/ep001/villa-render-couple.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '85% 60%'},
+      sec: 7.0,
       facts: [{label: 'GARA', value: 'KHOẢNG 30 XE'}, {label: 'TIỆN ÍCH', value: '2 HỒ BƠI · RẠP PHIM'}],
     },
     {
-      media: {kind: 'image', src: 'bds/ep001/guincho.jpg', credit: 'Bãi biển Guincho, Cascais · Alvesgaspar / CC BY-SA 3.0'},
-      sec: 5,
+      media: {kind: 'image', src: 'bds/ep001/ronaldo-3.jpg', credit: 'Cristiano Ronaldo · Mehrdad Esfahani / SNN', focus: '80% 35%'},
+      sec: 3.9,
     },
-    {
-      media: {kind: 'image', src: 'bds/ep001/ronaldo-1.jpg', credit: 'Cristiano Ronaldo · Mohammadreza Abbasi / Mehr News / CC BY 4.0', focus: '15% 30%'},
-      sec: 7,
-    },
+    {media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '85% 50%'}, sec: 8.6},
   ],
   voice: 'bds/ep001/voice-draft.wav', // GIỌNG TẠM (Google TTS) — thay bằng voice.wav từ OmniVoice
   voiceSec: 44.3,
