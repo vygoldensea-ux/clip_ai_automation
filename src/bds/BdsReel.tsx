@@ -9,8 +9,8 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import type {CalculateMetadataFunction} from 'remotion';
-import {FONT, fontFaceCss} from '../DesignSystem';
-import {BRAND, COLOR, FPS, SERIES} from './brand';
+
+import {BRAND, COLOR, FPS, SERIES, FONT, fontCss} from './brand';
 import {
   BlurBackdrop,
   Captions,
@@ -18,6 +18,7 @@ import {
   FactCards,
   Handle,
   LogoBug,
+  LogoLockup,
   MediaView,
   NameCard,
   SeriesPill,
@@ -45,11 +46,17 @@ export const episodeFrames = (ep: Episode) => {
 
 const PANEL_TOP = 1000;
 
+/** Tự co cỡ chữ tiêu đề để dòng dài nhất vừa 930px (Goldman in hoa ≈ 0.7em/ký tự) */
+const headlineSize = (lines: string[]) => {
+  const longest = Math.max(...lines.map((l) => l.length));
+  return Math.round(Math.max(42, Math.min(60, 930 / (longest * 0.7))));
+};
+
 const TitleCard: React.FC<{ep: Episode}> = ({ep}) => {
   const frame = useCurrentFrame();
   const media = ep.title.media ?? ep.segments[0].media;
   return (
-    <AbsoluteFill style={{background: COLOR.navyDeep}}>
+    <AbsoluteFill style={{background: COLOR.deep}}>
       {/* Footage nửa trên */}
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: PANEL_TOP + 40, overflow: 'hidden'}}>
         <MediaView media={media} />
@@ -69,7 +76,7 @@ const TitleCard: React.FC<{ep: Episode}> = ({ep}) => {
           top: PANEL_TOP,
           width: 1080,
           height: 1920 - PANEL_TOP,
-          background: `linear-gradient(180deg, ${COLOR.navyMid} 0%, ${COLOR.navy} 45%, ${COLOR.navyDeep} 100%)`,
+          background: `linear-gradient(180deg, ${COLOR.mid} 0%, ${COLOR.red} 45%, ${COLOR.deep} 100%)`,
           borderTop: `6px solid ${SERIES[ep.series].accent}`,
           overflow: 'hidden',
         }}
@@ -90,8 +97,9 @@ const TitleCard: React.FC<{ep: Episode}> = ({ep}) => {
           top: PANEL_TOP + 200,
           fontFamily: FONT,
           fontWeight: 900,
-          fontSize: 68,
-          lineHeight: 1.22,
+          fontSize: headlineSize(ep.title.headline),
+          lineHeight: 1.25,
+          whiteSpace: 'nowrap',
           color: COLOR.white,
           textTransform: 'uppercase',
         }}
@@ -128,7 +136,7 @@ const SegmentView: React.FC<{seg: Segment; ep: Episode}> = ({seg, ep}) => {
   const isBand = fit === 'band';
   const hasCaps = Boolean(seg.captions?.length);
   return (
-    <AbsoluteFill style={{background: COLOR.navyDeep}}>
+    <AbsoluteFill style={{background: COLOR.deep}}>
       {isBand ? (
         <>
           <BlurBackdrop media={seg.media} />
@@ -180,7 +188,7 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
   return (
     <AbsoluteFill
       style={{
-        background: `radial-gradient(circle at 50% 38%, ${COLOR.navyMid}, ${COLOR.navyDeep} 70%)`,
+        background: `radial-gradient(circle at 50% 40%, ${COLOR.mid}, ${COLOR.red} 45%, ${COLOR.deep} 100%)`,
         alignItems: 'center',
         justifyContent: 'center',
         fontFamily: FONT,
@@ -188,11 +196,11 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
         textAlign: 'center',
       }}
     >
-      <Skyline opacity={0.1} />
-      <div style={{opacity: logoIn.opacity, transform: `${logoIn.transform} scale(1.6)`}}>
-        <LogoBug />
+      <Skyline opacity={0.08} />
+      <div style={logoIn}>
+        <LogoLockup />
       </div>
-      <div style={{marginTop: 110, fontSize: 52, fontWeight: 900, lineHeight: 1.25, padding: '0 90px', ...fadeUp(frame, 8, 10)}}>
+      <div style={{marginTop: 100, fontSize: 40, fontWeight: 700, lineHeight: 1.3, padding: '0 90px', ...fadeUp(frame, 8, 10)}}>
         {BRAND.cta}
       </div>
       <div style={{marginTop: 36, fontSize: 40, color: COLOR.gold, fontWeight: 700, ...fadeUp(frame, 14, 10)}}>
@@ -206,7 +214,7 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
               padding: '10px 22px',
               borderRadius: 999,
               border: `3px solid ${SERIES[k].accent}`,
-              color: k === ep.series ? COLOR.navyDeep : COLOR.white,
+              color: k === ep.series ? COLOR.deep : COLOR.white,
               background: k === ep.series ? SERIES[k].accent : 'transparent',
               fontSize: 26,
               fontWeight: 700,
@@ -231,8 +239,8 @@ export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
     extrapolateRight: 'clamp',
   });
   return (
-    <AbsoluteFill style={{background: COLOR.navyDeep}}>
-      <style>{fontFaceCss}</style>
+    <AbsoluteFill style={{background: COLOR.deep}}>
+      <style>{fontCss()}</style>
       <Sequence durationInFrames={f.title}>
         <TitleCard ep={ep} />
       </Sequence>

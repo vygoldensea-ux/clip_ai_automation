@@ -15,8 +15,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import {FONT} from '../DesignSystem';
-import {BRAND, COLOR, SERIES, FPS} from './brand';
+
+import {BRAND, COLOR, SERIES, FPS, FONT, WORDMARK_STYLE} from './brand';
 import type {Caption, Fact, LowerThird, Media, Series} from './types';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -39,7 +39,7 @@ const TEXT_SHADOW = '0 3px 0 rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.55)';
 const Placeholder: React.FC<{media: Media}> = ({media}) => (
   <AbsoluteFill
     style={{
-      background: `linear-gradient(160deg, ${COLOR.navyMid}, ${COLOR.navyDeep})`,
+      background: `linear-gradient(160deg, ${COLOR.mid}, ${COLOR.deep})`,
       alignItems: 'center',
       justifyContent: 'center',
       fontFamily: FONT,
@@ -83,7 +83,7 @@ export const MediaView: React.FC<{media: Media; zoom?: boolean}> = ({media, zoom
 
 /** Nền blur phóng to từ chính media — lấp phần trên/dưới khi footage không đủ 9:16 */
 export const BlurBackdrop: React.FC<{media: Media}> = ({media}) => (
-  <AbsoluteFill style={{overflow: 'hidden', background: COLOR.navyDeep}}>
+  <AbsoluteFill style={{overflow: 'hidden', background: COLOR.deep}}>
     <AbsoluteFill style={{transform: 'scale(1.35)', filter: 'blur(42px) brightness(0.62) saturate(1.2)'}}>
       <MediaView media={media} zoom={false} />
     </AbsoluteFill>
@@ -92,28 +92,30 @@ export const BlurBackdrop: React.FC<{media: Media}> = ({media}) => (
 
 // ─── LOGO / NHÃN ─────────────────────────────────────────────────────────────
 
+export const BrandIcon: React.FC<{size: number}> = ({size}) => (
+  <Img
+    src={staticFile(BRAND.icon)}
+    style={{width: size, height: size, display: 'block', boxShadow: '0 4px 14px rgba(0,0,0,0.35)'}}
+  />
+);
+
+/** Logo góc màn hình: icon G + "VŨ TRỤ BĐS" vàng viền nâu */
 export const LogoBug: React.FC<{size?: number}> = ({size = 1}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: 12 * size, fontFamily: FONT}}>
-    <div
-      style={{
-        width: 64 * size,
-        height: 64 * size,
-        borderRadius: '50%',
-        background: COLOR.gold,
-        color: COLOR.navy,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontWeight: 900,
-        fontSize: 30 * size,
-        letterSpacing: -1,
-        boxShadow: '0 4px 14px rgba(0,0,0,0.35)',
-      }}
-    >
-      {BRAND.mark}
-    </div>
-    <div style={{color: COLOR.white, fontWeight: 900, fontSize: 38 * size, textShadow: TEXT_SHADOW, letterSpacing: 1}}>
+  <div style={{display: 'flex', alignItems: 'center', gap: 14 * size, fontFamily: FONT}}>
+    <BrandIcon size={60 * size} />
+    <div style={{...WORDMARK_STYLE, fontWeight: 700, fontSize: 38 * size, letterSpacing: 1, filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.5))'}}>
       {BRAND.name}
+    </div>
+  </div>
+);
+
+/** Lockup đầy đủ như logo gốc: icon / GOLDEN SEA STUDIO / VŨ TRỤ BẤT ĐỘNG SẢN */
+export const LogoLockup: React.FC<{width?: number}> = ({width = 960}) => (
+  <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: FONT, width}}>
+    <BrandIcon size={120} />
+    <div style={{marginTop: 22, color: COLOR.gold, fontWeight: 700, fontSize: 40, letterSpacing: 3}}>{BRAND.studio}</div>
+    <div style={{marginTop: 18, ...WORDMARK_STYLE, WebkitTextStroke: `4px ${COLOR.outline}`, fontWeight: 700, fontSize: 74, whiteSpace: 'nowrap'}}>
+      {BRAND.full}
     </div>
   </div>
 );
@@ -142,7 +144,7 @@ export const DateTag: React.FC<{date: string; light?: boolean}> = ({date, light}
       display: 'inline-block',
       transform: 'skewX(-12deg)',
       background: light ? 'rgba(255,255,255,0.88)' : 'rgba(255,255,255,0.18)',
-      color: light ? COLOR.navy : COLOR.white,
+      color: light ? COLOR.red : COLOR.white,
       fontFamily: FONT,
       fontWeight: 700,
       fontSize: 26,
@@ -165,7 +167,7 @@ export const SeriesPill: React.FC<{series: Series; start?: number}> = ({series, 
         gap: 14,
         padding: '12px 34px 12px 14px',
         borderRadius: 999,
-        background: COLOR.navyDeep,
+        background: COLOR.deep,
         border: `4px solid ${s.accent}`,
         boxShadow: `0 0 0 6px rgba(255,255,255,0.12), 0 8px 24px rgba(0,0,0,0.35)`,
         fontFamily: FONT,
@@ -173,23 +175,8 @@ export const SeriesPill: React.FC<{series: Series; start?: number}> = ({series, 
         opacity: p,
       }}
     >
-      <div
-        style={{
-          width: 52,
-          height: 52,
-          borderRadius: '50%',
-          background: s.accent,
-          color: COLOR.navyDeep,
-          fontWeight: 900,
-          fontSize: 24,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        {BRAND.mark}
-      </div>
-      <div style={{color: COLOR.white, fontWeight: 900, fontSize: 40, letterSpacing: 1}}>{s.tag}</div>
+      <BrandIcon size={52} />
+      <div style={{color: s.accent, fontWeight: 700, fontSize: 40, letterSpacing: 1}}>{s.tag}</div>
     </div>
   );
 };
@@ -218,7 +205,7 @@ export const Skyline: React.FC<{opacity?: number}> = ({opacity = 0.14}) => {
                 y={520 - b.h + 14 + r * 34}
                 width={b.w - 16}
                 height={10}
-                fill={COLOR.navy}
+                fill={COLOR.red}
                 opacity={random(`win${i}-${r}`) > 0.35 ? 0.8 : 0.2}
               />
             ))}
@@ -290,7 +277,7 @@ export const FactCards: React.FC<{facts: Fact[]; top: number; series: Series}> =
             <div
               style={{
                 background: accent,
-                color: COLOR.navyDeep,
+                color: COLOR.deep,
                 fontWeight: 900,
                 fontSize: 28,
                 padding: '16px 22px',
@@ -338,7 +325,7 @@ export const NameCard: React.FC<{data: LowerThird; top: number; series: Series}>
       <div
         style={{
           background: COLOR.white,
-          color: COLOR.navy,
+          color: COLOR.red,
           fontWeight: 900,
           fontSize: 42,
           padding: '12px 26px',
@@ -349,7 +336,7 @@ export const NameCard: React.FC<{data: LowerThird; top: number; series: Series}>
       </div>
       <div
         style={{
-          background: COLOR.navy,
+          background: COLOR.red,
           color: COLOR.white,
           fontSize: 26,
           lineHeight: 1.4,

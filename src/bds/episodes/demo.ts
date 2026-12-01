@@ -12,7 +12,7 @@ export const demoNews: Episode = {
   date: '01/12/2026',
   source: ['Nguồn: [Tên báo]', 'Hình ảnh tổng hợp'],
   title: {
-    headline: ['Giá chung cư Hà Nội', 'tăng [X]% trong quý 4:', 'người mua ở thực xoay xở ra sao?'],
+    headline: ['Giá chung cư Hà Nội', 'tăng [X]% trong quý 4:', 'người mua ở thực', 'xoay xở ra sao?'],
   },
   segments: [
     {media: {kind: 'video', src: '', hint: 'Flycam khu chung cư'}, sec: 5},
@@ -70,7 +70,7 @@ export const demoCeleb: Episode = {
   date: '01/12/2026',
   source: ['Nguồn: [Tên báo nước ngoài]', 'Hình ảnh tổng hợp'],
   title: {
-    headline: ['Bên trong biệt thự', '200 triệu USD của', 'Beyoncé và Jay-Z ở Malibu'],
+    headline: ['Bên trong biệt thự', '200 triệu USD của', 'Beyoncé & Jay-Z ở Malibu'],
   },
   segments: [
     {

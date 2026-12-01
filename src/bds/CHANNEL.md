@@ -52,11 +52,20 @@ Mọi segment luôn có: nguồn góc trên trái · logo góc trên phải · h
 - [ ] Mọi con số đã đối chiếu với bài gốc (đúng đơn vị, đúng thời điểm)
 - [ ] `source` ghi đúng tên báo / kênh
 - [ ] `date` = ngày đăng clip
-- [ ] Tiêu đề ≤ 3 dòng, mỗi dòng ≤ ~26 ký tự (tránh tràn)
+- [ ] Tiêu đề 2–4 dòng, mỗi dòng ≤ 22 ký tự
 - [ ] Phụ đề ≤ 2 dòng / lần hiện
 - [ ] Không còn `[ngoặc vuông]` hay placeholder "CHƯA CÓ"
 - [ ] Footage của bên thứ ba: dùng đoạn ngắn, có bình luận/biên tập, ghi nguồn
 
-## 5. Đổi nhận diện kênh
+## 5. Nhận diện kênh (Golden Sea Studio)
 
-Tên, handle, màu, nhãn series → chỉ sửa `src/bds/brand.ts`.
+| Thứ | Giá trị |
+|---|---|
+| Logo | `public/bds/brand/logo-source.png` (gốc) · icon G: `public/bds/brand/icon-g.png` |
+| Font | **Goldman** 400/700 (`public/bds/fonts/`) — font của wordmark, hỗ trợ đủ dấu tiếng Việt. Không thêm font khác |
+| Màu | Đỏ `#A01E18` (nền) · vàng `#FFD700` viền nâu `#5A3D00` (wordmark) · gold `#D9A85B` (icon, GOLDEN SEA STUDIO) |
+| Nhãn series | Tin nóng = vàng · Phân tích = trắng · Nhà của sao = gold |
+
+- Chữ "VŨ TRỤ BẤT ĐỘNG SẢN" trong video được **gõ bằng font Goldman**, không dùng ảnh logo, để dấu tiếng Việt nằm đúng chỗ (dấu trong file logo gốc đang bị lệch).
+- Tiêu đề: mỗi phần tử trong `headline` = đúng 1 dòng; template tự co chữ theo dòng dài nhất. Giữ mỗi dòng ≤ 22 ký tự để chữ to đẹp, tối đa 4 dòng.
+- Đổi tên, handle, màu, nhãn series → chỉ sửa `src/bds/brand.ts`.
