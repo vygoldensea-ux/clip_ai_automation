@@ -13,7 +13,8 @@
 set -e
 
 OMNI_INFER="/Users/uyentruongtu/Library/Application Support/com.debpalash.omnivoice-studio/project/.venv/bin/omnivoice-infer"
-VOICE_REF="$(dirname "$0")/../public/voices/goldensea-voice.mp3"
+# Ghi đè giọng bằng biến môi trường VOICE_REF (vd kênh Vũ Trụ BĐS: npm run voice:bds)
+VOICE_REF="${VOICE_REF:-$(dirname "$0")/../public/voices/goldensea-voice.mp3}"
 PUBLIC_DIR="$(dirname "$0")/../public"
 
 TEXT="$1"

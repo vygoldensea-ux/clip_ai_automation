@@ -1,0 +1,28 @@
+{
+  "name": "bds-news-voice",
+  "channel": "Vũ Trụ Bất Động Sản",
+  "savedAt": "2026-12-01",
+  "engine": "OmniVoice (k2-fsa/OmniVoice)",
+  "language": "vi",
+  "source": "Video ref Download_8 (tin Nvidia, giọng dẫn tin), 0.3–39.0s",
+  "analysis": {
+    "gender": "nữ",
+    "f0_median_hz": 253,
+    "f0_range_hz": [205, 324],
+    "pace_syllables_per_sec": 4.8,
+    "music_bed": "gần như không có (nền lúc nghỉ ~ -41 dB, lúc nói ~ -16.5 dB)"
+  },
+  "preferred_ref_audio": "voice-presets/bds-news-voice/segments/ref-08_55-17_15.wav",
+  "alternate_ref_audio": [
+    "voice-presets/bds-news-voice/segments/ref-00_30-08_15.wav",
+    "voice-presets/bds-news-voice/segments/ref-17_15-23_45.wav",
+    "voice-presets/bds-news-voice/segments/ref-30_85-38_25.wav"
+  ],
+  "script_ref_audio": "public/voices/bds-voice.mp3",
+  "ref_text_file": null,
+  "ref_text_note": "Chưa có transcript (không chạy được ASR trong môi trường cloud). Nếu OmniVoice cần ref_text, nghe ref-08_55-17_15.wav và gõ lại nguyên văn vào segments/ref-08_55-17_15.txt.",
+  "script_rules": {
+    "words_per_40s": "150–180 âm tiết (giọng đọc nhanh ~4.8 âm tiết/giây, trừ chỗ ngắt)",
+    "style": "Đọc tin thẳng, nhịp nhanh, câu ngắn, không chào hỏi dài"
+  }
+}

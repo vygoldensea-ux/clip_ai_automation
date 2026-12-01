@@ -40,9 +40,10 @@ Mọi segment luôn có: nguồn góc trên trái · logo góc trên phải · h
 ## 3. Quy trình 1 tập
 
 1. **Chọn tin** → ghi link bài gốc, ngày đăng
-2. **Viết kịch bản voice** (tin: 90–130 chữ / ~40s) → chia thành từng segment, mỗi segment 4–7s
+2. **Viết kịch bản voice** (giọng đọc nhanh ~4,8 âm tiết/giây → ~150–180 âm tiết cho 40s) → chia thành từng segment, mỗi segment 4–7s
 3. **Tải chất liệu** vào `public/bds/epXXX/` (clip-01.mp4, img-01.jpg…)
-4. **Tạo voice:** `npm run voice "<kịch bản đã chốt>" bds/epXXX/voice.wav`
+4. **Tạo voice** (giọng dẫn tin nữ lấy từ video ref, preset `voice-presets/bds-news-voice/`):
+   `npm run voice:bds "<kịch bản đã chốt>" bds/epXXX/voice.wav`
 5. **Tạo file dữ liệu** `src/bds/episodes/epXXX.ts` (copy từ `demo.ts`) → thêm vào `EPISODES` trong `episodes/index.ts`
 6. **Preview:** `npm run preview` → chọn composition `Bds-epXXX`
 7. **Render:** `npx remotion render src/index.ts Bds-epXXX outputs/bds/epXXX.mp4 --codec h264 --pixel-format yuv420p`
