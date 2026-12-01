@@ -1,0 +1,235 @@
+/**
+ * MÙA 1 · NHÀ CỦA SAO — 7 tập về bất động sản của người nổi tiếng nước ngoài.
+ * Kịch bản đầy đủ + nguồn + shot list: src/bds/series/s1-nha-cua-sao.md
+ *
+ * Quy đổi VND dùng tỷ giá tham khảo ~26.000 VND/USD, ~30.000 VND/EUR, làm tròn xuống ("hơn", "gần").
+ * KIỂM TRA LẠI tỷ giá ngày đăng nếu muốn ghi số chính xác.
+ *
+ * Mỗi segment: media.hint = cảnh cần tìm. Đặt file vào public/bds/epXXX/ rồi điền src.
+ * voice: tạo bằng `npm run voice:bds "<script>" bds/epXXX/voice.wav` rồi điền đường dẫn.
+ */
+import type {Episode} from '../types';
+
+const SRC = ['Nguồn: báo chí quốc tế', 'Hình ảnh tổng hợp'];
+
+const img = (hint: string) => ({kind: 'image' as const, src: '', hint});
+const vid = (hint: string) => ({kind: 'video' as const, src: '', hint});
+
+// ─── TẬP 1 · RONALDO ────────────────────────────────────────────────────────
+export const ep001: Episode = {
+  id: 'ep001',
+  series: 'celeb',
+  date: '01/12/2026',
+  source: ['Nguồn: idealista, báo chí Bồ Đào Nha', 'Hình ảnh tổng hợp'],
+  title: {headline: ['Bên trong biệt thự', '35 triệu euro', 'của Ronaldo']},
+  script:
+    'Cristiano Ronaldo vừa hoàn thiện căn biệt thự được báo chí gọi là một trong những căn nhà đắt nhất Bồ Đào Nha. ' +
+    'Căn nhà nằm ở khu Quinta da Marinha, thị trấn Cascais, chỉ cách bờ Đại Tây Dương khoảng hai trăm mét. ' +
+    'Theo báo chí Bồ Đào Nha, chi phí ước tính khoảng ba mươi lăm triệu euro, tương đương hơn một nghìn tỷ đồng, cao hơn nhiều so với dự tính ban đầu. ' +
+    'Khu đất rộng khoảng mười hai nghìn mét vuông, riêng phần xây dựng khoảng năm nghìn mét vuông. ' +
+    'Gây chú ý nhất là gara chứa được khoảng ba mươi chiếc xe, cùng hồ bơi trong nhà, hồ bơi ngoài trời và phòng chiếu phim riêng. ' +
+    'Đây được cho là nơi Ronaldo và gia đình sẽ sống sau khi giải nghệ. ' +
+    'Ba mươi lăm triệu euro cho một căn nhà nghỉ hưu, bạn thấy có xứng đáng không? ' +
+    'Tập sau, mình sẽ xem đối thủ truyền kiếp Messi đang sống ở đâu.',
+  refs: [
+    'https://www.idealista.pt/en/news/luxury-real-estate-in-portugal/2026/01/14/73335-cristiano-ronaldo-s-eu35-million-cascais-mansion-finally-ready-far-above',
+    'https://www.elespectador.com/revista-vea/famosos/cristiano-ronaldo-y-georgina-estrenan-mansion-seria-la-mas-cara-de-portugal-cuanto-cuesta/',
+    'https://www.band.com.br/entretenimento/melhor-da-tarde/noticias/veja-mansao-de-r-215-milhoes-de-cristiano-ronaldo-com-garagem-subterranea-202601201447',
+  ],
+  segments: [
+    {media: vid('Flycam biệt thự Ronaldo ở Cascais'), sec: 6},
+    {media: img('Bản đồ / toàn cảnh Quinta da Marinha, biển Đại Tây Dương'), sec: 6, facts: [{label: 'VỊ TRÍ', value: 'CASCAIS · BỒ ĐÀO NHA'}, {label: 'CÁCH BIỂN', value: 'KHOẢNG 200 M'}]},
+    {media: img('Ảnh mặt tiền biệt thự'), sec: 8, facts: [{label: 'CHI PHÍ', value: 'KHOẢNG 35 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 1.000 TỶ ĐỒNG'}]},
+    {media: img('Ảnh toàn khu đất từ trên cao'), sec: 6, facts: [{label: 'KHU ĐẤT', value: 'KHOẢNG 12.000 M²'}, {label: 'XÂY DỰNG', value: 'KHOẢNG 5.000 M²'}]},
+    {media: vid('Ronaldo bên bộ sưu tập siêu xe'), sec: 8, facts: [{label: 'GARA', value: 'KHOẢNG 30 XE'}, {label: 'TIỆN ÍCH', value: '2 HỒ BƠI · RẠP PHIM'}]},
+    {media: vid('Ronaldo cùng Georgina và các con'), sec: 5},
+    {media: vid('Ronaldo ăn mừng / cảnh kết'), sec: 7},
+  ],
+};
+
+// ─── TẬP 2 · MESSI ──────────────────────────────────────────────────────────
+export const ep002: Episode = {
+  id: 'ep002',
+  series: 'celeb',
+  date: '03/12/2026',
+  source: ['Nguồn: Bloomberg, The Real Deal, CBS', 'Hình ảnh tổng hợp'],
+  title: {headline: ['Messi mua biệt thự', 'ven sông ở Mỹ', 'giá 10,75 triệu USD']},
+  script:
+    'Nếu Ronaldo chọn Bồ Đào Nha, thì Messi lại chọn nước Mỹ. ' +
+    'Tháng chín năm hai nghìn không trăm hai mươi ba, ngay sau khi gia nhập Inter Miami, Messi mua một biệt thự ven sông ở khu Bay Colony, thành phố Fort Lauderdale, bang Florida, với giá khoảng mười phẩy bảy lăm triệu đô la Mỹ, gần ba trăm tỷ đồng. ' +
+    'Căn nhà rộng gần một nghìn mét vuông, có tám phòng ngủ, riêng phòng ngủ chính đã rộng khoảng một trăm năm mươi mét vuông. ' +
+    'Nhà có hơn năm mươi mét mặt nước cùng hai bến đậu thuyền riêng. ' +
+    'Thú vị là chủ cũ mua căn này chưa đầy hai năm trước với giá chín triệu đô, bán cho Messi chênh lệch khoảng một phẩy bảy lăm triệu đô. ' +
+    'So với biệt thự ba mươi lăm triệu euro của Ronaldo, nhà của Messi khiêm tốn hơn khá nhiều. ' +
+    'Bạn thích phong cách của ai hơn? Bình luận cho mình biết nhé.',
+  refs: [
+    'https://www.bloomberg.com/news/articles/2023-09-11/messi-buys-10-8-million-watefront-mansion-in-florida-suburb',
+    'https://therealdeal.com/miami/2023/09/11/lionel-messi-buys-waterfront-fort-lauderdale-mansion',
+    'https://www.cbsnews.com/miami/news/messi-buys-10-75-million-dollar-mansion-in-fort-lauderdale-officially-a-south-florida-resident',
+  ],
+  segments: [
+    {media: vid('Messi ra mắt Inter Miami'), sec: 4},
+    {media: img('Biệt thự Messi ở Bay Colony nhìn từ kênh'), sec: 7, facts: [{label: 'MUA', value: '09/2023'}, {label: 'VỊ TRÍ', value: 'FLORIDA · MỸ'}]},
+    {media: img('Mặt tiền biệt thự'), sec: 7, facts: [{label: 'GIÁ MUA', value: 'KHOẢNG 10,75 TRIỆU USD'}, {label: 'QUY ĐỔI', value: 'KHOẢNG 280 TỶ ĐỒNG'}]},
+    {media: img('Nội thất / phòng ngủ chính'), sec: 7, facts: [{label: 'DIỆN TÍCH', value: 'KHOẢNG 975 M²'}, {label: 'PHÒNG NGỦ', value: '8'}]},
+    {media: img('Bến thuyền sau nhà'), sec: 5, facts: [{label: 'MẶT NƯỚC', value: 'KHOẢNG 52 M'}, {label: 'BẾN THUYỀN', value: '2 BẾN RIÊNG'}]},
+    {media: img('Ảnh nhà / Messi ở Miami'), sec: 7, facts: [{label: 'CHỦ CŨ MUA', value: '9 TRIỆU USD (2022)'}]},
+    {media: vid('Cảnh ghép Ronaldo – Messi'), sec: 7},
+  ],
+};
+
+// ─── TẬP 3 · BECKHAM ────────────────────────────────────────────────────────
+export const ep003: Episode = {
+  id: 'ep003',
+  series: 'celeb',
+  date: '05/12/2026',
+  source: ['Nguồn: The Real Deal, Haute Living', 'Hình ảnh tổng hợp'],
+  title: {headline: ['Nhà Beckham', 'lãi gần 5 triệu USD', 'nhờ một căn penthouse']},
+  script:
+    'Không chỉ đá bóng giỏi, David Beckham còn rất biết đầu tư bất động sản. ' +
+    'Năm hai nghìn không trăm hai mươi, vợ chồng Beckham mua căn penthouse nguyên một tầng tại tòa One Thousand Museum ở Miami, một trong những công trình cuối cùng của nữ kiến trúc sư lừng danh Zaha Hadid, với giá khoảng hai mươi triệu đô la Mỹ. ' +
+    'Căn hộ có nội thất đá cẩm thạch trắng, kính từ sàn tới trần nhìn thẳng ra vịnh Biscayne. ' +
+    'Đặc biệt, tòa nhà còn có sân đỗ trực thăng riêng trên nóc. ' +
+    'Đầu năm hai nghìn không trăm hai mươi sáu, căn penthouse được bán với giá khoảng hai mươi tư phẩy sáu triệu đô, hơn sáu trăm tỷ đồng. ' +
+    'Sau gần sáu năm, nhà Beckham chênh lệch gần năm triệu đô la. ' +
+    'Bài học ở đây là vị trí đẹp cộng với thương hiệu kiến trúc có thể giữ giá rất tốt. ' +
+    'Nếu có hai mươi triệu đô, bạn sẽ mua penthouse hay biệt thự?',
+  refs: [
+    'https://therealdeal.com/miami/2026/02/06/david-victoria-beckham-sell-miami-penthouse-for-25-million',
+    'https://hauteliving.com/realestate/celebrity-news/beckham-25m-penthouse-sale-one-thousand-museum',
+    'https://e.vnexpress.net/news/sports/football/david-beckham-sells-miami-penthouse-for-24-6m-5040038.html',
+  ],
+  segments: [
+    {media: vid('David & Victoria Beckham'), sec: 4},
+    {media: img('Tòa One Thousand Museum, Miami'), sec: 8, facts: [{label: 'MUA', value: '2020 · KHOẢNG 20 TRIỆU USD'}, {label: 'KIẾN TRÚC', value: 'ZAHA HADID'}]},
+    {media: img('Nội thất penthouse, view vịnh'), sec: 5},
+    {media: img('Sân đỗ trực thăng trên nóc'), sec: 4, facts: [{label: 'TIỆN ÍCH', value: 'SÂN ĐỖ TRỰC THĂNG'}]},
+    {media: img('Toàn cảnh tòa nhà / vịnh Biscayne'), sec: 7, facts: [{label: 'BÁN', value: '2026 · 24,6 TRIỆU USD'}, {label: 'QUY ĐỔI', value: 'HƠN 600 TỶ ĐỒNG'}]},
+    {media: img('Ảnh Beckham'), sec: 4, facts: [{label: 'CHÊNH LỆCH', value: 'GẦN 5 TRIỆU USD'}]},
+    {media: vid('Toàn cảnh Miami'), sec: 9},
+  ],
+};
+
+// ─── TẬP 4 · TAYLOR SWIFT ───────────────────────────────────────────────────
+export const ep004: Episode = {
+  id: 'ep004',
+  series: 'celeb',
+  date: '07/12/2026',
+  source: ['Nguồn: Providence Journal, báo chí Mỹ', 'Hình ảnh tổng hợp'],
+  title: {headline: ['Taylor Swift', 'trả tiền mặt', 'mua nhà 17,75 triệu USD']},
+  script:
+    'Năm hai nghìn không trăm mười ba, Taylor Swift mua một căn biệt thự ở Watch Hill, bang Rhode Island, với giá mười bảy phẩy bảy lăm triệu đô la Mỹ, hơn bốn trăm bốn mươi tỷ đồng, và theo báo chí Mỹ, cô trả toàn bộ bằng tiền mặt. ' +
+    'Căn nhà có tên High Watch, hay còn gọi là Holiday House, nằm ở điểm cao nhất của Watch Hill, trên khu đất khoảng hai héc ta với hơn hai trăm mét bờ biển. ' +
+    'Biệt thự ba tầng, bảy phòng ngủ, có hồ bơi lớn và nhìn thẳng ra ngọn hải đăng Watch Hill. ' +
+    'Đây từng được xem là căn nhà riêng đắt nhất bang Rhode Island. ' +
+    'Taylor Swift thường tổ chức tiệc ngày Quốc khánh Mỹ ở đây cùng hội bạn nổi tiếng, và cô còn viết hẳn một bài hát lấy cảm hứng từ lịch sử căn nhà. ' +
+    'Bạn có biết đó là bài nào không? Bình luận đáp án nhé.',
+  refs: [
+    'https://en.wikipedia.org/wiki/High_Watch',
+    'https://www.hellomagazine.com/homes/514523/inside-taylor-swift-13million-rhode-sland-house-house',
+    'https://www.redfin.com/blog/what-it-costs-to-live-in-taylor-swifts-neighborhood/',
+  ],
+  segments: [
+    {media: vid('Taylor Swift trên sân khấu'), sec: 4},
+    {media: img('Biệt thự High Watch nhìn từ biển'), sec: 9, facts: [{label: 'MUA', value: '2013 · 17,75 TRIỆU USD'}, {label: 'THANH TOÁN', value: 'TIỀN MẶT'}]},
+    {media: img('Biệt thự trên đỉnh đồi Watch Hill'), sec: 8, facts: [{label: 'KHU ĐẤT', value: 'KHOẢNG 2,1 HA'}, {label: 'BỜ BIỂN', value: 'HƠN 200 M'}]},
+    {media: img('Hải đăng Watch Hill / hồ bơi'), sec: 6, facts: [{label: 'QUY MÔ', value: '3 TẦNG · 7 PHÒNG NGỦ'}]},
+    {media: img('Toàn cảnh Watch Hill'), sec: 4},
+    {media: img('Tiệc 4/7 của Taylor Swift'), sec: 8},
+    {media: vid('Taylor Swift / cảnh kết'), sec: 4},
+  ],
+};
+
+// ─── TẬP 5 · BEYONCÉ & JAY-Z ────────────────────────────────────────────────
+export const ep005: Episode = {
+  id: 'ep005',
+  series: 'celeb',
+  date: '09/12/2026',
+  source: ['Nguồn: TMZ, The Hollywood Reporter', 'Hình ảnh tổng hợp'],
+  title: {headline: ['Căn nhà đắt nhất', 'lịch sử California', 'của Beyoncé & Jay-Z']},
+  script:
+    'Năm hai nghìn không trăm hai mươi ba, Beyoncé và Jay-Z chi khoảng hai trăm triệu đô la Mỹ, hơn năm nghìn tỷ đồng, để mua một căn biệt thự ở Malibu. ' +
+    'Báo chí Mỹ gọi đây là giao dịch nhà ở đắt nhất từng ghi nhận tại bang California. ' +
+    'Căn nhà do kiến trúc sư người Nhật Tadao Ando, chủ nhân giải Pritzker danh giá, thiết kế với phong cách bê tông trần đặc trưng. ' +
+    'Nhà rộng khoảng ba nghìn bảy trăm mét vuông, nằm trên khu đất hơn ba héc ta ở Paradise Cove, nhìn thẳng ra Thái Bình Dương, có hồ bơi vô cực chỉ cách biển vài bước chân. ' +
+    'Điều thú vị là căn nhà chưa từng được rao bán công khai, giao dịch diễn ra hoàn toàn kín. ' +
+    'Với hai trăm triệu đô, bạn sẽ mua một căn như thế này, hay đầu tư vào thứ khác?',
+  refs: [
+    'https://www.hollywoodreporter.com/lifestyle/real-estate/beyonce-jay-z-buy-200-million-malibu-house-tadao-ando-1235497731/',
+    'https://news.artnet.com/art-world/beyonce-jay-z-malibu-house-tadao-ando-2310303',
+    'https://www.homesandgardens.com/news/beyonce-and-jay-zs-tadao-ando-designed-mansion',
+  ],
+  segments: [
+    {media: vid('Beyoncé & Jay-Z'), sec: 4},
+    {media: img('Biệt thự Malibu nhìn từ biển'), sec: 7, facts: [{label: 'GIÁ MUA', value: 'KHOẢNG 200 TRIỆU USD'}, {label: 'QUY ĐỔI', value: 'HƠN 5.000 TỶ ĐỒNG'}]},
+    {media: img('Toàn cảnh bờ biển Malibu'), sec: 5, facts: [{label: 'KỶ LỤC', value: 'ĐẮT NHẤT CALIFORNIA'}]},
+    {media: img('Kiến trúc bê tông Tadao Ando'), sec: 7, facts: [{label: 'KIẾN TRÚC SƯ', value: 'TADAO ANDO'}]},
+    {media: img('Hồ bơi vô cực nhìn ra Thái Bình Dương'), sec: 9, facts: [{label: 'DIỆN TÍCH', value: 'KHOẢNG 3.700 M²'}, {label: 'KHU ĐẤT', value: 'KHOẢNG 3,2 HA'}]},
+    {media: img('Ảnh biệt thự từ xa'), sec: 5, facts: [{label: 'GIAO DỊCH', value: 'KÍN · KHÔNG RAO BÁN'}]},
+    {media: vid('Beyoncé / cảnh kết'), sec: 5},
+  ],
+};
+
+// ─── TẬP 6 · MARK ZUCKERBERG ────────────────────────────────────────────────
+export const ep006: Episode = {
+  id: 'ep006',
+  series: 'celeb',
+  date: '11/12/2026',
+  source: ['Nguồn: Wired, Fortune, Bloomberg', 'Hình ảnh tổng hợp'],
+  title: {headline: ['Khu nghỉ 270 triệu USD', 'của Zuckerberg', 'ở Hawaii có gì?']},
+  script:
+    'Ông chủ Facebook Mark Zuckerberg bắt đầu mua đất trên đảo Kauai, Hawaii từ năm hai nghìn không trăm mười bốn. ' +
+    'Đến nay, khu Ko-o-lau Ranch rộng khoảng một nghìn bốn trăm mẫu Anh, hơn năm trăm sáu mươi héc ta. ' +
+    'Theo điều tra của tạp chí Wired, tiền đất khoảng một trăm bảy mươi triệu đô, chi phí xây dựng khoảng một trăm triệu đô, tổng cộng khoảng hai trăm bảy mươi triệu đô la Mỹ, khoảng bảy nghìn tỷ đồng. ' +
+    'Khu này được thiết kế để tự cung tự cấp, có bồn nước riêng, hệ thống tự sản xuất thực phẩm, phòng tập, nhà khách và tới mười một ngôi nhà trên cây. ' +
+    'Gây tò mò nhất là một không gian ngầm rộng khoảng bốn trăm sáu mươi mét vuông, có cả lối thoát hiểm. ' +
+    'Báo chí gọi đó là hầm trú ẩn, nhưng Zuckerberg nói nó chỉ là một tầng hầm nhỏ. ' +
+    'Bạn tin phiên bản nào?',
+  refs: [
+    'https://fortune.com/2024/01/29/mark-zuckerberg-underground-bunker-hawaii/',
+    'https://time.com/6551188/mark-zuckerberg-underground-bunker-hawaii-report-reaction',
+    'https://www.hollywoodreporter.com/lifestyle/lifestyle-news/mark-zuckerberg-massive-bunker-hawaii-little-shelter-1236092305/',
+  ],
+  segments: [
+    {media: vid('Mark Zuckerberg'), sec: 5},
+    {media: vid('Flycam đảo Kauai, Hawaii'), sec: 6, facts: [{label: 'DIỆN TÍCH', value: 'KHOẢNG 1.400 MẪU ANH'}, {label: 'QUY ĐỔI', value: 'HƠN 560 HA'}]},
+    {media: img('Ảnh khu Ko\'olau Ranch'), sec: 10, facts: [{label: 'TIỀN ĐẤT', value: 'KHOẢNG 170 TRIỆU USD'}, {label: 'XÂY DỰNG', value: 'KHOẢNG 100 TRIỆU USD'}, {label: 'TỔNG', value: 'KHOẢNG 270 TRIỆU USD'}]},
+    {media: img('Thiên nhiên / trang trại trên đảo'), sec: 8, facts: [{label: 'NHÀ TRÊN CÂY', value: '11'}]},
+    {media: img('Minh hoạ không gian ngầm'), sec: 6, facts: [{label: 'KHÔNG GIAN NGẦM', value: 'KHOẢNG 465 M²'}]},
+    {media: vid('Zuckerberg trả lời phỏng vấn'), sec: 5},
+    {media: vid('Cảnh kết đảo Kauai'), sec: 3},
+  ],
+};
+
+// ─── TẬP 7 · ELON MUSK (cú twist kết mùa) ───────────────────────────────────
+export const ep007: Episode = {
+  id: 'ep007',
+  series: 'celeb',
+  date: '13/12/2026',
+  source: ['Nguồn: The Real Deal, Insider, Twitter/X', 'Hình ảnh tổng hợp'],
+  title: {headline: ['Tỷ phú Elon Musk', 'bán sạch biệt thự', 'ở nhà 50.000 USD?']},
+  script:
+    'Năm hai nghìn không trăm hai mươi, Elon Musk tuyên bố sẽ bán gần như toàn bộ nhà cửa. ' +
+    'Và ông làm thật: lần lượt bán các biệt thự ở California, căn cuối cùng ở vùng vịnh San Francisco được báo chí đưa tin bán khoảng ba mươi đến ba mươi bảy phẩy năm triệu đô. ' +
+    'Năm hai nghìn không trăm hai mươi mốt, Musk viết trên Twitter rằng nhà chính của ông chỉ là một căn khoảng năm mươi nghìn đô ở Boca Chica, Texas, thuê lại của SpaceX. ' +
+    'Nhiều báo cho rằng đó là mẫu nhà lắp ghép của hãng Boxabl, rộng chỉ khoảng ba mươi lăm mét vuông, dù hãng này chưa từng xác nhận. ' +
+    'Musk vẫn giữ lại một ngôi nhà ở vùng vịnh để tổ chức sự kiện. ' +
+    'Từ biệt thự hai trăm triệu đô của Beyoncé đến căn nhà năm mươi nghìn đô của tỷ phú, mỗi người một cách sống. ' +
+    'Đây là tập cuối mùa một Nhà của sao. Mùa sau bạn muốn xem nhà của ai?',
+  refs: [
+    'https://therealdeal.com/2021/07/04/elon-musk-says-hes-living-in-a-375-sf-prefab-casita',
+    'https://theweek.com/elon-musk/1002076/elon-musk-apparently-lives-in-a-little-box-on-the-texas-coast',
+    'https://www.homesandgardens.com/news/elon-musks-property-portfolio',
+  ],
+  segments: [
+    {media: vid('Elon Musk'), sec: 5},
+    {media: img('Biệt thự cũ của Musk ở California'), sec: 9, facts: [{label: 'CĂN CUỐI BÁN', value: '30–37,5 TRIỆU USD'}]},
+    {media: img('Ảnh chụp tweet năm 2021 của Musk'), sec: 8, facts: [{label: 'NHÀ CHÍNH (2021)', value: 'KHOẢNG 50.000 USD'}, {label: 'VỊ TRÍ', value: 'BOCA CHICA · TEXAS'}]},
+    {media: img('Nhà lắp ghép Boxabl Casita'), sec: 7, facts: [{label: 'DIỆN TÍCH', value: 'KHOẢNG 35 M²'}]},
+    {media: img('Vùng vịnh San Francisco'), sec: 3},
+    {media: img('Ghép: biệt thự Beyoncé vs nhà Boxabl'), sec: 7},
+    {media: vid('Cảnh kết mùa / montage 7 căn nhà'), sec: 6},
+  ],
+};
+
+export const SEASON1 = [ep001, ep002, ep003, ep004, ep005, ep006, ep007];

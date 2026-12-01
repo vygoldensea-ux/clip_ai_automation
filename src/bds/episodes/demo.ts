@@ -77,7 +77,7 @@ export const demoCeleb: Episode = {
       media: {kind: 'image', src: '', hint: 'Ảnh mặt tiền biệt thự'},
       sec: 5,
       facts: [
-        {label: 'GIÁ MUA', value: '~200 TRIỆU USD'},
+        {label: 'GIÁ MUA', value: 'KHOẢNG 200 TRIỆU USD'},
         {label: 'KIẾN TRÚC SƯ', value: 'TADAO ANDO'},
       ],
     },

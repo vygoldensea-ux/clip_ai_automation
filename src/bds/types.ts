@@ -76,8 +76,18 @@ export type Episode = {
     media?: Media;
   };
   segments: Segment[];
+  /** Kịch bản voice đã chốt — gửi NGUYÊN VĂN cho npm run voice:bds */
+  script?: string;
+  /** Link bài gốc để kiểm chứng số liệu (không hiện trên video) */
+  refs?: string[];
   /** File voice trong /public (vd 'bds/ep001/voice.wav') — '' = không có */
   voice?: string;
+  /**
+   * Độ dài file voice (giây) — điền sau khi tạo voice (ffprobe).
+   * Khi có, các segment tự co giãn theo tỷ lệ `sec` để hình khớp đúng giọng đọc.
+   * Lưu ý: mốc giây của captions KHÔNG tự co giãn.
+   */
+  voiceSec?: number;
   /** Nhạc nền trong /public — '' = không có */
   music?: string;
   /** Độ dài outro (giây) — mặc định 2.5 */

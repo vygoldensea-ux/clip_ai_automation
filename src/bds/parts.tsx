@@ -125,8 +125,9 @@ export const SourceLabel: React.FC<{lines: string[]}> = ({lines}) => (
     style={{
       fontFamily: FONT,
       fontWeight: 700,
-      fontSize: 30,
+      fontSize: 26,
       lineHeight: 1.35,
+      maxWidth: 520, // chừa chỗ cho logo góc phải
       color: COLOR.white,
       textTransform: 'uppercase',
       textShadow: TEXT_SHADOW,

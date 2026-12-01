@@ -36,8 +36,12 @@ const BAND_TOP = 560;
 const BAND_H = 800;
 
 export const episodeFrames = (ep: Episode) => {
-  const title = Math.round((ep.title.sec ?? TITLE_SEC) * FPS);
-  const segs = ep.segments.map((s) => Math.round(s.sec * FPS));
+  const titleSec = ep.title.sec ?? TITLE_SEC;
+  const title = Math.round(titleSec * FPS);
+  const planned = ep.segments.reduce((a, s) => a + s.sec, 0);
+  // Có voiceSec → co giãn segment để title + segments = voice + 0.6s đệm
+  const k = ep.voiceSec ? Math.max(0.3, (ep.voiceSec + 0.6 - titleSec) / planned) : 1;
+  const segs = ep.segments.map((s) => Math.round(s.sec * k * FPS));
   const outro = Math.round((ep.outroSec ?? OUTRO_SEC) * FPS);
   return {title, segs, outro, total: title + segs.reduce((a, b) => a + b, 0) + outro};
 };
