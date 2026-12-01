@@ -1,5 +1,8 @@
 # CLAUDE.md — Xóm Làm Crypto · Remotion Clip Editor
 
+> **Kênh Vũ Trụ Bất Động Sản** dùng template và quy tắc riêng: đọc `src/bds/CHANNEL.md`.
+> Mọi rule bên dưới chỉ áp dụng cho kênh Xóm Làm Crypto.
+
 > File này Claude Code tự đọc khi mở project. Đây là toàn bộ rule cứng cho mỗi lần edit clip.
 
 ---

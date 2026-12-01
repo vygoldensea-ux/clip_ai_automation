@@ -1,0 +1,62 @@
+# Vũ Trụ Bất Động Sản — Quy tắc kênh & quy trình ra clip
+
+> Template: `src/bds/BdsReel.tsx` · Dữ liệu mỗi tập: `src/bds/episodes/epXXX.ts`
+> Rule của kênh crypto trong `CLAUDE.md` gốc KHÔNG áp dụng cho kênh này.
+
+---
+
+## 1. Format (phân tích từ 3 video mẫu)
+
+| Phần | Thời lượng | Bố cục |
+|---|---|---|
+| **Title card** | 3–4s | Nửa trên: footage. Nửa dưới: panel navy + skyline, nhãn series (pill), `NGÀY ĐĂNG`, tiêu đề 2–3 dòng IN HOA |
+| **Thân bài** | 25–55s | Chuỗi segment cắt thẳng (hard cut), không transition |
+| ↳ `fit: 'band'` | | Footage ngang nằm giữa, nền blur từ chính footage — dùng cho tin tức, nhà sao |
+| ↳ `fit: 'full'` | | Footage dọc tràn màn — dùng cho chuyên gia nói, phụ đề in hoa giữa màn, thẻ tên |
+| **Outro** | 2–3s | Logo + CTA theo dõi + handle + 3 nhãn series |
+
+Mọi segment luôn có: nguồn góc trên trái · logo góc trên phải · handle góc dưới phải.
+
+**Độ dài khuyến nghị:** tin nóng 35–50s · nhà của sao 45–60s · phân tích 45–90s.
+
+## 2. Ba mạch nội dung
+
+| Series | Nhãn | Màu nhấn | Kiểu clip mẫu | Nguồn chất liệu |
+|---|---|---|---|---|
+| `news` | TIN NÓNG BĐS | vàng | Tin Nvidia (voice đọc tin + footage band) | Báo chính thống VN: VnExpress, CafeF, Tuổi Trẻ, Thanh Niên, Dân Trí… |
+| `analysis` | PHÂN TÍCH NHÀ Ở | xanh | Clip chuyên gia (full màn + phụ đề) | Phỏng vấn chuyên gia, podcast, số liệu CBRE / Savills / Batdongsan.com.vn |
+| `celeb` | NHÀ CỦA SAO | hồng | Tin + thẻ số liệu (giá, diện tích, kiến trúc sư) | Architectural Digest, Mansion Global, WSJ, Variety, Dirt.com… |
+
+### Công thức tiêu đề (theo mẫu)
+- **Con số + đối tượng + hệ quả:** "Giá chung cư Hà Nội tăng X% trong quý 4: người mua ở thực xoay xở ra sao?"
+- **Đảo ngược / bất ngờ:** "Việc nhẹ lương cao…", "Mua nhà 200 triệu đô nhưng không ở…"
+- **Câu hỏi đời thường:** "Lương 20 triệu có nên vay mua nhà?"
+
+### Giọng điệu
+- Như đang kể chuyện cho bạn nghe: dễ hiểu, không thuật ngữ nặng
+- Trung lập, **không khuyên mua/bán cụ thể** — phân tích có câu *"Thông tin tham khảo, không phải lời khuyên đầu tư"* (đưa vào `title.note` hoặc lời voice)
+- Số liệu luôn có nguồn + thời điểm
+
+## 3. Quy trình 1 tập
+
+1. **Chọn tin** → ghi link bài gốc, ngày đăng
+2. **Viết kịch bản voice** (tin: 90–130 chữ / ~40s) → chia thành từng segment, mỗi segment 4–7s
+3. **Tải chất liệu** vào `public/bds/epXXX/` (clip-01.mp4, img-01.jpg…)
+4. **Tạo voice:** `npm run voice "<kịch bản đã chốt>" bds/epXXX/voice.wav`
+5. **Tạo file dữ liệu** `src/bds/episodes/epXXX.ts` (copy từ `demo.ts`) → thêm vào `EPISODES` trong `episodes/index.ts`
+6. **Preview:** `npm run preview` → chọn composition `Bds-epXXX`
+7. **Render:** `npx remotion render src/index.ts Bds-epXXX outputs/bds/epXXX.mp4 --codec h264 --pixel-format yuv420p`
+
+## 4. Checklist trước khi đăng
+
+- [ ] Mọi con số đã đối chiếu với bài gốc (đúng đơn vị, đúng thời điểm)
+- [ ] `source` ghi đúng tên báo / kênh
+- [ ] `date` = ngày đăng clip
+- [ ] Tiêu đề ≤ 3 dòng, mỗi dòng ≤ ~26 ký tự (tránh tràn)
+- [ ] Phụ đề ≤ 2 dòng / lần hiện
+- [ ] Không còn `[ngoặc vuông]` hay placeholder "CHƯA CÓ"
+- [ ] Footage của bên thứ ba: dùng đoạn ngắn, có bình luận/biên tập, ghi nguồn
+
+## 5. Đổi nhận diện kênh
+
+Tên, handle, màu, nhãn series → chỉ sửa `src/bds/brand.ts`.

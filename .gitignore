@@ -15,3 +15,4 @@ outputs/**/*.mov
 __MACOSX/
 .DS_Store
 Thumbs.db
+public/bds/_preview/

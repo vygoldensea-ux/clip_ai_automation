@@ -5,6 +5,9 @@ import {BitcoinNews} from './BitcoinNews';
 import {LuxuryNewsTemplate} from './LuxuryNewsTemplate';
 import {BTCStrategyUpdate} from './BTCStrategyUpdate';
 import {GoldNewsClip} from './GoldNewsClip';
+import {BdsReel, calcBdsMetadata} from './bds/BdsReel';
+import {DEMOS} from './bds/episodes/demo';
+import {EPISODES} from './bds/episodes';
 
 export const Root: React.FC = () => {
   return (
@@ -49,6 +52,20 @@ export const Root: React.FC = () => {
         width={1080}
         height={1920}
       />
+      {/* Kênh Vũ Trụ BĐS — mỗi tập là 1 composition, id = Bds-<ep.id> */}
+      {[...DEMOS, ...EPISODES].map((ep) => (
+        <Composition
+          key={ep.id}
+          id={`Bds-${ep.id}`}
+          component={BdsReel}
+          defaultProps={{ep}}
+          calculateMetadata={calcBdsMetadata}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      ))}
     </>
   );
 };
