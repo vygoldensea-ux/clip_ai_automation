@@ -16,22 +16,39 @@ export const BRAND = {
   cta: 'THEO DÕI ĐỂ KHÔNG LỠ TIN NHÀ ĐẤT',
 };
 
-/** Bảng màu lấy từ logo: đỏ nền + vàng chữ + vàng gold icon */
+/**
+ * Bảng màu — lấy theo mẫu UI giấy xé (đỏ / kem / vàng) + vàng gold của icon G.
+ */
 export const COLOR = {
-  red: '#A01E18', // nền logo
-  mid: '#B8281F', // đỏ sáng hơn cho gradient
-  deep: '#5E0F0B', // đỏ thẫm
-  yellow: '#FFD700', // chữ wordmark
-  gold: '#D9A85B', // icon G / dòng GOLDEN SEA STUDIO
-  outline: '#5A3D00', // viền chữ wordmark
+  red: '#A31215', // đỏ khung / nhãn
+  mid: '#B51A1D',
+  deep: '#960C12', // đỏ thẫm (giấy đỏ)
+  yellow: '#FDCD00', // giấy vàng / chữ wordmark
+  gold: '#D9A85B', // icon G
+  outline: '#7A0A0E', // viền chữ wordmark
+  cream: '#F8F4EB', // giấy kem
   white: '#FFFFFF',
 };
 
-/** Nhãn + màu nhấn cho từng mạch nội dung (đều nằm trong họ màu logo) */
-export const SERIES: Record<Series, {tag: string; accent: string}> = {
-  news: {tag: 'TIN NÓNG BĐS', accent: COLOR.yellow},
-  analysis: {tag: 'PHÂN TÍCH NHÀ Ở', accent: COLOR.white},
-  celeb: {tag: 'NHÀ CỦA SAO', accent: COLOR.gold},
+/** Theme giấy xé cho từng mạch nội dung */
+export type Theme = {
+  tag: string;
+  paper: string; // màu giấy nền
+  ink: string; // màu chữ trên giấy
+  frame: string; // màu khung xé quanh video
+  rim: string; // viền sợi giấy ở mép xé
+  stickerBg: string; // nhãn dán
+  stickerInk: string;
+  accent: string; // nhãn thẻ số liệu
+};
+
+export const SERIES: Record<Series, Theme> = {
+  // giống mẫu "TIN NỘI KHU": giấy kem, khung đỏ, nhãn đỏ chữ trắng
+  news: {tag: 'TIN NÓNG BĐS', paper: COLOR.cream, ink: COLOR.red, frame: COLOR.red, rim: '#FFFFFF', stickerBg: COLOR.red, stickerInk: COLOR.white, accent: COLOR.yellow},
+  // giống mẫu "TỔNG HỢP": giấy vàng, khung đỏ, nhãn đỏ chữ trắng
+  analysis: {tag: 'PHÂN TÍCH NHÀ Ở', paper: COLOR.yellow, ink: COLOR.deep, frame: COLOR.red, rim: '#FDE5CD', stickerBg: COLOR.red, stickerInk: COLOR.white, accent: COLOR.cream},
+  // giống mẫu "MEME": giấy đỏ, khung kem, nhãn vàng chữ đỏ
+  celeb: {tag: 'NHÀ CỦA SAO', paper: COLOR.deep, ink: COLOR.cream, frame: COLOR.cream, rim: '#FFFFFF', stickerBg: COLOR.yellow, stickerInk: COLOR.deep, accent: COLOR.yellow},
 };
 
 export const FONT = '"Goldman", sans-serif';
@@ -42,11 +59,12 @@ export const fontCss = () => `
 * { box-sizing: border-box; margin: 0; padding: 0; }
 `;
 
-/** Chữ vàng viền nâu giống wordmark logo */
+/** Chữ vàng viền đỏ thẫm (giống wordmark logo + mẫu UI) */
 export const WORDMARK_STYLE = {
   color: COLOR.yellow,
-  WebkitTextStroke: `3px ${COLOR.outline}`,
+  WebkitTextStroke: `5px ${COLOR.outline}`,
   paintOrder: 'stroke fill',
+  textShadow: `0 4px 0 ${COLOR.outline}`,
 } as const;
 
 export const FPS = 30;
