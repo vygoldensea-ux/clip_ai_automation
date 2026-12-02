@@ -48,7 +48,8 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
    - Cài 1 lần: `pip install vieneu==3.8.6 onnxruntime==1.22.1` (giữ onnxruntime 1.22.1 — bản mới hơn lỗi đọc model từ cache)
    - Tạo voice cho cả tập: `npm run voice:vieneu -- --episode epXXX` → ghi `public/bds/epXXX/voice.wav` và in `voiceSec`
    - Muốn giọng có sẵn của VieNeu: thêm `--voice "Mai Anh"` (xem `--list-voices`); chỉnh tốc độ: `--speed 1.1`
-   - Mặc định (từ 12/2026): ref `voice-presets/bds-28news-voice/` (giọng nữ dẫn tin đọc tiêu đề, 5,3s đầu video mẫu 28News — KHÔNG dùng giọng bác sĩ/host là người thật), `--pitch 0`, nên chạy `--speed 1.1`, lên xuống cảm xúc theo `[chậm]/[nhanh]` + câu hỏi/cảm thán, làm mượt (fade nối câu, de-ess, EQ, nén nhẹ). Tắt: `--flat`, `--raw`; nâng/hạ giọng: `--pitch N` (nửa cung). Giọng cũ: `--ref voice-presets/bds-news-voice/segments/ref-00_30-08_15.wav`
+   - **Giọng kênh đã chốt (12/2026):** ref mặc định `bds-news-voice/segments/ref-5s-08_55-13_55.wav`, chạy `npm run voice:vieneu -- --episode epXXX --speed 1.1` (tăng tốc cả file 1,10×, giữ cao độ). Không nâng giọng, không làm mượt — kênh thích giọng gốc hơn. Tuỳ chọn thử: `--emo`, `--polish`, `--pitch N`, `--ref voice-presets/bds-28news-voice/...`
+   - **Phát âm từ nước ngoài:** bảng `PRONOUNCE` trong `scripts/vieneu-voice.py` (script vẫn viết chữ gốc). Đã có: Florida → "phờ lo ri đa". Gặp từ đọc sai → thêm vào bảng rồi tạo lại giọng.
    - Canh lại `sec` từng đoạn theo chỗ ngắt câu: `ffmpeg -i voice.wav -af silencedetect=noise=-38dB:d=0.18 -f null -`
 5. **Tạo file dữ liệu** `src/bds/episodes/epXXX.ts` (copy từ `demo.ts`) → thêm vào `EPISODES` trong `episodes/index.ts`
 6. **Preview:** `npm run preview` → chọn composition `Bds-epXXX`

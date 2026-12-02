@@ -14,5 +14,11 @@
   },
   "preferred_ref_audio": "voice-presets/bds-28news-voice/segments/ref-intro-00_00-05_30.wav",
   "clone_test": "câu thử (hook ep002): F0 trung vị 280 Hz, biên độ 13.5 nửa cung, std 3.95 — biểu cảm hơn bds-news-voice (9.5 / 2.87)",
-  "defaults": {"pitch": 0, "speed": 1.1}
+  "defaults": {
+    "pitch": 0,
+    "speed": 1.1,
+    "emo": true,
+    "polish": true
+  },
+  "status": "Đã thử 02/12/2026, kênh KHÔNG chọn (thích giọng bds-news-voice ref-5s ×1,10 hơn). Giữ lại để thử: --ref voice-presets/bds-28news-voice/segments/ref-intro-00_00-05_30.wav"
 }

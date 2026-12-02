@@ -23,9 +23,12 @@ NHẤN NHÁ (đánh dấu ngay trong script, học từ cách dẫn Rick's Clips
     [thường]   trở lại tốc độ thường (mỗi nhãn giữ hiệu lực tới nhãn kế tiếp)
     //         ngắt nhịp ~0.35s giữa câu (tạo hồi hộp trước con số / cú lật)
     …          giống //, ngắt ngắn trước vế bất ngờ
-CẢM XÚC (tự động, tắt bằng --flat): [chậm] hạ giọng nhẹ cho câu nặng ký, [nhanh] nâng giọng cho đoạn dồn dập,
-    câu hỏi "?" lên giọng, câu "!" tươi hơn. --pitch N nâng/hạ N nửa cung (giữ formant, không méo), mặc định 0.
-MƯỢT (tắt bằng --raw): fade 12ms mỗi câu chống tiếng tách + lọc ồn thấp, de-ess, giảm gắt 3 kHz, ấm 220 Hz, nén nhẹ.
+TỐC ĐỘ: --speed 1.1 (kênh dùng) = tăng tốc CẢ FILE sau khi ghép (cả khoảng nghỉ), giữ cao độ — đúng cách làm bản ep002 kênh đã chọn.
+PHÁT ÂM: từ nước ngoài được đổi sang cách đọc Việt trước khi đưa vào TTS (bảng PRONOUNCE bên dưới), script vẫn viết chữ gốc.
+TUỲ CHỌN THÊM (mặc định TẮT — kênh thích giọng gốc hơn):
+    --emo      lên xuống cảm xúc: [chậm] hạ giọng, [nhanh] nâng giọng, câu "?" lên giọng, câu "!" tươi hơn
+    --polish   làm mượt: fade 12ms mỗi câu, lọc ồn thấp, de-ess, giảm gắt 3 kHz, ấm 220 Hz, nén nhẹ
+    --pitch N  nâng/hạ N nửa cung (giữ formant)
 Nghỉ giữa các câu mặc định 0.22s (Rick's Clips: trung vị 0.26s, tối đa 0.4s — gần như không có khoảng lặng).
 In ra mốc kết thúc từng câu để canh `sec` của từng đoạn hình.
 """
@@ -38,9 +41,21 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# Giọng mặc định (12/2026): nữ dẫn tin 28News, đoạn đọc tiêu đề 0–5.3s — biên độ cảm xúc ~13.5 nửa cung khi clone.
-# Giọng cũ: voice-presets/bds-news-voice/segments/ref-00_30-08_15.wav (dùng --ref để quay lại)
-DEFAULT_REF = ROOT / 'voice-presets/bds-28news-voice/segments/ref-intro-00_00-05_30.wav'
+# Giọng mặc định = giọng kênh đã chọn (bản ep002 1,10×). Giọng thử khác (dùng --ref):
+#   voice-presets/bds-28news-voice/segments/ref-intro-00_00-05_30.wav (biểu cảm hơn, kênh KHÔNG chọn)
+#   voice-presets/bds-news-voice/segments/ref-00_30-08_15.wav
+DEFAULT_REF = ROOT / 'voice-presets/bds-news-voice/segments/ref-5s-08_55-13_55.wav'
+
+# Cách đọc từ nước ngoài (khớp nguyên từ, không phân biệt hoa thường). Thêm từ mới vào đây.
+PRONOUNCE = {
+    'Florida': 'phờ lo ri đa',
+}
+
+
+def pronounce(text: str) -> str:
+    for word, say in PRONOUNCE.items():
+        text = re.sub(rf'(?<!\w){re.escape(word)}(?!\w)', say, text, flags=re.IGNORECASE)
+    return text
 
 
 def episode_script(ep_id: str) -> str:
@@ -63,7 +78,7 @@ def episode_script(ep_id: str) -> str:
     return out.stdout.strip()
 
 
-SLOW, FAST = 0.86, 1.14
+SLOW, FAST = 0.88, 1.12
 # Lệch cao độ (nửa cung) theo nhịp — tạo đường lên xuống có cảm xúc thay vì đọc đều đều
 EMO_PITCH = {'chậm': -0.4, 'nhanh': 0.5, 'thường': 0.0}
 EMO_END = {'?': 1.0, '!': 0.6}
@@ -147,9 +162,9 @@ def main() -> None:
     ap.add_argument('--ref', default=str(DEFAULT_REF), help='giọng mẫu 3–5 giây để clone')
     ap.add_argument('--voice', help='dùng giọng có sẵn của VieNeu (bỏ qua --ref)')
     ap.add_argument('--speed', type=float, default=1.0, help='tăng/giảm tốc sau khi tạo (vd 1.1)')
-    ap.add_argument('--pitch', type=float, default=0.0, help='nâng/hạ giọng (nửa cung), giữ formant — giọng 28News đã cao sẵn (~280 Hz) nên mặc định 0')
-    ap.add_argument('--flat', action='store_true', help='tắt lên xuống cảm xúc theo nhịp / dấu câu')
-    ap.add_argument('--raw', action='store_true', help='tắt làm mượt (fade + EQ + de-ess + nén)')
+    ap.add_argument('--pitch', type=float, default=0.0, help='nâng/hạ giọng (nửa cung), giữ formant — mặc định 0')
+    ap.add_argument('--emo', action='store_true', help='bật lên xuống cảm xúc theo nhịp / dấu câu')
+    ap.add_argument('--polish', action='store_true', help='bật làm mượt (fade + EQ + de-ess + nén)')
     ap.add_argument('--temperature', type=float, default=0.8)
     ap.add_argument('--list-voices', action='store_true', help='liệt kê giọng có sẵn rồi thoát')
     a = ap.parse_args()
@@ -182,13 +197,13 @@ def main() -> None:
     sr = tts.sample_rate
     parts, marks, t = [], [], 0.0
     for u in units:
-        w = tts.infer(u['text'], temperature=a.temperature, **kw)
+        w = tts.infer(pronounce(u['text']), temperature=a.temperature, **kw)
         w = trim_silence(np.asarray(w, dtype=np.float32), sr)
-        speed = u['speed'] * a.speed
-        semis = a.pitch + (0.0 if a.flat else u['emo'])
+        speed = u['speed']
+        semis = a.pitch + (u['emo'] if a.emo else 0.0)
         if abs(speed - 1.0) > 1e-3 or abs(semis) > 1e-3:
             w = tempo(w, sr, speed, semis)
-        if not a.raw:
+        if a.polish:
             w = fade(w, sr)
         parts.append(w)
         parts.append(np.zeros(int(sr * u['pause']), dtype=np.float32))
@@ -198,7 +213,14 @@ def main() -> None:
         print(f"  {u['tag']:6s} x{speed:.2f} {semis:+.1f}st {u['text'][:56]}", flush=True)
     wav = np.concatenate(parts[:-1]) if len(parts) > 1 else parts[0]
     tts.save(wav, out)
-    if not a.raw:
+    if abs(a.speed - 1.0) > 1e-3:
+        # tăng tốc cả file (cả khoảng nghỉ) bằng atempo — giữ cao độ, giống bản ep002 kênh đã chọn
+        tmp = out.with_suffix('.slow.wav')
+        out.rename(tmp)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp), '-af', f'atempo={a.speed}', str(out)], check=True)
+        tmp.unlink()
+        marks = [round(m / a.speed, 2) for m in marks]
+    if a.polish:
         polish(out)
     print('Mốc kết thúc câu (giây):', marks)
 
