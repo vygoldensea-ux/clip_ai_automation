@@ -7,6 +7,8 @@
 | messi-family-copa.jpg | Messi, Antonela và 3 con bên cúp Copa América 2024 | Do kênh cung cấp, tổng hợp (Instagram gia đình) | KHÔNG phải cúp World Cup |
 | fort-lauderdale-aerial.jpg | Flycam dinh thự ven kênh ở Fort Lauderdale | Do kênh cung cấp, tổng hợp | Nên ghi rõ tên báo/môi giới gốc trước khi đăng |
 | ibiza-vandalised.jpg | Biệt thự Ibiza bị phun sơn, 2 thành viên Futuro Vegetal cầm băng rôn | Ảnh do nhóm Futuro Vegetal phát hành, báo chí đăng lại (08/2024) | Ảnh báo chí — dùng ngắn, có bình luận |
+| ibiza-villa-headland.jpg | Biệt thự trên mũi đá ven biển (flycam) | Do kênh cung cấp (ảnh 300px, đã phóng to) | Kênh nói là căn Ibiza — CHƯA xác minh là của Messi → ghi "Ảnh minh hoạ" |
+| ibiza-villa-pool.jpg | Khu biệt thự trắng, hồ bơi, đảo đá phía xa | Do kênh cung cấp (ảnh 300px, đã phóng to) | Như trên; nhiều ghế tắm nắng, có thể là khách sạn → ghi "Ảnh minh hoạ" |
 | ibiza-iss.jpg | Đảo Ibiza chụp từ Trạm Vũ trụ Quốc tế (ISS035-E-007431) | NASA, public domain — https://commons.wikimedia.org/wiki/File:Ibiza_ISS035-E-007431.jpg | |
 
 ## Ảnh kênh đã gửi nhưng CHƯA có file trong repo
@@ -38,3 +40,7 @@ Gửi lại dưới dạng file (hoặc đặt vào thư mục này) rồi đổ
 | Porsche Design Tower ~7 triệu USD | ⚠️ Mua 2019 khoảng 5 triệu USD; ~7,75 triệu là giá rao bán sau đó | không nêu giá trong voice |
 | Nhà Castelldefels thời Barca | ✅ khu Bellamar, vẫn giữ sau 2021 | giữ |
 | "Tập sau: Dinh thự của Ronaldo" | ❌ Ronaldo đã là tập 1 (ep001); tập 3 là Beckham | "tập sau: căn penthouse của Beckham" |
+
+## Ảnh kênh gửi nhưng KHÔNG dùng cho Ibiza
+
+Hai ảnh flycam nhà mái ngói nâu bên kênh đào có bến thuyền, phía sau là dãy cao tầng ven biển → là Fort Lauderdale (Florida), không phải Ibiza. Ảnh thật của căn Ibiza trên báo (La Nación, Mendoza Post) lấy từ portfolio của Romano Arquitectura.

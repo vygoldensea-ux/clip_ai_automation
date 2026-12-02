@@ -145,8 +145,9 @@ export const ep002: Episode = {
       sec: 7.39,
       facts: [{label: 'MUA', value: 'NĂM 2022'}, {label: 'VỊ TRÍ', value: 'CALA TARIDA · IBIZA'}],
     },
-    // "bờ tây" → soi vào bờ tây đảo
-    {media: {kind: 'image', src: 'bds/ep002/ibiza-iss.jpg', credit: 'Bờ tây đảo Ibiza · Ảnh: NASA (public domain)', focus: '5% 55%', zoom: 1.9}, sec: 6.01},
+    // "nơi giới siêu giàu tìm đến" → 2 ảnh biệt thự Ibiza do kênh gửi. CHƯA xác minh là căn của Messi → bắt buộc ghi "minh hoạ"
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-headland.jpg', credit: 'Biệt thự ở Ibiza · Ảnh minh hoạ', focus: '50% 50%'}, sec: 3.0},
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-pool.jpg', credit: 'Biệt thự ở Ibiza · Ảnh minh hoạ', focus: '50% 50%'}, sec: 3.01},
     {media: {kind: 'image', src: 'bds/ep002/messi-10.jpg', credit: 'Lionel Messi · Ảnh: tổng hợp', focus: '50% 25%'}, sec: 4.59},
     {media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '50% 15%', zoom: 1.5}, sec: 2.44},
     {
