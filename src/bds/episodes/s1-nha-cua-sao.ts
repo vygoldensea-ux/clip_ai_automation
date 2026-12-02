@@ -119,6 +119,8 @@ export const ep002: Episode = {
     'https://es.ara.cat/gente/messi-compra-finca-legalizar-ibiza-11-millones-euros_1_4479820.html',
     'https://periodicodeibiza.es/pitiusas/ibiza-news/2022/09/07/1787759/messi-buys-mansion-for-million-ibiza-without-legalisation.html',
     'https://www.lanacion.com.ar/propiedades/casas-y-departamentos/a-un-mes-del-mundial-messi-compro-una-mega-casa-en-ibiza-pero-un-problema-no-lo-deja-habitarla-en-nid20102022/',
+    // Nhà chính khoảng 568 m², hồ bơi khoảng 92 m² (theo La Nación 08/2024, ảnh từ portfolio Romano Arquitectura)
+    'https://www.lanacion.com.ar/propiedades/casas-y-departamentos/como-es-la-mansion-de-messi-que-vandalizaron-en-ibiza-nid06082024/',
     // Phun sơn: 06/08/2024, nhóm Futuro Vegetal, sơn đỏ + đen, gọi là "biệt thự trái phép", dẫn báo cáo Oxfam về khí thải của 1% giàu nhất
     'https://www.thelocal.es/20240806/climate-activists-target-messis-mansion-in-spains-ibiza',
     'https://www.news24.com/business/climate-future/news/climate-activists-target-messis-mansion-in-spains-ibiza-20240806',
@@ -145,10 +147,14 @@ export const ep002: Episode = {
       sec: 6.72,
       facts: [{label: 'MUA', value: 'NĂM 2022'}, {label: 'VỊ TRÍ', value: 'CALA TARIDA · IBIZA'}],
     },
-    // "nơi giới siêu giàu tìm đến" → 2 ảnh biệt thự Ibiza do kênh gửi. CHƯA xác minh là căn của Messi → bắt buộc ghi "minh hoạ"
-    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-headland.jpg', credit: 'Biệt thự ở Ibiza · Ảnh minh hoạ', focus: '50% 50%'}, sec: 2.73},
-    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-pool.jpg', credit: 'Biệt thự ở Ibiza · Ảnh minh hoạ', focus: '50% 50%'}, sec: 2.73},
-    {media: {kind: 'image', src: 'bds/ep002/messi-10.jpg', credit: 'Lionel Messi · Ảnh: tổng hợp', focus: '50% 25%'}, sec: 4.18},
+    // "nơi giới siêu giàu tìm đến" → Villa Solstice (biệt thự cho thuê ở Ibiza, KHÔNG phải nhà Messi) → bắt buộc ghi "minh hoạ"
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-solstice.jpg', credit: 'Villa Solstice, Ibiza · Ảnh minh hoạ', focus: '40% 40%'}, sec: 2.73},
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-solstice.jpg', credit: 'Villa Solstice, Ibiza · Ảnh minh hoạ', focus: '85% 85%', zoom: 1.7}, sec: 2.73},
+    {
+      media: {kind: 'image', src: 'bds/ep002/ibiza-messi-villa-aerial.jpg', credit: 'Biệt thự của Messi ở Ibiza (theo báo chí) · Ảnh: tổng hợp', focus: '50% 35%'},
+      sec: 4.18,
+      facts: [{label: 'NHÀ CHÍNH', value: 'KHOẢNG 568 M²'}],
+    },
     {media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '50% 15%', zoom: 1.5}, sec: 2.21},
     {
       media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '0% 30%', zoom: 1.3},
@@ -172,9 +178,9 @@ export const ep002: Episode = {
       sec: 3.66,
       facts: [{label: 'MIAMI · MỸ', value: 'PORSCHE DESIGN TOWER'}],
     },
-    // TODO: đổi sang ảnh nhà Castelldefels khi có file (castelldefels-house.jpg)
+    // Có ảnh nhà Castelldefels (castelldefels-house.jpg) thì có thể đổi
     {
-      media: {kind: 'image', src: 'bds/ep002/messi-10.jpg', credit: 'Lionel Messi · Ảnh: tổng hợp', focus: '50% 40%'},
+      media: {kind: 'image', src: 'bds/ep002/messi-barca-shirt.jpg', credit: 'Messi thời khoác áo Barca · Ảnh: tổng hợp', focus: '50% 30%'},
       sec: 3.28,
       facts: [{label: 'BARCELONA', value: 'CASTELLDEFELS'}],
     },

@@ -3,12 +3,12 @@
 | File | Nội dung | Nguồn | Ghi chú |
 |---|---|---|---|
 | messi-inter-miami.jpg | Messi ăn mừng trong áo Inter Miami (Suárez phía sau) | Do kênh cung cấp, tổng hợp từ báo chí | Chuyển từ .webp |
-| messi-10.jpg | Messi quay lưng, áo số 10 Inter Miami | Do kênh cung cấp, tổng hợp | Ảnh nhỏ 335×597 — nên thay ảnh nét hơn |
 | messi-family-copa.jpg | Messi, Antonela và 3 con bên cúp Copa América 2024 | Do kênh cung cấp, tổng hợp (Instagram gia đình) | KHÔNG phải cúp World Cup |
 | fort-lauderdale-aerial.jpg | Flycam dinh thự ven kênh ở Fort Lauderdale | Do kênh cung cấp, tổng hợp | Nên ghi rõ tên báo/môi giới gốc trước khi đăng |
 | ibiza-vandalised.jpg | Biệt thự Ibiza bị phun sơn, 2 thành viên Futuro Vegetal cầm băng rôn | Ảnh do nhóm Futuro Vegetal phát hành, báo chí đăng lại (08/2024) | Ảnh báo chí — dùng ngắn, có bình luận |
-| ibiza-villa-headland.jpg | Biệt thự trên mũi đá ven biển (flycam) | Do kênh cung cấp (ảnh 300px, đã phóng to) | Kênh nói là căn Ibiza — CHƯA xác minh là của Messi → ghi "Ảnh minh hoạ" |
-| ibiza-villa-pool.jpg | Khu biệt thự trắng, hồ bơi, đảo đá phía xa | Do kênh cung cấp (ảnh 300px, đã phóng to) | Như trên; nhiều ghế tắm nắng, có thể là khách sạn → ghi "Ảnh minh hoạ" |
+| ibiza-villa-solstice.jpg | Villa Solstice — biệt thự cho thuê ven vách đá, Ibiza (1920px) | Do kênh cung cấp | KHÔNG phải nhà Messi → ghi "Ảnh minh hoạ" |
+| ibiza-messi-villa-aerial.jpg | Flycam biệt thự trắng, hồ bơi dài, sân cỏ có khung thành | Do kênh cung cấp, tổng hợp báo chí | Kiến trúc (tường trắng, tường rào đá) khớp ảnh vụ phun sơn; ảnh gốc 399px đã phóng to → hơi mềm |
+| messi-barca-shirt.jpg | Messi giơ áo số 10 Barca | Do kênh cung cấp, tổng hợp | Dùng cho đoạn Castelldefels (không phải ảnh căn nhà) |
 | ibiza-iss.jpg | Đảo Ibiza chụp từ Trạm Vũ trụ Quốc tế (ISS035-E-007431) | NASA, public domain — https://commons.wikimedia.org/wiki/File:Ibiza_ISS035-E-007431.jpg | |
 
 ## Ảnh kênh đã gửi nhưng CHƯA có file trong repo
@@ -19,8 +19,7 @@ Gửi lại dưới dạng file (hoặc đặt vào thư mục này) rồi đổ
 |---|---|---|
 | porsche-tower-car-lift.jpg | Thang máy chở xe Porsche Design Tower | "Một căn hộ ở tòa tháp Porsche Design…" |
 | porsche-tower-interior.jpg | Phòng khách view biển (Sunny Isles) | cùng segment trên |
-| castelldefels-house.jpg | Nhà trắng ở Castelldefels | "Và ngôi nhà ở Castelldefels…" |
-| ibiza-villa-minh-hoa.jpg | Biệt thự trắng cong, hồ bơi | chỉ dùng kèm `credit: 'Ảnh minh hoạ'` — chưa xác minh là căn ở Ibiza |
+| castelldefels-house.jpg | Nhà trắng ở Castelldefels | "Và ngôi nhà ở Castelldefels…" (đang dùng ảnh Messi giơ áo Barca) |
 
 `voice.wav` = giọng tạo bằng VieNeu-TTS (clone giọng dẫn tin từ `voice-presets/bds-news-voice/`), có watermark AI mặc định của VieNeu.
 
