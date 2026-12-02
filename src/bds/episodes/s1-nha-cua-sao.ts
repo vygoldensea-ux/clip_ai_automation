@@ -87,34 +87,100 @@ export const ep001: Episode = {
 };
 
 // ─── TẬP 2 · MESSI ──────────────────────────────────────────────────────────
+// Ảnh: public/bds/ep002/CREDITS.md. Kiểm chứng số liệu: xem refs + ghi chú cuối file CREDITS.
 export const ep002: Episode = {
   id: 'ep002',
   series: 'celeb',
   date: '03/12/2026',
-  source: ['Nguồn: Bloomberg, The Real Deal, CBS', 'Hình ảnh tổng hợp'],
-  title: {headline: ['Messi mua biệt thự', 'ven sông ở Mỹ', 'giá 10,75 triệu USD']},
+  source: ['Nguồn: Ara, Periódico de Ibiza, AFP, CBS', 'Hình ảnh tổng hợp'],
+  title: {
+    headline: ['Messi chi hơn 300 tỷ', 'mua biệt thự Ibiza', 'rồi gặp rắc rối gì?'],
+    sec: 3.9, // = hết câu hook đầu
+    media: {kind: 'image', src: 'bds/ep002/messi-inter-miami.jpg', credit: 'Lionel Messi · Ảnh: tổng hợp', focus: '55% 30%'},
+  },
+  // Công thức kể chuyện: hook nghịch lý có số → mức cược → bối cảnh → cú lật "Nhưng" (~45%) → leo thang → câu chốt → liệt kê nhanh → câu hỏi + tập sau.
   script:
-    'Nếu Ronaldo chọn Bồ Đào Nha, thì Messi lại chọn nước Mỹ. ' +
-    'Tháng chín năm hai nghìn không trăm hai mươi ba, ngay sau khi gia nhập Inter Miami, Messi mua một biệt thự ven sông ở khu Bay Colony, thành phố Fort Lauderdale, bang Florida, với giá khoảng mười phẩy bảy lăm triệu đô la Mỹ, gần ba trăm tỷ đồng. ' +
-    'Căn nhà rộng gần một nghìn mét vuông, có tám phòng ngủ, riêng phòng ngủ chính đã rộng khoảng một trăm năm mươi mét vuông. ' +
-    'Nhà có hơn năm mươi mét mặt nước cùng hai bến đậu thuyền riêng. ' +
-    'Thú vị là chủ cũ mua căn này chưa đầy hai năm trước với giá chín triệu đô, bán cho Messi chênh lệch khoảng một phẩy bảy lăm triệu đô. ' +
-    'So với biệt thự ba mươi lăm triệu euro của Ronaldo, nhà của Messi khiêm tốn hơn khá nhiều. ' +
-    'Bạn thích phong cách của ai hơn? Bình luận cho mình biết nhé.',
+    '[chậm] Tám Quả bóng Vàng. Một chức vô địch World Cup. ' +
+    '// Và một căn nhà hơn ba trăm tỷ đồng… từng không được cấp phép để ở. ' +
+    '[thường] Năm hai nghìn không trăm hai mươi hai, Messi mua một biệt thự khoảng mười một triệu euro ở Cala Tarida, bờ tây đảo Ibiza, Tây Ban Nha. ' +
+    'Ibiza là hòn đảo nghỉ dưỡng nổi tiếng bậc nhất Địa Trung Hải, nơi giới siêu giàu tìm đến để trốn khỏi ống kính. ' +
+    'Gia đình Messi rất kín tiếng. Bên trong căn nhà gần như chưa từng được công khai. ' +
+    '[chậm] Nhưng mua xong, rắc rối mới bắt đầu. ' +
+    '[thường] Theo báo chí Tây Ban Nha, chính quyền địa phương từ chối cấp giấy phép cuối cùng, vì có những phòng xây thêm trong gara, không có trong bản thiết kế được duyệt. ' +
+    '[nhanh] Rồi tháng tám năm hai nghìn không trăm hai mươi tư, một nhóm hoạt động khí hậu phun sơn đỏ và đen lên khắp bức tường trắng. ' +
+    'Họ gọi đây là biệt thự trái phép, và phản đối lượng khí thải của giới siêu giàu. ' +
+    '[chậm] Tiền mua được sự riêng tư. // Nhưng chưa chắc mua được sự yên bình. ' +
+    '[nhanh] Và đó chưa phải tất cả. Ở Mỹ, Messi có dinh thự khoảng mười phẩy bảy lăm triệu đô ở Fort Lauderdale, cách sân Inter Miami chừng tám cây số. ' +
+    'Một căn hộ ở tòa tháp Porsche Design, nơi thang máy chở cả ô tô lên tận cửa nhà. ' +
+    'Và ngôi nhà ở Castelldefels, gắn bó suốt thời khoác áo Barca. ' +
+    '[thường] Theo bạn, căn nào đẹp nhất: Ibiza, Miami hay Barcelona? // Comment ngay, và follow để xem tập sau: căn penthouse của Beckham!',
   refs: [
-    'https://www.bloomberg.com/news/articles/2023-09-11/messi-buys-10-8-million-watefront-mansion-in-florida-suburb',
-    'https://therealdeal.com/miami/2023/09/11/lionel-messi-buys-waterfront-fort-lauderdale-mansion',
+    // Ibiza: mua 02/2022, khoảng 11 triệu euro, Cala Tarida (Sant Josep); bị từ chối giấy phép cuối vì phòng xây thêm trong gara
+    'https://es.ara.cat/gente/messi-compra-finca-legalizar-ibiza-11-millones-euros_1_4479820.html',
+    'https://periodicodeibiza.es/pitiusas/ibiza-news/2022/09/07/1787759/messi-buys-mansion-for-million-ibiza-without-legalisation.html',
+    'https://www.lanacion.com.ar/propiedades/casas-y-departamentos/a-un-mes-del-mundial-messi-compro-una-mega-casa-en-ibiza-pero-un-problema-no-lo-deja-habitarla-en-nid20102022/',
+    // Phun sơn: 06/08/2024, nhóm Futuro Vegetal, sơn đỏ + đen, gọi là "biệt thự trái phép", dẫn báo cáo Oxfam về khí thải của 1% giàu nhất
+    'https://www.thelocal.es/20240806/climate-activists-target-messis-mansion-in-spains-ibiza',
+    'https://www.news24.com/business/climate-future/news/climate-activists-target-messis-mansion-in-spains-ibiza-20240806',
+    // Fort Lauderdale: 10,75 triệu USD, deed 01/09/2023, Bay Colony, 8 phòng ngủ, ~5 dặm tới sân Inter Miami
     'https://www.cbsnews.com/miami/news/messi-buys-10-75-million-dollar-mansion-in-fort-lauderdale-officially-a-south-florida-resident',
+    'https://www.nbcmiami.com/news/local/lionel-messi-buys-10-75-million-waterfront-mansion-in-fort-lauderdale/3109709/',
+    // Porsche Design Tower (Sunny Isles Beach): mua 2019 khoảng 5 triệu USD; sau rao khoảng 7,75 triệu USD — clip KHÔNG nêu giá vì nguồn lệch nhau
+    'https://www.carproperty.com/soccer-legend-lionel-messi-porsche-design-tower-co-ad13934516.htm',
+    // Castelldefels (khu Bellamar), vẫn giữ sau khi rời Barca
+    'https://housing.com/news/lionel-messis-house-barcelona',
+    // 8 Quả bóng Vàng (2023 là lần thứ 8; 2024 Rodri, 2025 Dembélé, 2026 Kane) · World Cup 2022 (2026 thua Tây Ban Nha ở chung kết)
+    'https://ballondor.com/winners',
+    'https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final',
   ],
+  // sec canh theo mốc kết thúc câu của voice (vieneu-voice.py in ra)
   segments: [
-    {media: vid('Messi ra mắt Inter Miami'), sec: 4},
-    {media: img('Biệt thự Messi ở Bay Colony nhìn từ kênh'), sec: 7, facts: [{label: 'MUA', value: '09/2023'}, {label: 'VỊ TRÍ', value: 'FLORIDA · MỸ'}]},
-    {media: img('Mặt tiền biệt thự'), sec: 7, facts: [{label: 'GIÁ MUA', value: 'KHOẢNG 10,75 TRIỆU USD'}, {label: 'QUY ĐỔI', value: 'KHOẢNG 280 TỶ ĐỒNG'}]},
-    {media: img('Nội thất / phòng ngủ chính'), sec: 7, facts: [{label: 'DIỆN TÍCH', value: 'KHOẢNG 975 M²'}, {label: 'PHÒNG NGỦ', value: '8'}]},
-    {media: img('Bến thuyền sau nhà'), sec: 5, facts: [{label: 'MẶT NƯỚC', value: 'KHOẢNG 52 M'}, {label: 'BẾN THUYỀN', value: '2 BẾN RIÊNG'}]},
-    {media: img('Ảnh nhà / Messi ở Miami'), sec: 7, facts: [{label: 'CHỦ CŨ MUA', value: '9 TRIỆU USD (2022)'}]},
-    {media: vid('Cảnh ghép Ronaldo – Messi'), sec: 7},
+    {
+      media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Copa América 2024 · Ảnh: tổng hợp', focus: '50% 30%'},
+      sec: 4.6,
+      facts: [{label: 'GIÁ MUA', value: 'KHOẢNG 11 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 300 TỶ ĐỒNG'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep002/ibiza-iss.jpg', credit: 'Đảo Ibiza nhìn từ trạm ISS · Ảnh: NASA (public domain)', focus: '50% 50%'},
+      sec: 7.5,
+      facts: [{label: 'MUA', value: 'NĂM 2022'}, {label: 'VỊ TRÍ', value: 'CALA TARIDA · IBIZA'}],
+    },
+    // "bờ tây" → soi vào bờ tây đảo
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-iss.jpg', credit: 'Bờ tây đảo Ibiza · Ảnh: NASA (public domain)', focus: '5% 55%', zoom: 1.9}, sec: 6.5},
+    {media: {kind: 'image', src: 'bds/ep002/messi-10.jpg', credit: 'Lionel Messi · Ảnh: tổng hợp', focus: '50% 25%'}, sec: 5.0},
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '50% 15%', zoom: 1.5}, sec: 2.7},
+    {
+      media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '0% 30%', zoom: 1.3},
+      sec: 8.0,
+      facts: [{label: 'GIẤY PHÉP CUỐI', value: 'BỊ TỪ CHỐI (2022)'}, {label: 'LÝ DO', value: 'PHÒNG XÂY THÊM TRONG GARA'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Ảnh: Futuro Vegetal / báo chí · 08/2024', focus: '50% 60%'},
+      sec: 9.0,
+      facts: [{label: 'BIẾN CỐ', value: '08/2024 · BỊ PHUN SƠN'}],
+    },
+    {media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Ảnh: tổng hợp', focus: '50% 60%'}, sec: 4.5},
+    {
+      media: {kind: 'image', src: 'bds/ep002/fort-lauderdale-aerial.jpg', credit: 'Dinh thự ở Fort Lauderdale, Florida · Ảnh: tổng hợp', focus: '35% 60%'},
+      sec: 8.0,
+      facts: [{label: 'FORT LAUDERDALE · MỸ', value: 'KHOẢNG 10,75 TRIỆU USD'}, {label: 'MUA', value: '09/2023 · 8 PHÒNG NGỦ'}],
+    },
+    // TODO: đổi sang ảnh thang máy chở xe / căn hộ Porsche Design Tower khi có file (porsche-tower-*.jpg)
+    {
+      media: {kind: 'image', src: 'bds/ep002/messi-inter-miami.jpg', credit: 'Lionel Messi · Inter Miami · Ảnh: tổng hợp', focus: '60% 30%'},
+      sec: 4.5,
+      facts: [{label: 'SUNNY ISLES · MỸ', value: 'PORSCHE DESIGN TOWER'}],
+    },
+    // TODO: đổi sang ảnh nhà Castelldefels khi có file (castelldefels-house.jpg)
+    {
+      media: {kind: 'image', src: 'bds/ep002/messi-10.jpg', credit: 'Lionel Messi · Ảnh: tổng hợp', focus: '50% 40%'},
+      sec: 3.8,
+      facts: [{label: 'BARCELONA · TÂY BAN NHA', value: 'CASTELLDEFELS'}],
+    },
+    {media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Ảnh: tổng hợp', focus: '50% 40%'}, sec: 8.0},
   ],
+  voice: 'bds/ep002/voice.wav',
+  voiceSec: 80,
 };
 
 // ─── TẬP 3 · BECKHAM ────────────────────────────────────────────────────────
