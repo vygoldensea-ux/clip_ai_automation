@@ -23,6 +23,7 @@ import {
   NameCard,
   PaperBg,
   SeriesSticker,
+  Sfx,
   SourceLabel,
   TornFrame,
   TornMedia,
@@ -34,7 +35,7 @@ import {
 import type {Episode, Segment} from './types';
 
 const TITLE_SEC = 3.5;
-const OUTRO_SEC = 2.5;
+const OUTRO_SEC = 3.5;
 
 // Khung footage ở chế độ 'band'
 const BAND_TOP = 540;
@@ -93,6 +94,7 @@ const TitleCard: React.FC<{ep: Episode}> = ({ep}) => {
       <div style={{position: 'absolute', left: 60, top: PANEL_TOP - 70}}>
         <SeriesSticker series={ep.series} start={3} />
       </div>
+      <Sfx name="tear" at={3} volume={0.45} />
       <div style={{position: 'absolute', left: 80, top: PANEL_TOP + 110, ...fadeUp(frame, 8, 10, 12)}}>
         <DateTag date={ep.date} bg={t.ink} ink={t.paper} />
       </div>
@@ -180,6 +182,8 @@ const SegmentView: React.FC<{seg: Segment; ep: Episode; index: number}> = ({seg,
 
 // ─── OUTRO ───────────────────────────────────────────────────────────────────
 
+const OUTRO_STICKER_AT = 24;
+
 const Outro: React.FC<{ep: Episode}> = ({ep}) => {
   const frame = useCurrentFrame();
   const t = SERIES[ep.series];
@@ -191,11 +195,11 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
         <div style={logoIn}>
           <LogoLockup studioColor={ep.series === 'celeb' ? COLOR.gold : t.ink} />
         </div>
-        <div style={{marginTop: 90, fontSize: 40, fontWeight: 700, lineHeight: 1.3, padding: '0 100px', ...fadeUp(frame, 8, 10)}}>
+        <div style={{marginTop: 90, fontSize: 40, fontWeight: 700, lineHeight: 1.3, padding: '0 100px', ...fadeUp(frame, 10, 10)}}>
           {BRAND.cta}
         </div>
-        <div style={{marginTop: 30, fontSize: 40, fontWeight: 700, ...fadeUp(frame, 14, 10)}}>{BRAND.handle}</div>
-        <div style={{display: 'flex', gap: 14, marginTop: 70, ...fadeUp(frame, 20, 10)}}>
+        <div style={{marginTop: 30, fontSize: 40, fontWeight: 700, ...fadeUp(frame, 16, 10)}}>{BRAND.handle}</div>
+        <div style={{display: 'flex', gap: 14, marginTop: 70}}>
           {(Object.keys(SERIES) as (keyof typeof SERIES)[]).map((k, i) => (
             <TornSticker
               key={k}
@@ -204,12 +208,21 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
               ink={SERIES[k].stickerInk}
               fontSize={28}
               rotate={[-3, 2, -2][i]}
-              start={20 + i * 3}
+              start={OUTRO_STICKER_AT + i * 4}
               seed={`outro-${k}`}
             />
           ))}
         </div>
       </AbsoluteFill>
+      {/* Âm thanh màn kết — khớp từng phần tử xuất hiện */}
+      <Sfx name="whoosh" at={0} volume={0.5} />
+      <Sfx name="impact" at={8} volume={0.7} />
+      <Sfx name="pop" at={10} volume={0.5} />
+      <Sfx name="pop" at={16} volume={0.5} />
+      {[0, 1, 2].map((i) => (
+        <Sfx key={i} name="tear" at={OUTRO_STICKER_AT + i * 4} volume={0.5} />
+      ))}
+      <Sfx name="ding" at={OUTRO_STICKER_AT + 14} volume={0.45} />
     </AbsoluteFill>
   );
 };
@@ -218,12 +231,18 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
 
 export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
   const f = episodeFrames(ep);
-  const frame = useCurrentFrame();
   let cursor = f.title;
-  const musicVol = interpolate(frame, [f.total - 2 * FPS, f.total], [0.1, 0.03], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  // Nhạc nền: thấp dưới giọng đọc → nâng lên ở màn kết → tắt dần 0.6s cuối
+  const music = ep.music === '' ? '' : ep.music ?? BRAND.music;
+  const voiceEnd = ep.voiceSec ? Math.round(ep.voiceSec * FPS) : f.total - f.outro;
+  const bed = ep.voice ? 0.1 : 0.2;
+  const musicVol = (fr: number) =>
+    fr < voiceEnd
+      ? bed
+      : interpolate(fr, [voiceEnd, voiceEnd + 12, f.total - 18, f.total], [bed, 0.32, 0.32, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
   return (
     <AbsoluteFill style={{background: SERIES[ep.series].paper}}>
       <style>{fontCss()}</style>
@@ -245,7 +264,7 @@ export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
       {/* Khung giấy xé phủ ngoài cùng, xuyên suốt clip */}
       <TornFrame theme={SERIES[ep.series]} />
       {ep.voice ? <Audio src={staticFile(ep.voice)} /> : null}
-      {ep.music ? <Audio src={staticFile(ep.music)} volume={musicVol} loop /> : null}
+      {music ? <Audio src={staticFile(music)} volume={musicVol} loop /> : null}
     </AbsoluteFill>
   );
 };

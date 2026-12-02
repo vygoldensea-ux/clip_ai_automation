@@ -16,8 +16,18 @@ Dùng:
     python3 scripts/vieneu-voice.py --episode ep001 --voice "Mai Anh"
 
 Mặc định ghi ra public/bds/<episode>/voice.wav và in độ dài để điền vào `voiceSec`.
+
+NHẤN NHÁ (đánh dấu ngay trong script, học từ cách dẫn Rick's Clips):
+    [chậm]     các câu sau đọc chậm lại (~0.88×) + nghỉ dài sau câu — hook, cú lật, câu chốt
+    [nhanh]    các câu sau đọc nhanh (~1.12×) — đoạn liệt kê / dồn dập
+    [thường]   trở lại tốc độ thường (mỗi nhãn giữ hiệu lực tới nhãn kế tiếp)
+    //         ngắt nhịp ~0.35s giữa câu (tạo hồi hộp trước con số / cú lật)
+    …          giống //, ngắt ngắn trước vế bất ngờ
+Nghỉ giữa các câu mặc định 0.22s (Rick's Clips: trung vị 0.26s, tối đa 0.4s — gần như không có khoảng lặng).
+In ra mốc kết thúc từng câu để canh `sec` của từng đoạn hình.
 """
 import argparse
+import re
 import json
 import subprocess
 import sys
@@ -46,6 +56,49 @@ def episode_script(ep_id: str) -> str:
     if out.returncode != 0:
         sys.exit(f'Không tìm thấy script của tập {ep_id}: {out.stderr.strip()}')
     return out.stdout.strip()
+
+
+SLOW, FAST = 0.88, 1.12
+
+
+def parse_prosody(text: str):
+    """Tách script thành đơn vị đọc theo câu / dấu ngắt, kèm tốc độ + khoảng nghỉ.
+    Nhãn [chậm]/[nhanh]/[thường] giữ hiệu lực cho các câu sau cho tới nhãn kế tiếp."""
+    units = []
+    tag = 'thường'
+    for chunk in re.split(r'(\[(?:chậm|nhanh|thường)\])', text):
+        m = re.fullmatch(r'\[(chậm|nhanh|thường)\]', chunk.strip())
+        if m:
+            tag = m.group(1)
+            continue
+        speed, gap = {'chậm': (SLOW, 0.4), 'nhanh': (FAST, 0.18)}.get(tag, (1.0, 0.22))
+        for sent in re.findall(r'[^.?!]+[.?!]*', chunk):
+            pieces = [p.strip() for p in re.split(r'//|…|\.\.\.', sent) if p.strip(' .')]
+            for i, p in enumerate(pieces):
+                last = i == len(pieces) - 1
+                units.append({'text': p, 'speed': speed, 'pause': gap if last else 0.35, 'tag': tag, 'end_sentence': last})
+    return units
+
+
+def trim_silence(w, sr, thr=0.01):
+    """Cắt lặng đầu/cuối mỗi đơn vị để tự kiểm soát khoảng nghỉ."""
+    import numpy as np
+    idx = np.where(np.abs(w) > thr)[0]
+    if len(idx) == 0:
+        return w
+    pad = int(sr * 0.03)
+    return w[max(0, idx[0] - pad): idx[-1] + pad]
+
+
+def tempo(w, sr, speed):
+    """Đổi tốc độ giữ cao độ (ffmpeg atempo)."""
+    import numpy as np
+    import soundfile as sf
+    with tempfile.TemporaryDirectory() as d:
+        i, o = Path(d) / 'i.wav', Path(d) / 'o.wav'
+        sf.write(i, w, sr)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(i), '-af', f'atempo={speed}', str(o)], check=True)
+        return sf.read(o, dtype='float32')[0]
 
 
 def main() -> None:
@@ -83,15 +136,26 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     kw = {'voice': a.voice} if a.voice else {'ref_audio': a.ref}
     print(f'Đang tạo voice ({len(text.split())} từ) bằng {"giọng " + a.voice if a.voice else "clone " + Path(a.ref).name} …', flush=True)
-    wav = tts.infer(text, temperature=a.temperature, **kw)
+    import numpy as np
 
-    if abs(a.speed - 1.0) > 1e-3:
-        with tempfile.TemporaryDirectory() as d:
-            raw = Path(d) / 'raw.wav'
-            tts.save(wav, raw)
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', f'atempo={a.speed}', str(out)], check=True)
-    else:
-        tts.save(wav, out)
+    units = parse_prosody(text)
+    sr = tts.sample_rate
+    parts, marks, t = [], [], 0.0
+    for u in units:
+        w = tts.infer(u['text'], temperature=a.temperature, **kw)
+        w = trim_silence(np.asarray(w, dtype=np.float32), sr)
+        speed = u['speed'] * a.speed
+        if abs(speed - 1.0) > 1e-3:
+            w = tempo(w, sr, speed)
+        parts.append(w)
+        parts.append(np.zeros(int(sr * u['pause']), dtype=np.float32))
+        t += (len(w) / sr) + u['pause']
+        if u['end_sentence']:
+            marks.append(round(t - u['pause'] / 2, 2))
+        print(f"  {u['tag']:6s} x{speed:.2f} {u['text'][:60]}", flush=True)
+    wav = np.concatenate(parts[:-1]) if len(parts) > 1 else parts[0]
+    tts.save(wav, out)
+    print('Mốc kết thúc câu (giây):', marks)
 
     dur = float(subprocess.run(
         ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(out)],

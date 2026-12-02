@@ -2,6 +2,7 @@
 
 > Template: `src/bds/BdsReel.tsx` · Dữ liệu mỗi tập: `src/bds/episodes/epXXX.ts`
 > Rule của kênh crypto trong `CLAUDE.md` gốc KHÔNG áp dụng cho kênh này.
+> Cách viết hook / dẫn chuyện / nhấn nhá giọng: **`src/bds/STYLE-DAN-CHUYEN.md`**.
 
 ---
 
@@ -57,6 +58,11 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
 - Ảnh Wikimedia Commons (CC BY / CC BY-SA) **bắt buộc** ghi tác giả + giấy phép trong `credit`.
 - Ảnh chỉ minh hoạ khu vực (không phải chính căn nhà) → ghi rõ "Ảnh minh hoạ …" trong `credit`.
 - Ảnh/clip lấy từ báo → `credit: 'Ảnh: <tên báo>'`.
+
+### Âm thanh
+- **Nhạc nền** mặc định `public/bds/music/news-bed.mp3` (112 BPM, kiểu bản tin, tạo bằng code — kênh sở hữu 100%): 10% dưới giọng đọc → 32% ở màn kết → tắt dần. Tập đặt `music: ''` để tắt, hoặc trỏ file khác.
+- **Hiệu ứng** `public/bds/sfx/`: xé giấy khi nhãn series xuất hiện · bật nhẹ mỗi thẻ số liệu · màn kết: gió (logo) → bùm (logo đáp) → bật (CTA, handle) → xé giấy (3 nhãn) → chuông chốt.
+- Tạo lại / chỉnh âm: `python3 scripts/gen-bds-audio.py`.
 
 ## 4. Checklist trước khi đăng
 

@@ -9,7 +9,7 @@ Mở bằng ngôi sao lớn nhất (Ronaldo) → đối thủ (Messi) → góc �
 
 | Tập | Ngày đăng | Ngôi sao | Góc khai thác | Hook |
 |---|---|---|---|---|
-| 1 | Thứ Ba 01/12/2026 | Cristiano Ronaldo | Mở mùa bằng ngôi sao lớn nhất — biệt thự nghỉ hưu | "Một trong những căn nhà đắt nhất Bồ Đào Nha" |
+| 1 | Thứ Ba 01/12/2026 | Cristiano Ronaldo | Nghịch lý: xây xong nhà 35 triệu euro rồi lại muốn bán (kể chuyện kiểu Rick's Clips) | "Ronaldo vừa xây xong… nhưng vài tuần sau, anh muốn bán nó" |
 | 2 | Thứ Năm 03/12/2026 | Lionel Messi | Đối trọng với tập 1 — kéo khán giả xem tiếp | "Nếu Ronaldo chọn Bồ Đào Nha, thì Messi lại chọn nước Mỹ" |
 | 3 | Thứ Bảy 05/12/2026 | David & Victoria Beckham | Góc đầu tư: mua – bán – chênh lệch | "Không chỉ đá bóng giỏi, Beckham còn rất biết đầu tư" |
 | 4 | Thứ Hai 07/12/2026 | Taylor Swift | Tương tác cao: câu đố bài hát ở cuối | "Taylor Swift trả toàn bộ bằng tiền mặt" |
@@ -28,34 +28,37 @@ Mở bằng ngôi sao lớn nhất (Ronaldo) → đối thủ (Messi) → góc �
 
 ## Tập 1 · Cristiano Ronaldo
 
-**Tiêu đề trên màn hình:** Bên trong biệt thự / 35 triệu euro / của Ronaldo
+**Tiêu đề trên màn hình:** Xây xong biệt thự / 35 triệu euro, / Ronaldo lại muốn bán?
 
 **Lời voice (gửi nguyên văn):**
 
-> Cristiano Ronaldo vừa hoàn thiện căn biệt thự được báo chí gọi là một trong những căn nhà đắt nhất Bồ Đào Nha. Căn nhà nằm ở khu Quinta da Marinha, thị trấn Cascais, chỉ cách bờ Đại Tây Dương khoảng hai trăm mét. Theo báo chí Bồ Đào Nha, chi phí ước tính khoảng ba mươi lăm triệu euro, tương đương hơn một nghìn tỷ đồng, cao hơn nhiều so với dự tính ban đầu. Khu đất rộng khoảng mười hai nghìn mét vuông, riêng phần xây dựng khoảng năm nghìn mét vuông. Gây chú ý nhất là gara chứa được khoảng ba mươi chiếc xe, cùng hồ bơi trong nhà, hồ bơi ngoài trời và phòng chiếu phim riêng. Đây được cho là nơi Ronaldo và gia đình sẽ sống sau khi giải nghệ. Ba mươi lăm triệu euro cho một căn nhà nghỉ hưu, bạn thấy có xứng đáng không? Tập sau, mình sẽ xem đối thủ truyền kiếp Messi đang sống ở đâu.
+> [chậm] Ronaldo vừa xây xong một trong những căn nhà đắt nhất Bồ Đào Nha. // Nhưng chỉ vài tuần sau, báo chí đưa tin… anh muốn bán nó. [thường] Căn biệt thự nằm ở Quinta da Marinha, thị trấn Cascais, cách bờ Đại Tây Dương chỉ khoảng hai trăm mét. [nhanh] Gara chứa khoảng ba mươi chiếc xe. Hồ bơi trong nhà. Hồ bơi ngoài trời. Phòng chiếu phim riêng. [thường] Đây được cho là nơi Ronaldo sẽ sống sau khi giải nghệ. Nhưng công trình cứ đội vốn. // Chi phí ước tính lên tới khoảng ba mươi lăm triệu euro, hơn một nghìn tỷ đồng. [chậm] Rồi khi căn nhà gần xong, một vấn đề lộ ra. [thường] Từ những khu đất xung quanh, người ta có thể nhìn vào bên trong. [nhanh] Theo báo idealista, Ronaldo tìm cách mua lại các khu đất bên cạnh. Nhưng không phải chủ đất nào cũng chịu bán. [chậm] Và căn nhà ba mươi lăm triệu euro… được cho là đang được rao bán. [thường] Tiền mua được gara ba mươi chiếc xe. // Nhưng chưa chắc mua được sự riêng tư. Tập sau, mình xem Messi chọn nhà ở Mỹ ra sao nhé.
 
 **Shot list & thẻ số liệu**
 
 | # | Giây | Cảnh cần tìm | Thẻ số liệu |
 |---|---|---|---|
-| 1 | 2.4s | ✅ `bds/ep001/villa-render-couple.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | — |
-| 2 | 6.5s | ✅ `bds/ep001/villa-aerial.jpg` — Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp | VỊ TRÍ: CASCAIS · BỒ ĐÀO NHA · CÁCH BIỂN: KHOẢNG 200 M |
-| 3 | 8.3s | ✅ `bds/ep001/villa-render-front.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | CHI PHÍ: KHOẢNG 35 TRIỆU EURO · QUY ĐỔI: HƠN 1.000 TỶ ĐỒNG |
-| 4 | 4.7s | ✅ `bds/ep001/villa-aerial.jpg` — Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp | KHU ĐẤT: KHOẢNG 12.000 M² · XÂY DỰNG: KHOẢNG 5.000 M² |
-| 5 | 7s | ✅ `bds/ep001/villa-render-couple.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | GARA: KHOẢNG 30 XE · TIỆN ÍCH: 2 HỒ BƠI · RẠP PHIM |
-| 6 | 3.9s | ✅ `bds/ep001/ronaldo-3.jpg` — Cristiano Ronaldo · Mehrdad Esfahani / SNN | — |
-| 7 | 8.6s | ✅ `bds/ep001/villa-render-front.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | — |
+| 1 | 4.5s | ✅ `bds/ep001/villa-render-couple.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | — |
+| 2 | 6s | ✅ `bds/ep001/villa-aerial.jpg` — Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp | VỊ TRÍ: CASCAIS · BỒ ĐÀO NHA · CÁCH BIỂN: KHOẢNG 200 M |
+| 3 | 5.1s | ✅ `bds/ep001/villa-render-couple.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | GARA: KHOẢNG 30 XE · TIỆN ÍCH: 2 HỒ BƠI · RẠP PHIM |
+| 4 | 3.2s | ✅ `bds/ep001/ronaldo-3.jpg` — Cristiano Ronaldo · Mehrdad Esfahani / SNN | — |
+| 5 | 5.6s | ✅ `bds/ep001/villa-render-front.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | CHI PHÍ: KHOẢNG 35 TRIỆU EURO · QUY ĐỔI: HƠN 1.000 TỶ ĐỒNG |
+| 6 | 6.7s | ✅ `bds/ep001/villa-aerial.jpg` — Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp | — |
+| 7 | 5.4s | ✅ `bds/ep001/villa-aerial.jpg` — Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp | NGUỒN: IDEALISTA · 01/2026 |
+| 8 | 4.6s | ✅ `bds/ep001/villa-render-front.jpg` — Ảnh phối cảnh thiết kế · Nguồn: tổng hợp | TÌNH TRẠNG: ĐƯỢC CHO LÀ RAO BÁN |
+| 9 | 7.8s | ✅ `bds/ep001/ronaldo-3.jpg` — Cristiano Ronaldo · Mehrdad Esfahani / SNN | — |
 
-**Caption đăng bài:** Ronaldo vừa hoàn thiện biệt thự 35 triệu euro để nghỉ hưu 🏡⚽ Bạn thấy có xứng đáng không?
+**Caption đăng bài:** Xây xong biệt thự 35 triệu euro, Ronaldo lại muốn bán? 🏡 Tiền mua được gara 30 xe, nhưng chưa chắc mua được sự riêng tư.
 
 **Hashtag:** #ronaldo #nhacuasao #batdongsan #biethu #vutrubds
 
-**⚠️ Kiểm chứng:** Chi phí là ƯỚC TÍNH báo chí (các báo đưa từ 25–42 triệu USD). Diện tích & gara 30 xe chỉ từ 1–2 báo. Tin "Ronaldo rao bán vì thiếu riêng tư" CHƯA xác nhận → không nhắc.
+**⚠️ Kiểm chứng:** Chi phí là ƯỚC TÍNH báo chí (các báo đưa từ 25–42 triệu USD). Tin bị nhìn vào từ đất xung quanh, mua đất bên cạnh không thành và rao bán: theo idealista (01/2026), Ronaldo CHƯA xác nhận → giữ các cụm "theo báo idealista", "được cho là". Không bịa lời thoại của Ronaldo.
 
 **Nguồn:**
 - https://www.idealista.pt/en/news/luxury-real-estate-in-portugal/2026/01/14/73335-cristiano-ronaldo-s-eu35-million-cascais-mansion-finally-ready-far-above
-- https://www.elespectador.com/revista-vea/famosos/cristiano-ronaldo-y-georgina-estrenan-mansion-seria-la-mas-cara-de-portugal-cuanto-cuesta/
-- https://www.band.com.br/entretenimento/melhor-da-tarde/noticias/veja-mansao-de-r-215-milhoes-de-cristiano-ronaldo-com-garagem-subterranea-202601201447
+- https://www.idealista.pt/en/news/node/73401
+- https://www.idealista.pt/en/news/luxury-real-estate-in-portugal/2026/01/21/73517-cristiano-ronaldo-puts-his-eu35-million-cascais-mansion-up-for-sale-over
+- https://www.portugal.com/news/ronaldo-lists-e35-million-cascais-mansion-just-weeks-after-completion-over-privacy-concerns/
 
 ---
 

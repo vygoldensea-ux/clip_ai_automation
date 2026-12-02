@@ -14,7 +14,18 @@ export const BRAND = {
   icon: 'bds/brand/icon-g.png',
   handle: '@vutrubatdongsan', // TODO: chốt handle thật
   cta: 'THEO DÕI ĐỂ KHÔNG LỠ TIN NHÀ ĐẤT',
+  /** Nhạc nền mặc định của kênh (tạo bằng scripts/gen-bds-audio.py) — tập có thể ghi đè bằng `music` */
+  music: 'bds/music/news-bed.mp3',
 };
+
+/** Hiệu ứng âm thanh (tạo bằng scripts/gen-bds-audio.py — kênh sở hữu 100%) */
+export const SFX = {
+  whoosh: 'bds/sfx/whoosh.wav',
+  impact: 'bds/sfx/impact.wav',
+  pop: 'bds/sfx/pop.wav',
+  tear: 'bds/sfx/tear.wav',
+  ding: 'bds/sfx/ding.wav',
+} as const;
 
 /**
  * Bảng màu — lấy theo mẫu UI giấy xé (đỏ / kem / vàng) + vàng gold của icon G.

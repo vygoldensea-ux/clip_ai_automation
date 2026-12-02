@@ -22,56 +22,66 @@ export const ep001: Episode = {
   date: '01/12/2026',
   source: ['Nguồn: idealista, báo chí Bồ Đào Nha', 'Hình ảnh tổng hợp'],
   title: {
-    headline: ['Bên trong biệt thự', '35 triệu euro', 'của Ronaldo'],
+    headline: ['Xây xong biệt thự', '35 triệu euro,', 'Ronaldo lại muốn bán?'],
+    sec: 4.0, // = hết câu hook đầu tiên
     media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 45%'},
   },
+  // Kịch bản kể chuyện (công thức Rick's Clips): nghịch lý mở đầu → bối cảnh → đội vốn → cú lật → chốt bỏ ngỏ.
+  // [chậm]/[nhanh]/[thường] và // là dấu nhấn nhá cho scripts/vieneu-voice.py (không đọc thành tiếng).
   script:
-    'Cristiano Ronaldo vừa hoàn thiện căn biệt thự được báo chí gọi là một trong những căn nhà đắt nhất Bồ Đào Nha. ' +
-    'Căn nhà nằm ở khu Quinta da Marinha, thị trấn Cascais, chỉ cách bờ Đại Tây Dương khoảng hai trăm mét. ' +
-    'Theo báo chí Bồ Đào Nha, chi phí ước tính khoảng ba mươi lăm triệu euro, tương đương hơn một nghìn tỷ đồng, cao hơn nhiều so với dự tính ban đầu. ' +
-    'Khu đất rộng khoảng mười hai nghìn mét vuông, riêng phần xây dựng khoảng năm nghìn mét vuông. ' +
-    'Gây chú ý nhất là gara chứa được khoảng ba mươi chiếc xe, cùng hồ bơi trong nhà, hồ bơi ngoài trời và phòng chiếu phim riêng. ' +
-    'Đây được cho là nơi Ronaldo và gia đình sẽ sống sau khi giải nghệ. ' +
-    'Ba mươi lăm triệu euro cho một căn nhà nghỉ hưu, bạn thấy có xứng đáng không? ' +
-    'Tập sau, mình sẽ xem đối thủ truyền kiếp Messi đang sống ở đâu.',
+    '[chậm] Ronaldo vừa xây xong một trong những căn nhà đắt nhất Bồ Đào Nha. // Nhưng chỉ vài tuần sau, báo chí đưa tin… anh muốn bán nó. ' +
+    '[thường] Căn biệt thự nằm ở Quinta da Marinha, thị trấn Cascais, cách bờ Đại Tây Dương chỉ khoảng hai trăm mét. ' +
+    '[nhanh] Gara chứa khoảng ba mươi chiếc xe. Hồ bơi trong nhà. Hồ bơi ngoài trời. Phòng chiếu phim riêng. ' +
+    '[thường] Đây được cho là nơi Ronaldo sẽ sống sau khi giải nghệ. ' +
+    'Nhưng công trình cứ đội vốn. // Chi phí ước tính lên tới khoảng ba mươi lăm triệu euro, hơn một nghìn tỷ đồng. ' +
+    '[chậm] Rồi khi căn nhà gần xong, một vấn đề lộ ra. ' +
+    '[thường] Từ những khu đất xung quanh, người ta có thể nhìn vào bên trong. ' +
+    '[nhanh] Theo báo idealista, Ronaldo tìm cách mua lại các khu đất bên cạnh. Nhưng không phải chủ đất nào cũng chịu bán. ' +
+    '[chậm] Và căn nhà ba mươi lăm triệu euro… được cho là đang được rao bán. ' +
+    '[thường] Tiền mua được gara ba mươi chiếc xe. // Nhưng chưa chắc mua được sự riêng tư. ' +
+    'Tập sau, mình xem Messi chọn nhà ở Mỹ ra sao nhé.',
   refs: [
     'https://www.idealista.pt/en/news/luxury-real-estate-in-portugal/2026/01/14/73335-cristiano-ronaldo-s-eu35-million-cascais-mansion-finally-ready-far-above',
-    'https://www.elespectador.com/revista-vea/famosos/cristiano-ronaldo-y-georgina-estrenan-mansion-seria-la-mas-cara-de-portugal-cuanto-cuesta/',
-    'https://www.band.com.br/entretenimento/melhor-da-tarde/noticias/veja-mansao-de-r-215-milhoes-de-cristiano-ronaldo-com-garagem-subterranea-202601201447',
+    'https://www.idealista.pt/en/news/node/73401',
+    'https://www.idealista.pt/en/news/luxury-real-estate-in-portugal/2026/01/21/73517-cristiano-ronaldo-puts-his-eu35-million-cascais-mansion-up-for-sale-over',
+    'https://www.portugal.com/news/ronaldo-lists-e35-million-cascais-mansion-just-weeks-after-completion-over-privacy-concerns/',
   ],
   // Ảnh căn biệt thự: flycam (villa-aerial) + 2 ảnh phối cảnh thiết kế (render) — nguồn tổng hợp.
   // Ảnh Ronaldo: Wikimedia Commons (bắt buộc ghi tác giả). Chi tiết: public/bds/ep001/CREDITS.md
   // sec = thời lượng từng đoạn, canh theo mốc kết thúc câu của voice; voiceSec tự co giãn khi đổi giọng
   segments: [
-    {media: {kind: 'image', src: 'bds/ep001/villa-render-couple.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '0% 50%'}, sec: 2.4},
+    {media: {kind: 'image', src: 'bds/ep001/villa-render-couple.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '0% 50%'}, sec: 4.5},
     {
       media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 15%'},
-      sec: 5.6,
+      sec: 6.0,
       facts: [{label: 'VỊ TRÍ', value: 'CASCAIS · BỒ ĐÀO NHA'}, {label: 'CÁCH BIỂN', value: 'KHOẢNG 200 M'}],
     },
     {
-      media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '35% 50%'},
-      sec: 9.9,
-      facts: [{label: 'CHI PHÍ', value: 'KHOẢNG 35 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 1.000 TỶ ĐỒNG'}],
-    },
-    {
-      media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 60%'},
-      sec: 4.4,
-      facts: [{label: 'KHU ĐẤT', value: 'KHOẢNG 12.000 M²'}, {label: 'XÂY DỰNG', value: 'KHOẢNG 5.000 M²'}],
-    },
-    {
       media: {kind: 'image', src: 'bds/ep001/villa-render-couple.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '85% 60%'},
-      sec: 6.6,
+      sec: 5.1,
       facts: [{label: 'GARA', value: 'KHOẢNG 30 XE'}, {label: 'TIỆN ÍCH', value: '2 HỒ BƠI · RẠP PHIM'}],
     },
+    {media: {kind: 'image', src: 'bds/ep001/ronaldo-3.jpg', credit: 'Cristiano Ronaldo · Mehrdad Esfahani / SNN', focus: '80% 35%'}, sec: 3.2},
     {
-      media: {kind: 'image', src: 'bds/ep001/ronaldo-3.jpg', credit: 'Cristiano Ronaldo · Mehrdad Esfahani / SNN', focus: '80% 35%'},
-      sec: 3.9,
+      media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '35% 50%'},
+      sec: 5.6,
+      facts: [{label: 'CHI PHÍ', value: 'KHOẢNG 35 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 1.000 TỶ ĐỒNG'}],
     },
-    {media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '85% 50%'}, sec: 8.4},
+    {media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '90% 20%'}, sec: 6.7},
+    {
+      media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '0% 30%'},
+      sec: 5.4,
+      facts: [{label: 'NGUỒN', value: 'IDEALISTA · 01/2026'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '85% 50%'},
+      sec: 4.6,
+      facts: [{label: 'TÌNH TRẠNG', value: 'ĐƯỢC CHO LÀ RAO BÁN'}],
+    },
+    {media: {kind: 'image', src: 'bds/ep001/ronaldo-3.jpg', credit: 'Cristiano Ronaldo · Mehrdad Esfahani / SNN', focus: '60% 35%'}, sec: 7.8},
   ],
   voice: 'bds/ep001/voice.wav', // VieNeu-TTS clone giọng dẫn tin — python3 scripts/vieneu-voice.py --episode ep001
-  voiceSec: 44.2,
+  voiceSec: 52.3,
 };
 
 // ─── TẬP 2 · MESSI ──────────────────────────────────────────────────────────

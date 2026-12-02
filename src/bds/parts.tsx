@@ -4,9 +4,9 @@
  * khung giấy xé quanh toàn video; nhãn series dạng nhãn dán xé.
  */
 import React from 'react';
-import {AbsoluteFill, Img, OffthreadVideo, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
-import {BRAND, COLOR, FPS, FONT, SERIES, WORDMARK_STYLE} from './brand';
+import {BRAND, COLOR, FPS, FONT, SERIES, SFX, WORDMARK_STYLE} from './brand';
 import type {Theme} from './brand';
 import type {Caption, Fact, LowerThird, Media, Series} from './types';
 
@@ -24,6 +24,15 @@ const usePop = (start: number) => {
 };
 
 export const TEXT_SHADOW = '0 3px 0 rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.55)';
+
+// ─── ÂM THANH ────────────────────────────────────────────────────────────────
+
+/** Phát 1 hiệu ứng âm thanh tại `at` (frame, tính trong Sequence cha) */
+export const Sfx: React.FC<{name: keyof typeof SFX; at: number; volume?: number}> = ({name, at, volume = 0.6}) => (
+  <Sequence from={Math.max(0, Math.round(at))} durationInFrames={2 * FPS} layout="none">
+    <Audio src={staticFile(SFX[name])} volume={volume} />
+  </Sequence>
+);
 
 // ─── GIẤY XÉ ─────────────────────────────────────────────────────────────────
 
@@ -292,6 +301,9 @@ export const FactCards: React.FC<{facts: Fact[]; top: number; series: Series}> =
   const t = SERIES[series];
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', flexDirection: 'column', gap: 20}}>
+      {facts.map((f, i) => (
+        <Sfx key={`sfx-${f.label}`} name="pop" at={(f.at ?? 0.4 + i * 0.5) * fps} volume={0.35} />
+      ))}
       {facts.map((f, i) => {
         const start = Math.round((f.at ?? 0.4 + i * 0.5) * fps);
         const p = spring({frame: frame - start, fps, config: {damping: 13, stiffness: 170}});
