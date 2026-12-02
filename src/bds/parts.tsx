@@ -162,7 +162,7 @@ const Placeholder: React.FC<{media: Media}> = ({media}) => (
 export const MediaView: React.FC<{media: Media; zoom?: boolean}> = ({media, zoom = true}) => {
   const frame = useCurrentFrame();
   if (!media.src) return <Placeholder media={media} />;
-  const scale = zoom ? interpolate(frame, [0, 10 * FPS], [1, 1.08], clamp) : 1;
+  const scale = (media.zoom ?? 1) * (zoom ? interpolate(frame, [0, 10 * FPS], [1, 1.08], clamp) : 1);
   const style: React.CSSProperties = {
     width: '100%',
     height: '100%',

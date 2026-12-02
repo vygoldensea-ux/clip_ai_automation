@@ -22,6 +22,8 @@ export type Media = {
   credit?: string;
   /** Điểm lấy nét khi ảnh bị cắt (CSS object-position), vd '80% 40%' = lệch phải, hơi lên trên */
   focus?: string;
+  /** Phóng to sẵn (1 = vừa khung). Dùng cùng `focus` để soi vào 1 góc ảnh, vd zoom 1.8 + focus '95% 5%' */
+  zoom?: number;
 };
 
 export type Caption = {

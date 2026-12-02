@@ -52,7 +52,7 @@ export const ep001: Episode = {
   segments: [
     {media: {kind: 'image', src: 'bds/ep001/villa-render-couple.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '0% 50%'}, sec: 4.5},
     {
-      media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 15%'},
+      media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 60%', zoom: 1.25},
       sec: 6.0,
       facts: [{label: 'VỊ TRÍ', value: 'CASCAIS · BỒ ĐÀO NHA'}, {label: 'CÁCH BIỂN', value: 'KHOẢNG 200 M'}],
     },
@@ -67,9 +67,11 @@ export const ep001: Episode = {
       sec: 5.6,
       facts: [{label: 'CHI PHÍ', value: 'KHOẢNG 35 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 1.000 TỶ ĐỒNG'}],
     },
-    {media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '90% 20%'}, sec: 6.7},
+    // "nhìn vào từ xung quanh" → soi vào toà nhà hàng xóm góc trên phải ảnh flycam
+    {media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '100% 0%', zoom: 1.9}, sec: 6.7},
     {
-      media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '0% 30%'},
+      // "mua lại các khu đất bên cạnh" → soi vào khu đất / bãi xe phía sau
+      media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '30% 0%', zoom: 1.6},
       sec: 5.4,
       facts: [{label: 'NGUỒN', value: 'IDEALISTA · 01/2026'}],
     },
