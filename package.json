@@ -11,7 +11,8 @@
     "preview": "remotion preview src/index.ts",
     "voice": "bash scripts/generate-voice.sh",
     "voice:bds": "VOICE_REF=public/voices/bds-voice.mp3 bash scripts/generate-voice.sh",
-    "voice:vieneu": "python3 scripts/vieneu-voice.py"
+    "voice:vieneu": "python3 scripts/vieneu-voice.py",
+    "render:bds": "bash scripts/render-bds.sh"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.379",

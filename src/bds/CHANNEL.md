@@ -51,7 +51,7 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
    - Canh lại `sec` từng đoạn theo chỗ ngắt câu: `ffmpeg -i voice.wav -af silencedetect=noise=-38dB:d=0.18 -f null -`
 5. **Tạo file dữ liệu** `src/bds/episodes/epXXX.ts` (copy từ `demo.ts`) → thêm vào `EPISODES` trong `episodes/index.ts`
 6. **Preview:** `npm run preview` → chọn composition `Bds-epXXX`
-7. **Render:** `npx remotion render src/index.ts Bds-epXXX outputs/bds/epXXX.mp4 --codec h264 --pixel-format yuv420p`
+7. **Render:** `npm run render:bds -- epXXX` → `outputs/bds/epXXX.mp4`, đã chuẩn hoá âm lượng -14 LUFS (chuẩn TikTok/Reels)
 
 ### Ảnh & nguồn ảnh
 - Mỗi media có thể thêm `credit` (dòng nhỏ trên ảnh) và `focus` (vùng lấy nét khi ảnh bị cắt, vd `'80% 35%'`).
