@@ -1,7 +1,9 @@
 /**
  * Nhận diện kênh Vũ Trụ Bất Động Sản (Golden Sea Studio).
- * Logo gốc: public/bds/brand/logo-source.png · Icon G: public/bds/brand/icon-g.png
- * Font: Goldman (Google Fonts, OFL) — đúng font của wordmark logo, hỗ trợ đủ dấu tiếng Việt.
+ * Logo (12/2026): khối đỏ + chữ vàng 2 dòng "VŨ TRỤ / BẤT ĐỘNG SẢN" (font Goldman), không còn icon G.
+ *   Ảnh tham chiếu: public/bds/brand/logo-ref-2026.png (dấu trong ảnh bị lệch → video luôn GÕ chữ bằng font).
+ *   File logo chuẩn xuất từ code: public/bds/brand/logo.png (composition `Bds-Logo`, xem CHANNEL.md).
+ * Font: Goldman (Google Fonts, OFL) — hỗ trợ đủ dấu tiếng Việt.
  * Đổi màu / tên / handle ở ĐÂY — mọi tập tự cập nhật theo.
  */
 import {staticFile} from 'remotion';
@@ -11,7 +13,8 @@ export const BRAND = {
   name: 'VŨ TRỤ BĐS', // bản rút gọn cho logo góc màn hình
   full: 'VŨ TRỤ BẤT ĐỘNG SẢN',
   studio: 'GOLDEN SEA STUDIO',
-  icon: 'bds/brand/icon-g.png',
+  /** 2 dòng chữ trong logo */
+  logo: ['VŨ TRỤ', 'BẤT ĐỘNG SẢN'] as const,
   handle: '@vutrubatdongsan', // TODO: chốt handle thật
   cta: 'THEO DÕI ĐỂ KHÔNG LỠ TIN NHÀ ĐẤT',
   /** Nhạc nền mặc định của kênh (tạo bằng scripts/gen-bds-audio.py) — tập có thể ghi đè bằng `music` */
@@ -39,6 +42,13 @@ export const COLOR = {
   outline: '#7A0A0E', // viền chữ wordmark
   cream: '#F8F4EB', // giấy kem
   white: '#FFFFFF',
+};
+
+/** Màu logo — lấy mẫu từ logo 12/2026 */
+export const LOGO = {
+  bg: '#A01E18', // nền đỏ
+  ink: '#FFD600', // chữ vàng
+  stroke: '#764103', // viền chữ nâu thẫm
 };
 
 /** Theme giấy xé cho từng mạch nội dung */

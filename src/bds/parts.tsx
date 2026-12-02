@@ -6,7 +6,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
-import {BRAND, COLOR, FPS, FONT, SERIES, SFX, WORDMARK_STYLE} from './brand';
+import {BRAND, COLOR, FPS, FONT, LOGO, SERIES, SFX, WORDMARK_STYLE} from './brand';
 import type {Theme} from './brand';
 import type {Caption, Fact, LowerThird, Media, Series} from './types';
 
@@ -201,28 +201,53 @@ export const TornMedia: React.FC<{media: Media; top: number; height: number; rim
 
 // ─── LOGO / NHÃN ─────────────────────────────────────────────────────────────
 
-export const BrandIcon: React.FC<{size: number}> = ({size}) => (
-  <Img src={staticFile(BRAND.icon)} style={{width: size, height: size, display: 'block', boxShadow: '0 4px 12px rgba(0,0,0,0.3)'}} />
-);
-
-/** Logo góc màn hình: icon G + "VŨ TRỤ BĐS" vàng viền đỏ thẫm */
-export const LogoBug: React.FC<{size?: number}> = ({size = 1}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: 14 * size, fontFamily: FONT}}>
-    <BrandIcon size={60 * size} />
-    <div style={{...WORDMARK_STYLE, fontWeight: 700, fontSize: 40 * size, letterSpacing: 1}}>{BRAND.name}</div>
+/** 2 dòng chữ logo "VŨ TRỤ / BẤT ĐỘNG SẢN" — gõ bằng font Goldman để dấu tiếng Việt nằm đúng chỗ */
+const LogoWords: React.FC<{fontSize: number}> = ({fontSize}) => (
+  <div
+    style={{
+      fontFamily: FONT,
+      fontWeight: 700,
+      fontSize,
+      lineHeight: 1.5,
+      textAlign: 'center',
+      whiteSpace: 'nowrap',
+      color: LOGO.ink,
+      WebkitTextStroke: `${Math.max(1.5, fontSize * 0.045)}px ${LOGO.stroke}`,
+      paintOrder: 'stroke fill',
+    }}
+  >
+    <div>{BRAND.logo[0]}</div>
+    <div>{BRAND.logo[1]}</div>
   </div>
 );
 
-/** Lockup đầy đủ như logo gốc: icon / GOLDEN SEA STUDIO / VŨ TRỤ BẤT ĐỘNG SẢN */
-export const LogoLockup: React.FC<{studioColor: string}> = ({studioColor}) => (
-  <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: FONT}}>
-    <BrandIcon size={130} />
-    <div style={{marginTop: 24, color: studioColor, fontWeight: 700, fontSize: 40, letterSpacing: 4}}>{BRAND.studio}</div>
-    <div style={{marginTop: 16, ...WORDMARK_STYLE, WebkitTextStroke: `7px ${COLOR.outline}`, textShadow: `0 6px 0 ${COLOR.outline}`, fontWeight: 700, fontSize: 70, whiteSpace: 'nowrap'}}>
-      {BRAND.full}
-    </div>
+/** Logo khối đỏ ôm sát chữ — dùng trong video (góc màn hình, màn kết) */
+export const LogoMark: React.FC<{fontSize?: number}> = ({fontSize = 30}) => (
+  <div
+    style={{
+      background: LOGO.bg,
+      padding: `${fontSize * 0.35}px ${fontSize * 0.7}px`,
+      borderRadius: fontSize * 0.18,
+      boxShadow: `0 ${fontSize * 0.15}px ${fontSize * 0.5}px rgba(0,0,0,0.35)`,
+      display: 'inline-block',
+    }}
+  >
+    <LogoWords fontSize={fontSize} />
   </div>
 );
+
+/** Logo vuông đầy đủ (avatar kênh, file public/bds/brand/logo.png) — tỷ lệ theo logo gốc */
+export const LogoSquare: React.FC<{size: number}> = ({size}) => (
+  <div style={{width: size, height: size, background: LOGO.bg, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+    <LogoWords fontSize={size * 0.062} />
+  </div>
+);
+
+/** Logo góc màn hình */
+export const LogoBug: React.FC<{size?: number}> = ({size = 1}) => <LogoMark fontSize={30 * size} />;
+
+/** Logo màn kết */
+export const LogoLockup: React.FC = () => <LogoMark fontSize={78} />;
 
 /** Dòng nguồn góc trên trái. onPaper = chữ màu mực trên giấy; ngược lại chữ trắng có bóng (trên footage) */
 export const SourceLabel: React.FC<{lines: string[]; color: string; shadow?: boolean}> = ({lines, color, shadow}) => (

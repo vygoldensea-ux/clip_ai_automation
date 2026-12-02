@@ -50,8 +50,9 @@ Hình ảnh: phụ đề **từng từ một** to giữa màn hình, camera luô
 
 | Dấu | Tác dụng | Dùng cho |
 |---|---|---|
-| `[chậm]` | các câu sau đọc 0,88× + nghỉ 0,4s | hook, cú lật, câu chốt |
-| `[nhanh]` | các câu sau đọc 1,12× + nghỉ 0,18s | liệt kê, dồn dập, bằng chứng |
+| `[chậm]` | các câu sau đọc 0,86×, hạ giọng 0,4 nửa cung + nghỉ 0,4s | hook, cú lật, câu chốt |
+| `[nhanh]` | các câu sau đọc 1,14×, nâng giọng 0,5 nửa cung + nghỉ 0,18s | liệt kê, dồn dập, bằng chứng |
+| `?` / `!` cuối câu | tự lên giọng +1 / +0,6 nửa cung | câu hỏi kết, câu cảm thán |
 | `[thường]` | trở lại 1,0× + nghỉ 0,22s | kể diễn biến |
 | `//` hoặc `…` | ngắt 0,35s giữa câu | trước con số / vế bất ngờ |
 

@@ -23,6 +23,9 @@ NHẤN NHÁ (đánh dấu ngay trong script, học từ cách dẫn Rick's Clips
     [thường]   trở lại tốc độ thường (mỗi nhãn giữ hiệu lực tới nhãn kế tiếp)
     //         ngắt nhịp ~0.35s giữa câu (tạo hồi hộp trước con số / cú lật)
     …          giống //, ngắt ngắn trước vế bất ngờ
+CẢM XÚC (tự động, tắt bằng --flat): [chậm] hạ giọng nhẹ cho câu nặng ký, [nhanh] nâng giọng cho đoạn dồn dập,
+    câu hỏi "?" lên giọng, câu "!" tươi hơn. Giọng mặc định: --pitch +1 nửa cung (giữ formant, không méo).
+MƯỢT (tắt bằng --raw): fade 12ms mỗi câu chống tiếng tách + lọc ồn thấp, de-ess, giảm gắt 3 kHz, ấm 220 Hz, nén nhẹ.
 Nghỉ giữa các câu mặc định 0.22s (Rick's Clips: trung vị 0.26s, tối đa 0.4s — gần như không có khoảng lặng).
 In ra mốc kết thúc từng câu để canh `sec` của từng đoạn hình.
 """
@@ -35,7 +38,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_REF = ROOT / 'voice-presets/bds-news-voice/segments/ref-5s-08_55-13_55.wav'
+# ref-00_30-08_15: cao độ trung vị ~279 Hz, biên độ cảm xúc lớn nhất trong 5 đoạn mẫu (đo bằng librosa.pyin)
+DEFAULT_REF = ROOT / 'voice-presets/bds-news-voice/segments/ref-00_30-08_15.wav'
 
 
 def episode_script(ep_id: str) -> str:
@@ -58,7 +62,10 @@ def episode_script(ep_id: str) -> str:
     return out.stdout.strip()
 
 
-SLOW, FAST = 0.88, 1.12
+SLOW, FAST = 0.86, 1.14
+# Lệch cao độ (nửa cung) theo nhịp — tạo đường lên xuống có cảm xúc thay vì đọc đều đều
+EMO_PITCH = {'chậm': -0.4, 'nhanh': 0.5, 'thường': 0.0}
+EMO_END = {'?': 1.0, '!': 0.6}
 
 
 def parse_prosody(text: str):
@@ -76,7 +83,9 @@ def parse_prosody(text: str):
             pieces = [p.strip() for p in re.split(r'//|…|\.\.\.', sent) if p.strip(' .')]
             for i, p in enumerate(pieces):
                 last = i == len(pieces) - 1
-                units.append({'text': p, 'speed': speed, 'pause': gap if last else 0.35, 'tag': tag, 'end_sentence': last})
+                end = sent.strip()[-1:] if last else ''
+                units.append({'text': p, 'speed': speed, 'pause': gap if last else 0.35, 'tag': tag, 'end_sentence': last,
+                              'emo': EMO_PITCH[tag] + EMO_END.get(end, 0.0)})
     return units
 
 
@@ -90,15 +99,42 @@ def trim_silence(w, sr, thr=0.01):
     return w[max(0, idx[0] - pad): idx[-1] + pad]
 
 
-def tempo(w, sr, speed):
-    """Đổi tốc độ giữ cao độ (ffmpeg atempo)."""
-    import numpy as np
+def tempo(w, sr, speed, semitones=0.0):
+    """Đổi tốc độ + cao độ, giữ formant (ffmpeg rubberband) — giọng cao hơn mà không bị 'chipmunk'."""
     import soundfile as sf
     with tempfile.TemporaryDirectory() as d:
         i, o = Path(d) / 'i.wav', Path(d) / 'o.wav'
         sf.write(i, w, sr)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(i), '-af', f'atempo={speed}', str(o)], check=True)
+        af = (f'rubberband=tempo={speed:.4f}:pitch={2 ** (semitones / 12):.5f}'
+              ':formant=preserved:pitchq=quality:transients=smooth:window=standard')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(i), '-af', af, str(o)], check=True)
         return sf.read(o, dtype='float32')[0]
+
+
+def fade(w, sr, ms=12):
+    """Fade vào/ra mỗi câu để mối nối không bị 'tách'."""
+    import numpy as np
+    n = min(int(sr * ms / 1000), len(w) // 2)
+    if n > 0:
+        r = np.linspace(0, 1, n, dtype=np.float32)
+        w = w.copy()
+        w[:n] *= r
+        w[-n:] *= r[::-1]
+    return w
+
+
+POLISH = ('highpass=f=70,deesser=i=0.4:f=0.5,'
+          'equalizer=f=3200:t=q:w=1.4:g=-2.5,equalizer=f=220:t=q:w=1:g=1.5,'
+          'acompressor=threshold=-20dB:ratio=2.5:attack=8:release=140:makeup=2,'
+          'alimiter=limit=0.95')
+
+
+def polish(path):
+    """Làm mượt cả file: lọc ồn thấp, giảm xì (de-ess), bớt gắt, thêm ấm, nén nhẹ cho đều."""
+    tmp = path.with_suffix('.raw.wav')
+    path.rename(tmp)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(tmp), '-af', POLISH, str(path)], check=True)
+    tmp.unlink()
 
 
 def main() -> None:
@@ -110,6 +146,9 @@ def main() -> None:
     ap.add_argument('--ref', default=str(DEFAULT_REF), help='giọng mẫu 3–5 giây để clone')
     ap.add_argument('--voice', help='dùng giọng có sẵn của VieNeu (bỏ qua --ref)')
     ap.add_argument('--speed', type=float, default=1.0, help='tăng/giảm tốc sau khi tạo (vd 1.1)')
+    ap.add_argument('--pitch', type=float, default=1.0, help='nâng/hạ giọng (nửa cung), giữ formant — mặc định +1')
+    ap.add_argument('--flat', action='store_true', help='tắt lên xuống cảm xúc theo nhịp / dấu câu')
+    ap.add_argument('--raw', action='store_true', help='tắt làm mượt (fade + EQ + de-ess + nén)')
     ap.add_argument('--temperature', type=float, default=0.8)
     ap.add_argument('--list-voices', action='store_true', help='liệt kê giọng có sẵn rồi thoát')
     a = ap.parse_args()
@@ -145,16 +184,21 @@ def main() -> None:
         w = tts.infer(u['text'], temperature=a.temperature, **kw)
         w = trim_silence(np.asarray(w, dtype=np.float32), sr)
         speed = u['speed'] * a.speed
-        if abs(speed - 1.0) > 1e-3:
-            w = tempo(w, sr, speed)
+        semis = a.pitch + (0.0 if a.flat else u['emo'])
+        if abs(speed - 1.0) > 1e-3 or abs(semis) > 1e-3:
+            w = tempo(w, sr, speed, semis)
+        if not a.raw:
+            w = fade(w, sr)
         parts.append(w)
         parts.append(np.zeros(int(sr * u['pause']), dtype=np.float32))
         t += (len(w) / sr) + u['pause']
         if u['end_sentence']:
             marks.append(round(t - u['pause'] / 2, 2))
-        print(f"  {u['tag']:6s} x{speed:.2f} {u['text'][:60]}", flush=True)
+        print(f"  {u['tag']:6s} x{speed:.2f} {semis:+.1f}st {u['text'][:56]}", flush=True)
     wav = np.concatenate(parts[:-1]) if len(parts) > 1 else parts[0]
     tts.save(wav, out)
+    if not a.raw:
+        polish(out)
     print('Mốc kết thúc câu (giây):', marks)
 
     dur = float(subprocess.run(

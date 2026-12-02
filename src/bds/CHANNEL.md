@@ -48,6 +48,7 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
    - Cài 1 lần: `pip install vieneu==3.8.6 onnxruntime==1.22.1` (giữ onnxruntime 1.22.1 — bản mới hơn lỗi đọc model từ cache)
    - Tạo voice cho cả tập: `npm run voice:vieneu -- --episode epXXX` → ghi `public/bds/epXXX/voice.wav` và in `voiceSec`
    - Muốn giọng có sẵn của VieNeu: thêm `--voice "Mai Anh"` (xem `--list-voices`); chỉnh tốc độ: `--speed 1.1`
+   - Mặc định (từ 12/2026): ref `ref-00_30-08_15.wav` (giọng cao + biểu cảm nhất trong 5 đoạn mẫu), `--pitch 1` (nâng 1 nửa cung, giữ formant), lên xuống cảm xúc theo `[chậm]/[nhanh]` + câu hỏi/cảm thán, làm mượt (fade nối câu, de-ess, EQ, nén nhẹ). Tắt: `--flat`, `--raw`, `--pitch 0`
    - Canh lại `sec` từng đoạn theo chỗ ngắt câu: `ffmpeg -i voice.wav -af silencedetect=noise=-38dB:d=0.18 -f null -`
 5. **Tạo file dữ liệu** `src/bds/episodes/epXXX.ts` (copy từ `demo.ts`) → thêm vào `EPISODES` trong `episodes/index.ts`
 6. **Preview:** `npm run preview` → chọn composition `Bds-epXXX`
@@ -76,16 +77,16 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
 - [ ] Ảnh CC có `credit` đủ tác giả + giấy phép; ảnh minh hoạ ghi rõ "minh hoạ"
 - [ ] `voice` là giọng thật (không phải `voice-draft.wav`) và `voiceSec` đúng độ dài file
 
-## 5. Nhận diện kênh (Golden Sea Studio)
+## 5. Nhận diện kênh
 
 | Thứ | Giá trị |
 |---|---|
-| Logo | `public/bds/brand/logo-source.png` (gốc) · icon G: `public/bds/brand/icon-g.png` |
+| Logo (12/2026) | Khối đỏ `#A01E18` + chữ vàng `#FFD600` viền nâu `#764103`, 2 dòng "VŨ TRỤ / BẤT ĐỘNG SẢN". File chuẩn: `public/bds/brand/logo.png` (xuất lại: `npx remotion still src/index.ts Bds-Logo public/bds/brand/logo.png`) · ảnh tham chiếu: `logo-ref-2026.png`. Không còn icon G |
 | Font | **Goldman** 400/700 (`public/bds/fonts/`) — font của wordmark, hỗ trợ đủ dấu tiếng Việt. Không thêm font khác |
-| Màu | Đỏ `#A31215` · đỏ thẫm `#960C12` · kem `#F8F4EB` · vàng `#FDCD00` · gold icon `#D9A85B` · viền chữ `#7A0A0E` |
+| Màu | Đỏ `#A31215` · đỏ thẫm `#960C12` · kem `#F8F4EB` · vàng `#FDCD00` · viền chữ `#7A0A0E` · màu logo: `LOGO` trong `brand.ts` |
 | Phong cách | **Giấy xé**: khung xé quanh video, giấy tiêu đề mép xé, khung ảnh mép xé trên/dưới, nhãn dán xé nghiêng |
 | Theme theo series | Tin nóng = giấy kem + khung đỏ + nhãn đỏ · Phân tích = giấy vàng + khung đỏ + nhãn đỏ · Nhà của sao = giấy đỏ + khung kem + nhãn vàng |
 
-- Chữ "VŨ TRỤ BẤT ĐỘNG SẢN" trong video được **gõ bằng font Goldman**, không dùng ảnh logo, để dấu tiếng Việt nằm đúng chỗ (dấu trong file logo gốc đang bị lệch).
+- Chữ "VŨ TRỤ BẤT ĐỘNG SẢN" trong video được **gõ bằng font Goldman**, không dùng ảnh logo, để dấu tiếng Việt nằm đúng chỗ (dấu trong ảnh logo gửi lên bị lệch/vỡ). Logo góc màn hình = `LogoBug`, màn kết = `LogoLockup` trong `parts.tsx`.
 - Tiêu đề: mỗi phần tử trong `headline` = đúng 1 dòng; template tự co chữ theo dòng dài nhất. Giữ mỗi dòng ≤ 22 ký tự để chữ to đẹp, tối đa 4 dòng.
 - Đổi tên, handle, màu, nhãn series → chỉ sửa `src/bds/brand.ts`.

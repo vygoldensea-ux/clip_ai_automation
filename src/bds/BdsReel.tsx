@@ -193,7 +193,7 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
       <PaperBg theme={t} />
       <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', fontFamily: FONT, color: t.ink, textAlign: 'center'}}>
         <div style={logoIn}>
-          <LogoLockup studioColor={ep.series === 'celeb' ? COLOR.gold : t.ink} />
+          <LogoLockup />
         </div>
         <div style={{marginTop: 90, fontSize: 40, fontWeight: 700, lineHeight: 1.3, padding: '0 100px', ...fadeUp(frame, 10, 10)}}>
           {BRAND.cta}
