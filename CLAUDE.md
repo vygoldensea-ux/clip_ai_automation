@@ -1,7 +1,19 @@
 # CLAUDE.md — Xóm Làm Crypto · Remotion Clip Editor
 
-> **Kênh Vũ Trụ Bất Động Sản** dùng template và quy tắc riêng: đọc `src/bds/CHANNEL.md`.
-> Mọi rule bên dưới chỉ áp dụng cho kênh Xóm Làm Crypto.
+## 🏠 KÊNH VŨ TRỤ BẤT ĐỘNG SẢN — ĐỌC TRƯỚC KHI LÀM VIDEO BĐS
+
+Mọi video bất động sản (tin nóng, phân tích nhà ở, nhà của sao…) **BẮT BUỘC** dựng bằng template có sẵn:
+
+- **Template:** composition `Bds-<id>` = `src/bds/BdsReel.tsx` (giấy xé đỏ/kem/vàng, logo Golden Sea, font Goldman). **KHÔNG tự dựng layout / component mới.**
+- **Mỗi tập = 1 file dữ liệu** trong `src/bds/episodes/` (xem `s1-nha-cua-sao.ts`), thêm vào `EPISODES` trong `src/bds/episodes/index.ts`.
+- **Quy trình + checklist:** `src/bds/CHANNEL.md` · **Cách viết hook / dẫn / nhấn nhá:** `src/bds/STYLE-DAN-CHUYEN.md`
+- **Giọng:** `npm run voice:vieneu -- --episode <id>` (VieNeu clone giọng dẫn tin) → điền `voice`, `voiceSec`, canh `sec` theo mốc câu in ra.
+- **Render:** `npm run render:bds -- <id>` (đã chuẩn hoá -14 LUFS). Trên cloud: `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+- **Số liệu phải có nguồn** (`refs`), dùng "khoảng / theo báo…"; không bịa lời thoại cho người thật.
+
+Mọi rule bên dưới chỉ áp dụng cho kênh **Xóm Làm Crypto**.
+
+---
 
 > File này Claude Code tự đọc khi mở project. Đây là toàn bộ rule cứng cho mỗi lần edit clip.
 
