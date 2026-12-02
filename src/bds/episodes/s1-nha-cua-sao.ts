@@ -95,7 +95,7 @@ export const ep002: Episode = {
   source: ['Nguồn: Ara, Periódico de Ibiza, AFP, CBS', 'Hình ảnh tổng hợp'],
   title: {
     headline: ['Messi chi hơn 300 tỷ', 'mua biệt thự Ibiza', 'rồi gặp rắc rối gì?'],
-    sec: 3.6, // = hết câu "Một chức vô địch World Cup"
+    sec: 3.69, // = hết câu "Một chức vô địch World Cup"
     media: {kind: 'image', src: 'bds/ep002/messi-inter-miami.jpg', credit: 'Lionel Messi · Ảnh: tổng hợp', focus: '55% 30%'},
   },
   // Công thức kể chuyện: hook nghịch lý có số → mức cược → bối cảnh → cú lật "Nhưng" (~45%) → leo thang → câu chốt → liệt kê nhanh → câu hỏi + tập sau.
@@ -135,59 +135,59 @@ export const ep002: Episode = {
     'https://ballondor.com/winners',
     'https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final',
   ],
-  // sec = mốc kết thúc câu của voice (npm run voice:vieneu -- --episode ep002 --speed 1.1): 3.6 8.41 15.96 21.73 26.24 28.79 36.88 46.38 50.72 58.84 62.94 66.68 74.5 (+0.6 đệm)
+  // sec = mốc kết thúc câu của voice (npm run voice:vieneu -- --episode ep002 --speed 1.1): 3.69 8.82 16.63 23.07 27.93 30.55 38.92 48.16 52.47 60.38 64.76 68.27 75.7 (+0.6 đệm)
   segments: [
     {
       media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Copa América 2024 · Ảnh: tổng hợp', focus: '50% 30%'},
-      sec: 4.81,
+      sec: 5.13,
       facts: [{label: 'GIÁ MUA', value: 'KHOẢNG 11 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 300 TỶ ĐỒNG'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep002/ibiza-iss.jpg', credit: 'Đảo Ibiza nhìn từ trạm ISS · Ảnh: NASA (public domain)', focus: '50% 50%'},
-      sec: 7.55,
+      sec: 7.81,
       facts: [{label: 'MUA', value: 'NĂM 2022'}, {label: 'VỊ TRÍ', value: 'CALA TARIDA · IBIZA'}],
     },
     // "nơi giới siêu giàu tìm đến" → Villa Solstice (biệt thự cho thuê ở Ibiza, KHÔNG phải nhà Messi) → bắt buộc ghi "minh hoạ"
-    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-solstice.jpg', credit: 'Villa Solstice, Ibiza · Ảnh minh hoạ', focus: '40% 40%'}, sec: 2.88},
-    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-solstice.jpg', credit: 'Villa Solstice, Ibiza · Ảnh minh hoạ', focus: '85% 85%', zoom: 1.7}, sec: 2.89},
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-solstice.jpg', credit: 'Villa Solstice, Ibiza · Ảnh minh hoạ', focus: '40% 40%'}, sec: 3.22},
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-solstice.jpg', credit: 'Villa Solstice, Ibiza · Ảnh minh hoạ', focus: '85% 85%', zoom: 1.7}, sec: 3.22},
     {
       media: {kind: 'image', src: 'bds/ep002/ibiza-messi-villa-aerial.jpg', credit: 'Biệt thự của Messi ở Ibiza (theo báo chí) · Ảnh: tổng hợp', focus: '50% 35%'},
-      sec: 4.51,
+      sec: 4.86,
       facts: [{label: 'NHÀ CHÍNH', value: 'KHOẢNG 568 M²'}],
     },
-    {media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '50% 15%', zoom: 1.5}, sec: 2.55},
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '50% 15%', zoom: 1.5}, sec: 2.62},
     {
       media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '0% 30%', zoom: 1.3},
-      sec: 8.09,
+      sec: 8.37,
       facts: [{label: 'GIẤY PHÉP CUỐI', value: 'BỊ TỪ CHỐI (2022)'}, {label: 'LÝ DO', value: 'XÂY THÊM TRONG GARA'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Ảnh: Futuro Vegetal / báo chí · 08/2024', focus: '50% 60%'},
-      sec: 9.5,
+      sec: 9.24,
       facts: [{label: 'BIẾN CỐ', value: '08/2024 · BỊ PHUN SƠN'}],
     },
-    {media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Ảnh: tổng hợp', focus: '50% 60%'}, sec: 4.34},
+    {media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Ảnh: tổng hợp', focus: '50% 60%'}, sec: 4.31},
     {
       media: {kind: 'image', src: 'bds/ep002/fort-lauderdale-aerial.jpg', credit: 'Dinh thự ở Fort Lauderdale, Florida · Ảnh: tổng hợp', focus: '35% 60%'},
-      sec: 8.12,
+      sec: 7.91,
       facts: [{label: 'FLORIDA · MỸ', value: 'KHOẢNG 10,75 TRIỆU USD'}, {label: 'MUA', value: '09/2023 · 8 PHÒNG NGỦ'}],
     },
     // TODO: đổi sang ảnh thang máy chở xe / căn hộ Porsche Design Tower khi có file (porsche-tower-*.jpg)
     {
       media: {kind: 'image', src: 'bds/ep002/messi-inter-miami.jpg', credit: 'Lionel Messi · Inter Miami · Ảnh: tổng hợp', focus: '60% 30%'},
-      sec: 4.1,
+      sec: 4.38,
       facts: [{label: 'MIAMI · MỸ', value: 'PORSCHE DESIGN TOWER'}],
     },
     // Có ảnh nhà Castelldefels (castelldefels-house.jpg) thì có thể đổi
     {
       media: {kind: 'image', src: 'bds/ep002/messi-barca-shirt.jpg', credit: 'Messi thời khoác áo Barca · Ảnh: tổng hợp', focus: '50% 30%'},
-      sec: 3.74,
+      sec: 3.51,
       facts: [{label: 'BARCELONA', value: 'CASTELLDEFELS'}],
     },
-    {media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Ảnh: tổng hợp', focus: '50% 40%'}, sec: 8.42},
+    {media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Ảnh: tổng hợp', focus: '50% 40%'}, sec: 8.03},
   ],
-  voice: 'bds/ep002/voice.wav', // VieNeu, ref-00_30-08_15, --speed 1.1 (pitch +1, cảm xúc, làm mượt = mặc định)
-  voiceSec: 74.5,
+  voice: 'bds/ep002/voice.wav', // VieNeu, giọng 28News (voice-presets/bds-28news-voice), --speed 1.1
+  voiceSec: 75.7,
 };
 
 // ─── TẬP 3 · BECKHAM ────────────────────────────────────────────────────────

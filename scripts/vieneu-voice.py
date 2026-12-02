@@ -24,7 +24,7 @@ NHẤN NHÁ (đánh dấu ngay trong script, học từ cách dẫn Rick's Clips
     //         ngắt nhịp ~0.35s giữa câu (tạo hồi hộp trước con số / cú lật)
     …          giống //, ngắt ngắn trước vế bất ngờ
 CẢM XÚC (tự động, tắt bằng --flat): [chậm] hạ giọng nhẹ cho câu nặng ký, [nhanh] nâng giọng cho đoạn dồn dập,
-    câu hỏi "?" lên giọng, câu "!" tươi hơn. Giọng mặc định: --pitch +1 nửa cung (giữ formant, không méo).
+    câu hỏi "?" lên giọng, câu "!" tươi hơn. --pitch N nâng/hạ N nửa cung (giữ formant, không méo), mặc định 0.
 MƯỢT (tắt bằng --raw): fade 12ms mỗi câu chống tiếng tách + lọc ồn thấp, de-ess, giảm gắt 3 kHz, ấm 220 Hz, nén nhẹ.
 Nghỉ giữa các câu mặc định 0.22s (Rick's Clips: trung vị 0.26s, tối đa 0.4s — gần như không có khoảng lặng).
 In ra mốc kết thúc từng câu để canh `sec` của từng đoạn hình.
@@ -38,8 +38,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# ref-00_30-08_15: cao độ trung vị ~279 Hz, biên độ cảm xúc lớn nhất trong 5 đoạn mẫu (đo bằng librosa.pyin)
-DEFAULT_REF = ROOT / 'voice-presets/bds-news-voice/segments/ref-00_30-08_15.wav'
+# Giọng mặc định (12/2026): nữ dẫn tin 28News, đoạn đọc tiêu đề 0–5.3s — biên độ cảm xúc ~13.5 nửa cung khi clone.
+# Giọng cũ: voice-presets/bds-news-voice/segments/ref-00_30-08_15.wav (dùng --ref để quay lại)
+DEFAULT_REF = ROOT / 'voice-presets/bds-28news-voice/segments/ref-intro-00_00-05_30.wav'
 
 
 def episode_script(ep_id: str) -> str:
@@ -146,7 +147,7 @@ def main() -> None:
     ap.add_argument('--ref', default=str(DEFAULT_REF), help='giọng mẫu 3–5 giây để clone')
     ap.add_argument('--voice', help='dùng giọng có sẵn của VieNeu (bỏ qua --ref)')
     ap.add_argument('--speed', type=float, default=1.0, help='tăng/giảm tốc sau khi tạo (vd 1.1)')
-    ap.add_argument('--pitch', type=float, default=1.0, help='nâng/hạ giọng (nửa cung), giữ formant — mặc định +1')
+    ap.add_argument('--pitch', type=float, default=0.0, help='nâng/hạ giọng (nửa cung), giữ formant — giọng 28News đã cao sẵn (~280 Hz) nên mặc định 0')
     ap.add_argument('--flat', action='store_true', help='tắt lên xuống cảm xúc theo nhịp / dấu câu')
     ap.add_argument('--raw', action='store_true', help='tắt làm mượt (fade + EQ + de-ess + nén)')
     ap.add_argument('--temperature', type=float, default=0.8)

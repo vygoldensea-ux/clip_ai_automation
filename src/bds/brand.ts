@@ -17,8 +17,11 @@ export const BRAND = {
   logo: ['VŨ TRỤ', 'BẤT ĐỘNG SẢN'] as const,
   handle: '@vutrubatdongsan', // TODO: chốt handle thật
   cta: 'THEO DÕI ĐỂ KHÔNG LỠ TIN NHÀ ĐẤT',
-  /** Nhạc nền mặc định của kênh (tạo bằng scripts/gen-bds-audio.py) — tập có thể ghi đè bằng `music` */
-  music: 'bds/music/news-bed.mp3',
+  /** Nhạc nền mặc định của kênh (tạo bằng scripts/gen-bds-audio.py) — tập có thể ghi đè bằng `music`.
+   *  soft-bed = piano/pad êm 117 BPM (học không khí video mẫu 28News); news-bed = bản tin có trống 112 BPM */
+  music: 'bds/music/soft-bed.mp3',
+  /** Âm lượng nhạc dưới giọng đọc — 0.16 ≈ thấp hơn giọng ~15 dB (video mẫu: 11–19 dB) */
+  musicUnderVoice: 0.16,
 };
 
 /** Hiệu ứng âm thanh (tạo bằng scripts/gen-bds-audio.py — kênh sở hữu 100%) */

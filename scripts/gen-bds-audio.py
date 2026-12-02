@@ -11,7 +11,10 @@ Chạy lại để tạo lại file:  python3 scripts/gen-bds-audio.py
   public/bds/sfx/pop.wav      bật nhẹ       — chữ / thẻ số liệu bật lên
   public/bds/sfx/tear.wav     xé giấy       — nhãn dán giấy xé xuất hiện
   public/bds/sfx/ding.wav     chuông        — chốt CTA / handle
-  public/bds/music/news-bed.mp3   nhạc nền tin tức 112 BPM, ~64s, nối vòng được
+  public/bds/music/news-bed.mp3   nhạc nền tin tức 112 BPM, ~64s, nối vòng được (có trống)
+  public/bds/music/soft-bed.mp3   nhạc nền êm 117 BPM, ~66s — MẶC ĐỊNH của kênh từ 12/2026.
+      Học không khí từ video mẫu 28News (piano/pad, không trống, Đô trưởng/La thứ, thấp hơn giọng ~11–19 dB)
+      nhưng là bản sáng tác mới bằng code, không sao chép giai điệu.
 """
 from pathlib import Path
 
@@ -180,6 +183,76 @@ def news_bed(bars=30):
     return norm(mix, 0.8)
 
 
+# ─── NHẠC NỀN ÊM (soft-bed) ──────────────────────────────────────────────────
+
+SOFT_BPM = 117
+SOFT_BEAT = 60 / SOFT_BPM
+SOFT_BAR = 4 * SOFT_BEAT
+
+
+def lp(x, cutoff):
+    """Lọc thông thấp 1 cực, vector hoá (scipy)."""
+    from scipy.signal import lfilter
+    a = np.exp(-2 * np.pi * cutoff / SR)
+    return lfilter([1 - a], [1, -a], x)
+
+
+def piano(f, sec, vel=1.0):
+    """Nốt piano mềm: vài hoạ âm hơi lệch (inharmonic) tắt dần, hoạ âm cao tắt nhanh hơn."""
+    x = t(sec)
+    y = np.zeros_like(x)
+    for k, amp in [(1, 1.0), (2, 0.55), (3, 0.32), (4, 0.2), (5, 0.12), (6, 0.07), (8, 0.03)]:
+        fk = f * k * (1 + 0.0004 * k * k)
+        y += amp * np.sin(2 * np.pi * fk * x) * np.exp(-x * (1.2 + 0.55 * k))
+    y *= np.minimum(1, x / 0.004) * np.minimum(1, (sec - x) / 0.08)
+    return vel * y
+
+
+def soft_bed(bars=32):
+    total = int(SR * SOFT_BAR * bars)
+    mix = np.zeros(total)
+    # Vòng I–V–vi–IV ở Đô trưởng (C – G – Am – F): sáng, nhẹ nhàng, hợp kể chuyện
+    prog = [(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [57, 60, 64]), (41, [57, 60, 65])]
+    # Câu nhạc chuông cao (ngũ cung Đô) — 1 nốt mỗi 2 phách ở ô nhịp chẵn, nghỉ ở ô lẻ
+    melody = [[76, 79, 81, 79], [74, 76, 79, 76], [72, 76, 74, 72], [72, 69, 72, 74]]
+
+    def place(sig, start):
+        s0 = max(0, int(start * SR))
+        e = min(total, s0 + len(sig))
+        if s0 < total:
+            mix[s0:e] += sig[: e - s0]
+
+    for b in range(bars):
+        root, chord = prog[b % 4]
+        t0 = b * SOFT_BAR
+        intro = min(1.0, (b + 1) / 2)
+        # Piano rải hợp âm 8 nốt móc đơn: gốc-5-8-3 lặp, lực nốt lên xuống nhẹ cho "người thật"
+        arp = [chord[0], chord[1], chord[2], chord[1] + 12, chord[2], chord[1], chord[0] + 12, chord[1]]
+        for k, n in enumerate(arp):
+            vel = (0.9 if k % 2 == 0 else 0.65) * (1 + 0.08 * rng.standard_normal())
+            place(0.16 * intro * piano(midi(n), SOFT_BEAT * 1.6, vel), t0 + k * SOFT_BEAT / 2 + 0.004 * rng.standard_normal())
+        # Bass piano trầm ở phách 1 (và phách 3 nhẹ hơn)
+        place(0.22 * piano(midi(root), SOFT_BAR * 0.9), t0)
+        place(0.10 * piano(midi(root + 7), SOFT_BEAT * 1.8), t0 + 2 * SOFT_BEAT)
+        # Pad sine êm, vào/ra chậm — lớp "không khí" nền
+        x = t(SOFT_BAR)
+        pad = sum(np.sin(2 * np.pi * midi(n - 12) * dt * x) for n in chord for dt in (0.998, 1.002))
+        pad = lp(pad, 1200) * np.minimum(1, x / 0.6) * np.minimum(1, (SOFT_BAR - x) / 0.6)
+        place(0.045 * pad, t0)
+        # Chuông cao (từ ô 4), chỉ ô nhịp chẵn
+        if b >= 4 and b % 2 == 0:
+            for k, n in enumerate(melody[(b // 2) % 4]):
+                place(0.07 * piano(midi(n), SOFT_BEAT * 2.2, 0.8), t0 + k * 2 * SOFT_BEAT * 0.5 + (SOFT_BEAT if k >= 2 else 0))
+    # Vang nhẹ (2 tiếng dội ngắn) cho mềm, rồi nối vòng
+    wet = np.zeros_like(mix)
+    for d, g in [(0.11, 0.25), (0.23, 0.15), (0.37, 0.08)]:
+        n = int(d * SR)
+        wet[n:] += g * mix[:-n]
+    mix = lp(mix + wet, 11000)
+    mix = fade(mix, 0.05, 1.0)
+    return norm(mix, 0.8)
+
+
 def main():
     sfx = ROOT / 'public/bds/sfx'
     mus = ROOT / 'public/bds/music'
@@ -193,6 +266,10 @@ def main():
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(mus / 'news-bed.wav'), '-b:a', '192k', str(mus / 'news-bed.mp3')], check=True)
     (mus / 'news-bed.wav').unlink()
     print('music news-bed', round(30 * BAR, 1), 's')
+    sf.write(mus / 'soft-bed.wav', soft_bed(), SR)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(mus / 'soft-bed.wav'), '-b:a', '192k', str(mus / 'soft-bed.mp3')], check=True)
+    (mus / 'soft-bed.wav').unlink()
+    print('music soft-bed', round(32 * SOFT_BAR, 1), 's')
 
 
 if __name__ == '__main__':

@@ -48,7 +48,7 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
    - Cài 1 lần: `pip install vieneu==3.8.6 onnxruntime==1.22.1` (giữ onnxruntime 1.22.1 — bản mới hơn lỗi đọc model từ cache)
    - Tạo voice cho cả tập: `npm run voice:vieneu -- --episode epXXX` → ghi `public/bds/epXXX/voice.wav` và in `voiceSec`
    - Muốn giọng có sẵn của VieNeu: thêm `--voice "Mai Anh"` (xem `--list-voices`); chỉnh tốc độ: `--speed 1.1`
-   - Mặc định (từ 12/2026): ref `ref-00_30-08_15.wav` (giọng cao + biểu cảm nhất trong 5 đoạn mẫu), `--pitch 1` (nâng 1 nửa cung, giữ formant), lên xuống cảm xúc theo `[chậm]/[nhanh]` + câu hỏi/cảm thán, làm mượt (fade nối câu, de-ess, EQ, nén nhẹ). Tắt: `--flat`, `--raw`, `--pitch 0`
+   - Mặc định (từ 12/2026): ref `voice-presets/bds-28news-voice/` (giọng nữ dẫn tin đọc tiêu đề, 5,3s đầu video mẫu 28News — KHÔNG dùng giọng bác sĩ/host là người thật), `--pitch 0`, nên chạy `--speed 1.1`, lên xuống cảm xúc theo `[chậm]/[nhanh]` + câu hỏi/cảm thán, làm mượt (fade nối câu, de-ess, EQ, nén nhẹ). Tắt: `--flat`, `--raw`; nâng/hạ giọng: `--pitch N` (nửa cung). Giọng cũ: `--ref voice-presets/bds-news-voice/segments/ref-00_30-08_15.wav`
    - Canh lại `sec` từng đoạn theo chỗ ngắt câu: `ffmpeg -i voice.wav -af silencedetect=noise=-38dB:d=0.18 -f null -`
 5. **Tạo file dữ liệu** `src/bds/episodes/epXXX.ts` (copy từ `demo.ts`) → thêm vào `EPISODES` trong `episodes/index.ts`
 6. **Preview:** `npm run preview` → chọn composition `Bds-epXXX`
@@ -61,7 +61,7 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
 - Ảnh/clip lấy từ báo → `credit: 'Ảnh: <tên báo>'`.
 
 ### Âm thanh
-- **Nhạc nền** mặc định `public/bds/music/news-bed.mp3` (112 BPM, kiểu bản tin, tạo bằng code — kênh sở hữu 100%): 10% dưới giọng đọc → 32% ở màn kết → tắt dần. Tập đặt `music: ''` để tắt, hoặc trỏ file khác.
+- **Nhạc nền** mặc định `public/bds/music/soft-bed.mp3` (piano + pad êm, 117 BPM, Đô trưởng, không trống — học không khí video mẫu 28News nhưng sáng tác mới bằng code, kênh sở hữu 100%): 16% (~-15 dB) dưới giọng đọc (`BRAND.musicUnderVoice`) → 32% ở màn kết → tắt dần. Bản cũ có trống: `news-bed.mp3`. Tập đặt `music: ''` để tắt, hoặc trỏ file khác.
 - **Hiệu ứng** `public/bds/sfx/`: xé giấy khi nhãn series xuất hiện · bật nhẹ mỗi thẻ số liệu · màn kết: gió (logo) → bùm (logo đáp) → bật (CTA, handle) → xé giấy (3 nhãn) → chuông chốt.
 - Tạo lại / chỉnh âm: `python3 scripts/gen-bds-audio.py`.
 

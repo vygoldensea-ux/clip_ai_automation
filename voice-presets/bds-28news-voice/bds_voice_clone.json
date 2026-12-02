@@ -1,0 +1,18 @@
+{
+  "name": "bds-28news-voice",
+  "channel": "Vũ Trụ Bất Động Sản",
+  "savedAt": "2026-12-02",
+  "engine": "VieNeu-TTS 3.8.6 (scripts/vieneu-voice.py)",
+  "language": "vi",
+  "source": "Video ref Download_6 (28News, 'Cuộc đua cơm áo gạo tiền…'), CHỈ lấy giọng nữ dẫn tin đọc tiêu đề 0.0–5.3s. KHÔNG dùng giọng bác sĩ / host (người thật có danh tính).",
+  "analysis": {
+    "gender": "nữ",
+    "f0_median_hz": 250,
+    "f0_contour": "mở cao ~286 Hz rồi hạ dần ~207 Hz cuối câu (kiểu đọc tiêu đề bản tin)",
+    "pitch_range_semitones_p5_p95": 10.8,
+    "music_bed": "nhạc êm liên tục (piano/pad, không trống), Đô trưởng/La thứ, ~117 BPM, thấp hơn giọng 11–19 dB → bản gốc của kênh: public/bds/music/soft-bed.mp3"
+  },
+  "preferred_ref_audio": "voice-presets/bds-28news-voice/segments/ref-intro-00_00-05_30.wav",
+  "clone_test": "câu thử (hook ep002): F0 trung vị 280 Hz, biên độ 13.5 nửa cung, std 3.95 — biểu cảm hơn bds-news-voice (9.5 / 2.87)",
+  "defaults": {"pitch": 0, "speed": 1.1}
+}

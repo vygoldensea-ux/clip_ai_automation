@@ -235,7 +235,7 @@ export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
   // Nhạc nền: thấp dưới giọng đọc → nâng lên ở màn kết → tắt dần 0.6s cuối
   const music = ep.music === '' ? '' : ep.music ?? BRAND.music;
   const voiceEnd = ep.voiceSec ? Math.round(ep.voiceSec * FPS) : f.total - f.outro;
-  const bed = ep.voice ? 0.1 : 0.2;
+  const bed = ep.voice ? BRAND.musicUnderVoice : 0.2;
   const musicVol = (fr: number) =>
     fr < voiceEnd
       ? bed
