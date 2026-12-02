@@ -10,7 +10,8 @@
     "render:gold-news": "remotion render src/index.ts GoldNewsClip outputs/gold-news-20260618/gold-news-40s.mp4 --codec h264 --pixel-format yuv420p",
     "preview": "remotion preview src/index.ts",
     "voice": "bash scripts/generate-voice.sh",
-    "voice:bds": "VOICE_REF=public/voices/bds-voice.mp3 bash scripts/generate-voice.sh"
+    "voice:bds": "VOICE_REF=public/voices/bds-voice.mp3 bash scripts/generate-voice.sh",
+    "voice:vieneu": "python3 scripts/vieneu-voice.py"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.379",

@@ -46,32 +46,32 @@ export const ep001: Episode = {
     {media: {kind: 'image', src: 'bds/ep001/villa-render-couple.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '0% 50%'}, sec: 2.4},
     {
       media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 15%'},
-      sec: 6.5,
+      sec: 5.6,
       facts: [{label: 'VỊ TRÍ', value: 'CASCAIS · BỒ ĐÀO NHA'}, {label: 'CÁCH BIỂN', value: 'KHOẢNG 200 M'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '35% 50%'},
-      sec: 8.3,
+      sec: 9.9,
       facts: [{label: 'CHI PHÍ', value: 'KHOẢNG 35 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 1.000 TỶ ĐỒNG'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 60%'},
-      sec: 4.7,
+      sec: 4.4,
       facts: [{label: 'KHU ĐẤT', value: 'KHOẢNG 12.000 M²'}, {label: 'XÂY DỰNG', value: 'KHOẢNG 5.000 M²'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep001/villa-render-couple.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '85% 60%'},
-      sec: 7.0,
+      sec: 6.6,
       facts: [{label: 'GARA', value: 'KHOẢNG 30 XE'}, {label: 'TIỆN ÍCH', value: '2 HỒ BƠI · RẠP PHIM'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep001/ronaldo-3.jpg', credit: 'Cristiano Ronaldo · Mehrdad Esfahani / SNN', focus: '80% 35%'},
       sec: 3.9,
     },
-    {media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '85% 50%'}, sec: 8.6},
+    {media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '85% 50%'}, sec: 8.4},
   ],
-  voice: 'bds/ep001/voice-draft.wav', // GIỌNG TẠM (Google TTS) — thay bằng voice.wav từ OmniVoice
-  voiceSec: 44.3,
+  voice: 'bds/ep001/voice.wav', // VieNeu-TTS clone giọng dẫn tin — python3 scripts/vieneu-voice.py --episode ep001
+  voiceSec: 44.2,
 };
 
 // ─── TẬP 2 · MESSI ──────────────────────────────────────────────────────────
