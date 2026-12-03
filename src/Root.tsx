@@ -8,6 +8,8 @@ import {GoldNewsClip} from './GoldNewsClip';
 import {BdsReel, calcBdsMetadata} from './bds/BdsReel';
 import {DEMOS} from './bds/episodes/demo';
 import {EPISODES} from './bds/episodes';
+import {VinReel, calcVinMetadata} from './vin/VinReel';
+import {VIN_EPISODES} from './vin/episodes';
 
 export const Root: React.FC = () => {
   return (
@@ -60,6 +62,20 @@ export const Root: React.FC = () => {
           component={BdsReel}
           defaultProps={{ep}}
           calculateMetadata={calcBdsMetadata}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      ))}
+      {/* Kênh Vũ Trụ Nhà Vin (VINIVERS) — id = Vin-<ep.id> */}
+      {VIN_EPISODES.map((ep) => (
+        <Composition
+          key={ep.id}
+          id={`Vin-${ep.id}`}
+          component={VinReel}
+          defaultProps={{ep}}
+          calculateMetadata={calcVinMetadata}
           durationInFrames={300}
           fps={30}
           width={1080}

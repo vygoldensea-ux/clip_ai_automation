@@ -1,0 +1,29 @@
+/**
+ * Dữ liệu 1 tập kênh Vũ Trụ Nhà Vin — phong cách "góp nhặt bài đăng":
+ *   thẻ CHỦ ĐỀ ghim phía trên  +  từng thẻ trả lời hiện lần lượt bên dưới  +  thẻ hỏi xóm  +  outro logo.
+ *
+ * Chữ hiển thị: bọc **từ khoá** để tô vàng nổi bật.
+ * Lời đọc: mặc định đọc đúng `text` (bỏ dấu **); ghi `say` nếu cần đọc khác (số, chữ tiếng Anh…).
+ */
+export type VinCard = {
+  /** nhãn nhỏ cạnh tên, vd 'MẸO 01' */
+  tag?: string;
+  text: string;
+  say?: string;
+  /** ảnh minh hoạ trong thẻ (đặt trong public/vin/<id>/) — có viền giấy xé */
+  image?: string;
+  credit?: string;
+};
+
+export type VinEpisode = {
+  id: string;
+  /** ngày đăng, vd '03/12/2026' */
+  date: string;
+  topic: VinCard;
+  cards: VinCard[];
+  /** thẻ cuối: câu hỏi kéo bình luận */
+  ask: VinCard;
+  /** nguồn tham khảo nội bộ (không hiện trên video) */
+  refs?: string[];
+  music?: string;
+};

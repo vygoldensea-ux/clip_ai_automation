@@ -11,6 +11,10 @@ Mọi video bất động sản (tin nóng, phân tích nhà ở, nhà của sao
 - **Render:** `npm run render:bds -- <id>` (đã chuẩn hoá -14 LUFS). Trên cloud: `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
 - **Số liệu phải có nguồn** (`refs`), dùng "khoảng / theo báo…"; không bịa lời thoại cho người thật.
 
+## 🟥 KÊNH VŨ TRỤ NHÀ VIN (VINIVERS)
+
+Template `Vin-<id>` = `src/vin/VinReel.tsx` (nền lưới chạy đỏ–đen, thẻ giấy xé, logo VINIVERS góc trên phải). Mỗi tập = 1 file trong `src/vin/episodes/`. Quy trình: `src/vin/CHANNEL.md` · giọng `npm run voice:vin -- --episode <id>` · render `npm run render:vin -- <id>`.
+
 Mọi rule bên dưới chỉ áp dụng cho kênh **Xóm Làm Crypto**.
 
 ---
