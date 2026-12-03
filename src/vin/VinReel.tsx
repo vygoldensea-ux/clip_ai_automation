@@ -19,6 +19,7 @@ import {VOICE_DURATIONS} from './voice-durations';
 
 const GAP_SEC = 0.28; // nghỉ giữa 2 thẻ (mẫu gần như không có khoảng lặng)
 const OUTRO_SEC = 3.2;
+const MIN_CARD_SEC = 2.2;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 // ─── TIMELINE ────────────────────────────────────────────────────────────────
@@ -36,7 +37,8 @@ export const vinTimeline = (ep: VinEpisode) => {
   const secs = hasVoice ? real : lines.map(estimate);
   let t = 0;
   const segs = secs.map((s, i) => {
-    const len = Math.round((s + GAP_SEC + (i === 0 ? 0.25 : 0)) * FPS);
+    // thẻ rất ngắn (vd 'Bực mình!') vẫn hiện đủ lâu để kịp đọc
+    const len = Math.round((Math.max(s + GAP_SEC, MIN_CARD_SEC) + (i === 0 ? 0.25 : 0)) * FPS);
     const seg = {from: t, len, voiceAt: t + (i === 0 ? Math.round(0.25 * FPS) : 0)};
     t += len;
     return seg;
