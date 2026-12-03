@@ -3,7 +3,7 @@
  * Logo (12/2026): VINIVERS — dải ruy băng vàng hình chữ "V" + chữ "VINIVERS" kem vân cũ.
  *   Trong video dùng bản NỀN TRONG SUỐT: public/bds/brand/logo-vinivers.png (BRAND.logoImg).
  *   Ảnh gốc nền đỏ (avatar kênh): public/bds/brand/logo.png (= logo-vinivers-ref.jpg).
- * Viền ngoài video: đỏ phẳng, mép thẳng. Ảnh / nền tiêu đề / nhãn dán bên trong vẫn mép giấy xé.
+ * Không viền ngoài: viền và nền là một (nền liền), ảnh tràn sát mép. Ảnh / nền tiêu đề / nhãn dán vẫn mép giấy xé.
  * Font: Goldman (Google Fonts, OFL) — hỗ trợ đủ dấu tiếng Việt.
  * Đổi màu / tên / handle ở ĐÂY — mọi tập tự cập nhật theo.
  */
@@ -53,7 +53,6 @@ export type Theme = {
   tag: string;
   paper: string; // màu giấy nền
   ink: string; // màu chữ trên giấy
-  frame: string; // màu viền phẳng quanh video (luôn đỏ)
   rim: string; // viền sợi giấy ở mép xé
   stickerBg: string; // nhãn dán
   stickerInk: string;
@@ -62,11 +61,11 @@ export type Theme = {
 
 export const SERIES: Record<Series, Theme> = {
   // giống mẫu "TIN NỘI KHU": giấy kem, khung đỏ, nhãn đỏ chữ trắng
-  news: {tag: 'TIN NÓNG BĐS', paper: COLOR.cream, ink: COLOR.red, frame: COLOR.red, rim: '#FFFFFF', stickerBg: COLOR.red, stickerInk: COLOR.white, accent: COLOR.yellow},
+  news: {tag: 'TIN NÓNG BĐS', paper: COLOR.cream, ink: COLOR.red, rim: '#FFFFFF', stickerBg: COLOR.red, stickerInk: COLOR.white, accent: COLOR.yellow},
   // giống mẫu "TỔNG HỢP": giấy vàng, khung đỏ, nhãn đỏ chữ trắng
-  analysis: {tag: 'PHÂN TÍCH NHÀ Ở', paper: COLOR.yellow, ink: COLOR.deep, frame: COLOR.red, rim: '#FDE5CD', stickerBg: COLOR.red, stickerInk: COLOR.white, accent: COLOR.cream},
-  // giống mẫu "MEME": giấy đỏ, viền đỏ, nhãn vàng chữ đỏ
-  celeb: {tag: 'NHÀ CỦA SAO', paper: COLOR.deep, ink: COLOR.cream, frame: COLOR.red, rim: '#FFFFFF', stickerBg: COLOR.yellow, stickerInk: COLOR.deep, accent: COLOR.yellow},
+  analysis: {tag: 'PHÂN TÍCH NHÀ Ở', paper: COLOR.yellow, ink: COLOR.deep, rim: '#FDE5CD', stickerBg: COLOR.red, stickerInk: COLOR.white, accent: COLOR.cream},
+  // giống mẫu "MEME": giấy đỏ, nhãn vàng chữ đỏ
+  celeb: {tag: 'NHÀ CỦA SAO', paper: COLOR.deep, ink: COLOR.cream, rim: '#FFFFFF', stickerBg: COLOR.yellow, stickerInk: COLOR.deep, accent: COLOR.yellow},
 };
 
 export const FONT = '"Goldman", sans-serif';

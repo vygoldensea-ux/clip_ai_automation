@@ -25,7 +25,6 @@ import {
   SeriesSticker,
   Sfx,
   SourceLabel,
-  FrameBorder,
   TornMedia,
   TornSticker,
   clipOf,
@@ -37,9 +36,9 @@ import type {Episode, Segment} from './types';
 const TITLE_SEC = 3.5;
 const OUTRO_SEC = 3.5;
 
-// Khung footage ở chế độ 'band'
-const BAND_TOP = 540;
-const BAND_H = 820;
+// Khung footage ở chế độ 'band' — tràn ngang 1080px, cao 1000px (không còn viền ngoài)
+const BAND_TOP = 380;
+const BAND_H = 1000;
 
 export const episodeFrames = (ep: Episode) => {
   const titleSec = ep.title.sec ?? TITLE_SEC;
@@ -54,7 +53,7 @@ export const episodeFrames = (ep: Episode) => {
 
 // ─── TITLE CARD ──────────────────────────────────────────────────────────────
 
-const PANEL_TOP = 1000;
+const PANEL_TOP = 1100;
 
 /** Tự co cỡ chữ tiêu đề để dòng dài nhất vừa 900px (Goldman in hoa ≈ 0.7em/ký tự) */
 const headlineSize = (lines: string[]) => {
@@ -170,7 +169,7 @@ const SegmentView: React.FC<{seg: Segment; ep: Episode; index: number}> = ({seg,
         <NameCard data={seg.lowerThird} top={isBand ? BAND_TOP + BAND_H + 40 : 1330} series={ep.series} />
       ) : null}
       {seg.facts?.length ? (
-        <FactCards facts={seg.facts} top={isBand ? (hasCaps ? 1530 : BAND_TOP + BAND_H + 50) : 400} series={ep.series} />
+        <FactCards facts={seg.facts} top={isBand ? (hasCaps ? BAND_TOP + BAND_H + 150 : BAND_TOP + BAND_H + 50) : 400} series={ep.series} />
       ) : null}
       {hasCaps ? <Captions captions={seg.captions!} top={isBand ? BAND_TOP + BAND_H + 40 : 1000} color={textColor} shadow={!isBand} /> : null}
 
@@ -261,8 +260,6 @@ export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
       <Sequence from={cursor} durationInFrames={f.outro}>
         <Outro ep={ep} />
       </Sequence>
-      {/* Viền đỏ phẳng phủ ngoài cùng, xuyên suốt clip */}
-      <FrameBorder theme={SERIES[ep.series]} />
       {ep.voice ? <Audio src={staticFile(ep.voice)} /> : null}
       {music ? <Audio src={staticFile(music)} volume={musicVol} loop /> : null}
     </AbsoluteFill>

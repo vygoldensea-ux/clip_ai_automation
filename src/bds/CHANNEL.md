@@ -16,7 +16,7 @@
 | ↳ `fit: 'full'` | | Footage dọc tràn màn — dùng cho chuyên gia nói, phụ đề in hoa giữa màn, thẻ tên |
 | **Outro** | 2–3s | Logo + CTA theo dõi + handle + 3 nhãn series |
 
-Mọi segment luôn có: nguồn góc trên trái · logo góc trên phải · handle góc dưới phải · viền đỏ phẳng quanh video.
+Mọi segment luôn có: nguồn góc trên trái · logo góc trên phải · handle góc dưới phải · không viền ngoài (nền liền một màu, ảnh tràn sát mép).
 Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
 
 **Độ dài khuyến nghị:** tin nóng 35–50s · nhà của sao 45–60s · phân tích 45–90s.
@@ -85,7 +85,7 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
 | Logo (12/2026) | **VINIVERS** — ruy băng vàng hình chữ "V" + chữ "VINIVERS" kem vân cũ. Trong video dùng bản **nền trong suốt** `public/bds/brand/logo-vinivers.png` (`BRAND.logoImg`); ảnh gốc nền đỏ (avatar kênh): `logo.png` = `logo-vinivers-ref.jpg` |
 | Font | **Goldman** 400/700 (`public/bds/fonts/`) — font của wordmark, hỗ trợ đủ dấu tiếng Việt. Không thêm font khác |
 | Màu | Đỏ `#A31215` · đỏ thẫm `#960C12` · kem `#F8F4EB` · vàng `#FDCD00` · viền chữ `#7A0A0E` |
-| Phong cách | **Giấy xé bên trong, viền ngoài phẳng**: viền quanh video là **đỏ phẳng, mép thẳng** (mọi series, từ 12/2026); giấy tiêu đề mép xé, khung ảnh mép xé trên/dưới, nhãn dán xé nghiêng — giữ nguyên |
+| Phong cách | **Giấy xé bên trong, viền ngoài phẳng**: **không còn viền ngoài** — viền và nền là một, ảnh tràn sát mép (12/2026); dải ảnh thân bài cao 1000px, ảnh tiêu đề cao 1100px; giấy tiêu đề mép xé, khung ảnh mép xé trên/dưới, nhãn dán xé nghiêng — giữ nguyên |
 | Theme theo series | Tin nóng = giấy kem + khung đỏ + nhãn đỏ · Phân tích = giấy vàng + khung đỏ + nhãn đỏ · Nhà của sao = giấy đỏ + khung kem + nhãn vàng |
 
 - Logo trong video là **ảnh PNG nền trong suốt** (tách nền đỏ từ logo gốc). Logo góc màn hình = `LogoBug` (rộng 150px), màn kết = `LogoLockup` (520px) trong `parts.tsx`. Đổi logo: thay file và `BRAND.logoImg`.

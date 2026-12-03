@@ -1,7 +1,7 @@
 /**
  * Các khối hình dùng chung cho kênh Vũ Trụ BĐS — phong cách GIẤY XÉ (đỏ / kem / vàng).
  * Bố cục: title card nửa trên footage / nửa dưới giấy; thân bài footage mép xé trên nền giấy;
- * viền đỏ PHẲNG quanh toàn video (không xé); nhãn series dạng nhãn dán xé; logo ảnh Vinivers nền trong suốt.
+ * KHÔNG viền ngoài — nền liền một màu, ảnh tràn sát mép; nhãn series dạng nhãn dán xé; logo ảnh Vinivers nền trong suốt.
  */
 import React from 'react';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -58,11 +58,6 @@ export const tornRect = (
 
 export const clipOf = (pts: Pt[]) => `polygon(${pts.map(([a, b]) => `${a.toFixed(1)}px ${b.toFixed(1)}px`).join(',')})`;
 const svgPts = (pts: Pt[]) => pts.map(([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`).join(' ');
-
-/** Viền đỏ phẳng quanh toàn video (lớp trên cùng) — mép thẳng. Các element bên trong vẫn giữ mép giấy xé. */
-export const FrameBorder: React.FC<{theme: Theme; inset?: number}> = ({theme, inset = 26}) => (
-  <AbsoluteFill style={{border: `${inset}px solid ${theme.frame}`, pointerEvents: 'none'}} />
-);
 
 /** Nền giấy: màu theme + vân giấy rất nhẹ */
 export const PaperBg: React.FC<{theme: Theme}> = ({theme}) => (
