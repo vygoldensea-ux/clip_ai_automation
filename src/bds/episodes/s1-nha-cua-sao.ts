@@ -191,34 +191,66 @@ export const ep002: Episode = {
 };
 
 // ─── TẬP 3 · BECKHAM ────────────────────────────────────────────────────────
+// Ảnh: public/bds/ep003/CREDITS.md (Wikimedia Commons, ghi tác giả + giấy phép). Kiểm chứng số liệu: refs + bảng cuối CREDITS.
 export const ep003: Episode = {
   id: 'ep003',
   series: 'celeb',
   date: '05/12/2026',
-  source: ['Nguồn: The Real Deal, Haute Living', 'Hình ảnh tổng hợp'],
-  title: {headline: ['Nhà Beckham', 'lãi gần 5 triệu USD', 'nhờ một căn penthouse']},
+  source: ['Nguồn: NY Post, The Real Deal, báo Anh', 'Hình ảnh: Wikimedia Commons'],
+  title: {
+    headline: ['Beckham bán penthouse', 'Zaha Hadid ở Miami,', 'chênh gần 5 triệu đô'],
+    sec: 4.0, // = hết câu hook đầu tiên
+    media: {kind: 'image', src: 'bds/ep003/beckham-2012.jpg', credit: 'David Beckham · Ảnh: U.S. Air Force (public domain)', focus: '50% 25%'},
+  },
+  // Công thức kể chuyện: hook có hành trình + con số → bối cảnh (mua 2020) → chi tiết nhanh → nối Inter Miami / tập Messi
+  // → cú lật "Nhưng" (~45%: vô địch xong 2 tháng thì bán) → các căn khác → chuyện bên lề (cái hồ ở Cotswolds) → câu chốt → câu hỏi + tập sau.
   script:
-    'Không chỉ đá bóng giỏi, David Beckham còn rất biết đầu tư bất động sản. ' +
-    'Năm hai nghìn không trăm hai mươi, vợ chồng Beckham mua căn penthouse nguyên một tầng tại tòa One Thousand Museum ở Miami, một trong những công trình cuối cùng của nữ kiến trúc sư lừng danh Zaha Hadid, với giá khoảng hai mươi triệu đô la Mỹ. ' +
-    'Căn hộ có nội thất đá cẩm thạch trắng, kính từ sàn tới trần nhìn thẳng ra vịnh Biscayne. ' +
-    'Đặc biệt, tòa nhà còn có sân đỗ trực thăng riêng trên nóc. ' +
-    'Đầu năm hai nghìn không trăm hai mươi sáu, căn penthouse được bán với giá khoảng hai mươi tư phẩy sáu triệu đô, hơn sáu trăm tỷ đồng. ' +
-    'Sau gần sáu năm, nhà Beckham chênh lệch gần năm triệu đô la. ' +
-    'Bài học ở đây là vị trí đẹp cộng với thương hiệu kiến trúc có thể giữ giá rất tốt. ' +
-    'Nếu có hai mươi triệu đô, bạn sẽ mua penthouse hay biệt thự?',
+    '[chậm] Từ cậu bé đá bóng ở Đông London… đến ông chủ một câu lạc bộ vô địch nước Mỹ. ' +
+    '// Và căn penthouse Beckham chọn giữa Miami… vừa được bán, chênh gần năm triệu đô. ' +
+    '[thường] Năm hai nghìn không trăm hai mươi, theo hồ sơ nhà đất, công ty của nhà Beckham mua nguyên tầng năm mươi chín tòa One Thousand Museum, giá khoảng mười chín phẩy tám triệu đô, hơn năm trăm tỷ đồng. ' +
+    'Tòa tháp sáu mươi hai tầng này là tòa nhà ở chọc trời đầu tiên, và cũng là cuối cùng, của kiến trúc sư Zaha Hadid ở Tây bán cầu. ' +
+    '[nhanh] Năm phòng ngủ. Rộng khoảng tám trăm năm mươi mét vuông. Và trên nóc tòa nhà… có cả sân đỗ trực thăng. ' +
+    '[thường] Cũng năm hai nghìn không trăm hai mươi, Inter Miami, câu lạc bộ Beckham đồng sở hữu, đá mùa giải MLS đầu tiên. ' +
+    'Rồi Messi tới, như tập trước mình đã kể. Tháng mười hai năm hai nghìn không trăm hai mươi lăm, Inter Miami vô địch MLS Cup. ' +
+    '[chậm] Nhưng chỉ hai tháng sau chức vô địch… căn penthouse được bán. ' +
+    '[thường] Giá khoảng hai mươi tư phẩy sáu triệu đô, hơn sáu trăm tỷ đồng. Chênh khoảng bốn phẩy tám triệu đô, chưa trừ chi phí. ' +
+    '[nhanh] Và đó chưa phải tất cả. Ở London, nhà Beckham có căn nhà phố ở Holland Park, mua năm hai nghìn không trăm mười ba, theo báo Anh khoảng ba mươi mốt phẩy năm triệu bảng. ' +
+    'Ở vùng quê Cotswolds, một trang trại mua cuối năm hai nghìn không trăm mười sáu, khoảng sáu phẩy mười lăm triệu bảng. ' +
+    '[thường] Ở đó, họ xin đào một cái hồ nhân tạo. Vài người hàng xóm gọi nó là quái vật, và lần đầu, hội đồng địa phương từ chối. ' +
+    'Lần sau mới được duyệt, kèm điều kiện: xây thêm một hầm trú đông cho động vật hoang dã. ' +
+    '[chậm] Bán nhà ở Miami thì chênh vài triệu đô. // Còn ở quê nhà nước Anh… đào cái hồ cũng phải xin hai lần. ' +
+    '[thường] Theo bạn, căn nào đáng sống nhất: Miami, London hay Cotswolds? // Comment ngay, và follow để xem tập sau: biệt thự ven biển của Taylor Swift!',
   refs: [
+    // Penthouse: Beckham Brand Limited mua 2020 khoảng 19,8 triệu USD (hồ sơ nhà đất, theo NY Post); bán 02/2026 khoảng 24,6 triệu USD (24,625 triệu);
+    // nguyên tầng 59, 5 phòng ngủ, 6,5 phòng tắm, khoảng 9.200 sqft (~855 m²) — có báo ghi 11.046 sqft (gồm sân hiên?) → dùng "khoảng"
     'https://therealdeal.com/miami/2026/02/06/david-victoria-beckham-sell-miami-penthouse-for-25-million',
     'https://hauteliving.com/realestate/celebrity-news/beckham-25m-penthouse-sale-one-thousand-museum',
     'https://e.vnexpress.net/news/sports/football/david-beckham-sells-miami-penthouse-for-24-6m-5040038.html',
+    'https://www.hellomagazine.com/homes/883031/david-beckham-sells-198-million-miami-penthouse/',
+    'https://www.cladglobal.com/CLADnews/architecture-design/Beckhams-sell-penthouse-in-Zaha-Hadids-One-Thousand-Museum-as-Miami-luxury-residential-market-continues-to-boom/362337',
+    'https://tribune.com.pk/story/2594014/david-and-victoria-beckham-sell-miami-penthouse-for-25m-net-48m-profit',
+    // Tòa One Thousand Museum: 62 tầng, 83 căn, sân đỗ trực thăng trên nóc; tòa nhà ở chọc trời đầu tiên & cuối cùng của Zaha Hadid ở Tây bán cầu; hoàn thành 2019–2020
+    'https://www.designboom.com/architecture/one-thousand-museum-zaha-hadid-residential-skyscraper-miami-07-02-2019/',
+    'https://archinect.com/news/article/150206068/zaha-hadid-s-one-thousand-museum-miami-tower-officially-completed',
+    'https://en.wikipedia.org/wiki/One_Thousand_Museum',
+    // Inter Miami: mùa MLS đầu tiên 2020; vô địch MLS Cup 06/12/2025 (thắng Vancouver 3–1); Beckham đồng sở hữu cùng Jorge & Jose Mas
+    'https://www.aljazeera.com/sports/2025/12/7/lionel-messi-inter-miami-defeat-vancouver-to-win-first-mls-cup-title',
+    'https://www.si.com/soccer/david-beckham-unprecedented-feat-lionel-messi-inter-miami-mls-cup',
+    'https://en.wikipedia.org/wiki/Inter_Miami_CF',
+    // Beckham sinh ở Leytonstone (Đông London)
+    'https://en.wikipedia.org/wiki/David_Beckham',
+    // Holland Park: mua 2013, khoảng 31,5 triệu bảng (báo Anh; giá các báo lệch nhau 24–31,5 triệu) · Cotswolds (gần Great Tew): mua 12/2016, khoảng 6,15 triệu bảng
+    'https://www.padmagazine.co.uk/celebrities/david-beckham-house-inside-his-cotswolds-retreat-and-london-home/',
+    'https://www.loveproperty.com/gallerylist/147134/at-home-with-the-beckhams-the-familys-incredible-property-portfolio',
+    // Hồ nhân tạo (2020): hội đồng West Oxfordshire từ chối lần đầu (bảo vệ động vật hoang dã), sau duyệt kèm điều kiện xây hibernacula (hầm trú đông);
+    // vài hàng xóm gọi là "monstrous". (03/2026 lại có hàng xóm phàn nàn kế hoạch giăng đèn quanh hồ — không đưa vào voice.)
+    'https://www.hellomagazine.com/homes/2020072293945/david-victoria-beckham-home-plans-for-lake-rejected/',
+    'https://www.hellomagazine.com/homes/369755/david-victoria-beckham-planning-permission-lake-cotswolds-house',
+    'https://www.banburyguardian.co.uk/news/people/beckhams-win-consent-91m-lake-their-great-tew-home-and-they-can-have-fish-after-all-2951406',
+    'https://www.rte.ie/entertainment/2026/0327/1565560-neighbour-complains-about-beckhams-plans-for-lighting',
   ],
   segments: [
-    {media: vid('David & Victoria Beckham'), sec: 4},
-    {media: img('Tòa One Thousand Museum, Miami'), sec: 8, facts: [{label: 'MUA', value: '2020 · KHOẢNG 20 TRIỆU USD'}, {label: 'KIẾN TRÚC', value: 'ZAHA HADID'}]},
-    {media: img('Nội thất penthouse, view vịnh'), sec: 5},
-    {media: img('Sân đỗ trực thăng trên nóc'), sec: 4, facts: [{label: 'TIỆN ÍCH', value: 'SÂN ĐỖ TRỰC THĂNG'}]},
-    {media: img('Toàn cảnh tòa nhà / vịnh Biscayne'), sec: 7, facts: [{label: 'BÁN', value: '2026 · 24,6 TRIỆU USD'}, {label: 'QUY ĐỔI', value: 'HƠN 600 TỶ ĐỒNG'}]},
-    {media: img('Ảnh Beckham'), sec: 4, facts: [{label: 'CHÊNH LỆCH', value: 'GẦN 5 TRIỆU USD'}]},
-    {media: vid('Toàn cảnh Miami'), sec: 9},
+    // điền sau khi có voice
   ],
 };
 

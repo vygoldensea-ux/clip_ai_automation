@@ -49,6 +49,21 @@ DEFAULT_REF = ROOT / 'voice-presets/bds-news-voice/segments/ref-5s-08_55-13_55.w
 # Cách đọc từ nước ngoài (khớp nguyên từ, không phân biệt hoa thường). Thêm từ mới vào đây.
 PRONOUNCE = {
     'Florida': 'phờ lo ri đa',
+    # ep003 · Beckham (chờ kênh duyệt)
+    'One Thousand Museum': 'oăn thao sần miu di ầm',
+    'Zaha Hadid': 'da ha ha đi',
+    'Holland Park': 'hô lần pác',
+    'Taylor Swift': 'tay lơ xuýp',
+    'Beckham': 'bếch cầm',
+    'Miami': 'mai a mi',
+    'Inter': 'in tơ',
+    'London': 'luân đôn',
+    'Cotswolds': 'cốt xuôn',
+    'Dubai': 'đu bai',
+    'penthouse': 'pen thao',
+    'MLS': 'em eo ét',
+    'Cup': 'cúp',
+    'Messi': 'mét xi',
 }
 
 
