@@ -35,10 +35,11 @@ Từ khoá bọc `**…**` → tô vạch vàng, chữ đỏ.
 
 1. Copy `src/vin/episodes/ep01-meo-chung-cu.ts` → file mới, sửa `id`, `date`, `topic`, `cards`, `ask`; thêm vào `VIN_EPISODES`.
    - Chữ trên thẻ ≤ ~200 ký tự; chữ đọc khác chữ hiện (số, tiếng Anh, viết tắt) → ghi `say`.
+   - Ảnh chụp từ điện thoại (độ phân giải cao) cho chữ nét nhất; ảnh nhiều bình luận → cắt mỗi bình luận 1 file.
    - **Ảnh chụp màn hình bài đăng / bình luận** (kiểu mẫu): `shot: 'shot-01.png'` → hiện NGUYÊN ẢNH trong giấy xé trắng; `text` chép lại nội dung, `say` bản đọc trơn (t → tôi, ko → không, c.an → công an…). Xem `ep02-o-mot-minh.ts`.
    - Ảnh minh hoạ trong thẻ: `image: 'img-01.jpg'` (đặt ở `public/vin/<id>/`) + `credit`.
    - Số liệu phải có nguồn (`refs`); không bịa bài đăng / lời của người thật — thẻ đứng tên kênh.
 2. Giọng: `npm run voice:vieneu -- --channel vin --episode <id>` (viết tắt `npm run voice:vin -- --episode <id>`) → `public/vin/<id>/line-XX.wav` + tự ghi độ dài vào `src/vin/voice-durations.ts`.
    Tạo lại 1 thẻ đọc chưa rõ: thêm `--only N` (0 = chủ đề), có thể hạ `--temperature 0.6`.
 3. Preview: `npm run preview` → `Vin-<id>`.
-4. Render: `npm run render:vin -- <id>` → `outputs/vin/<id>.mp4` (-14 LUFS). Trên cloud thêm `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+4. Render: `npm run render:vin -- <id>` → `outputs/vin/<id>.mp4` (-10.5 LUFS = to hơn chuẩn -14 khoảng 50%; đổi bằng `LUFS=-14`). Trên cloud thêm `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
