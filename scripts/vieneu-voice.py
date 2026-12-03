@@ -59,6 +59,16 @@ def episode_script(ep_id: str) -> str:
     return out.stdout.strip()
 
 
+# ─── SỬA PHÁT ÂM ────────────────────────────────────────────────────────────
+# Ghi đè phiên âm từng từ (tham số phoneme_dict chính thức của VieNeu, khớp cả từ, không phân biệt hoa thường).
+# Từ điển gốc ghi "vin" = vˈi6n (thanh NẶNG → đọc "vịn"); tên riêng "Vin" (Vũ Trụ Nhà Vin, Vinhomes…)
+# phải đọc thanh ngang vˈin. Chữ "vịn" có dấu không bị ảnh hưởng.
+# Thêm từ khác: phiên âm thanh ngang không có số (vd "xin" = sˈin), các thanh khác thêm số 2–6.
+PHONEME_DICT = {
+    'vin': 'vˈin',
+}
+
+
 SLOW, FAST = 0.88, 1.12
 
 
@@ -159,7 +169,7 @@ def main() -> None:
     sr = tts.sample_rate
     parts, marks, t = [], [], 0.0
     for u in units:
-        w = tts.infer(u['text'], temperature=a.temperature, **kw)
+        w = tts.infer(u['text'], temperature=a.temperature, phoneme_dict=PHONEME_DICT, **kw)
         w = trim_silence(np.asarray(w, dtype=np.float32), sr)
         speed = u['speed'] * a.speed
         if abs(speed - 1.0) > 1e-3:

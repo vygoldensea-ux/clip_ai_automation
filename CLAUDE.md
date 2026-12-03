@@ -13,7 +13,7 @@ Mọi video bất động sản (tin nóng, phân tích nhà ở, nhà của sao
 
 ## 🟥 KÊNH VŨ TRỤ NHÀ VIN (VINIVERS)
 
-Template `Vin-<id>` = `src/vin/VinReel.tsx` (nền lưới chạy đỏ–đen, thẻ giấy xé, logo VINIVERS góc trên phải). Mỗi tập = 1 file trong `src/vin/episodes/`. Quy trình: `src/vin/CHANNEL.md` · giọng `npm run voice:vieneu -- --channel vin --episode <id>` (clone giọng clip mẫu, có nhạc nền) · render `npm run render:vin -- <id>`.
+Template `Vin-<id>` = `src/vin/VinReel.tsx` (nền lưới chạy đỏ–đen, thẻ giấy xé, logo VINIVERS góc trên phải). Mỗi tập = 1 file trong `src/vin/episodes/`. Quy trình: `src/vin/CHANNEL.md` · giọng `npm run voice:vieneu -- --channel vin --episode <id>` (clone giọng clip mẫu, có nhạc nền; "Vin" đọc thanh ngang — KHÔNG đọc "vịn", đã sửa trong `PHONEME_DICT`) · render `npm run render:vin -- <id>`.
 
 Mọi rule bên dưới chỉ áp dụng cho kênh **Xóm Làm Crypto**.
 

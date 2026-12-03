@@ -81,7 +81,7 @@ def generate(ep_id, only=None, ref=None, voice=None, speed=1.12, temperature=0.7
             continue
         parts = []
         for u in vv.parse_prosody(line):
-            w = vv.trim_silence(np.asarray(tts.infer(u['text'], temperature=temperature, **kw), dtype=np.float32), sr)
+            w = vv.trim_silence(np.asarray(tts.infer(u['text'], temperature=temperature, phoneme_dict=vv.PHONEME_DICT, **kw), dtype=np.float32), sr)
             parts += [w, np.zeros(int(sr * (0.16 if u['end_sentence'] else 0.1)), dtype=np.float32)]
         w = np.concatenate(parts[:-1])
         if abs(speed - 1) > 1e-3:

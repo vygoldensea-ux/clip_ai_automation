@@ -20,6 +20,8 @@ Từ khoá bọc `**…**` → tô vạch vàng, chữ đỏ.
 **Giọng:** VieNeu clone giọng của clip mẫu — `voice-presets/vin-voice/ref-4s.wav` (cắt 3,9s từ mẫu 2, lọc bớt nhạc bằng ffmpeg; xem README cùng thư mục).
 Đọc liền mạch, gần như không nghỉ, ~5,5 âm tiết/giây (đo từ mẫu) → mặc định `--speed 1.12`.
 
+**Phát âm "Vin":** đọc **Vin** (thanh ngang), KHÔNG phải "vịn". Từ điển gốc của VieNeu ghi sai nên đã ghi đè trong `PHONEME_DICT` (`scripts/vieneu-voice.py`) — tự áp cho mọi tập. Từ nào khác bị đọc sai → thêm vào đó.
+
 **Nhạc nền:** lót suốt clip như mẫu — `VIN.music` / `VIN.musicVolume` (0.18) trong `brand.ts`; màn kết tự to lên. Từng tập đổi bằng `music` / `musicVolume`, `music: ''` để tắt.
 
 ## 2. Nhận diện
