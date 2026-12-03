@@ -35,6 +35,7 @@ Từ khoá bọc `**…**` → tô vạch vàng, chữ đỏ.
 
 1. Copy `src/vin/episodes/ep01-meo-chung-cu.ts` → file mới, sửa `id`, `date`, `topic`, `cards`, `ask`; thêm vào `VIN_EPISODES`.
    - Chữ trên thẻ ≤ ~200 ký tự; chữ đọc khác chữ hiện (số, tiếng Anh, viết tắt) → ghi `say`.
+   - **Ảnh chụp màn hình bài đăng / bình luận** (kiểu mẫu): `shot: 'shot-01.png'` → hiện NGUYÊN ẢNH trong giấy xé trắng; `text` chép lại nội dung, `say` bản đọc trơn (t → tôi, ko → không, c.an → công an…). Xem `ep02-o-mot-minh.ts`.
    - Ảnh minh hoạ trong thẻ: `image: 'img-01.jpg'` (đặt ở `public/vin/<id>/`) + `credit`.
    - Số liệu phải có nguồn (`refs`); không bịa bài đăng / lời của người thật — thẻ đứng tên kênh.
 2. Giọng: `npm run voice:vieneu -- --channel vin --episode <id>` (viết tắt `npm run voice:vin -- --episode <id>`) → `public/vin/<id>/line-XX.wav` + tự ghi độ dài vào `src/vin/voice-durations.ts`.

@@ -6,6 +6,9 @@
  * Lời đọc: mặc định đọc đúng `text` (bỏ dấu **); ghi `say` nếu cần đọc khác (số, chữ tiếng Anh…).
  */
 export type VinCard = {
+  /** ảnh chụp màn hình bài đăng/bình luận (public/vin/<id>/) — hiện NGUYÊN ẢNH thay cho thẻ chữ.
+   *  Khi có shot: `text` = chép lại nội dung ảnh (để đọc), `say` = bản đọc trơn (viết tắt → đầy đủ) */
+  shot?: string;
   /** nhãn nhỏ cạnh tên, vd 'MẸO 01' */
   tag?: string;
   text: string;

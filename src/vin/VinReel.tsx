@@ -23,7 +23,7 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 // ─── TIMELINE ────────────────────────────────────────────────────────────────
 
-export const spokenText = (c: VinCard) => (c.say ?? c.text).replace(/\*\*/g, '').replace(/[👇🙏✨]/gu, '').trim();
+export const spokenText = (c: VinCard) => (c.say ?? c.text).replace(/\*\*/g, '').replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim();
 export const episodeLines = (ep: VinEpisode) => [ep.topic, ...ep.cards, ep.ask].map(spokenText);
 
 /** ước lượng khi chưa tạo giọng: ~5 âm tiết/giây */
@@ -183,7 +183,22 @@ const Avatar: React.FC = () => (
   </div>
 );
 
+/** Ảnh chụp màn hình giữ nguyên, đặt trong giấy xé trắng (như mẫu đặt nguyên ảnh bài đăng) */
+const ShotCard: React.FC<{card: VinCard; seed: string; epId: string; topic?: boolean}> = ({card, seed, epId, topic}) => (
+  <div style={{position: 'relative'}}>
+    <TornPaper seed={seed} paper="#FFFFFF" rim={C.cream} pad="22px 20px">
+      <Img src={staticFile(`vin/${epId}/${card.shot}`)} style={{display: 'block', width: '100%'}} />
+    </TornPaper>
+    {card.tag ? (
+      <div style={{position: 'absolute', top: -26, right: 26}}>
+        <Sticker text={card.tag} bg={topic ? C.yellow : C.red} ink={topic ? C.red : C.yellow} seed={`${seed}-tag`} rot={topic ? 3 : -3} />
+      </div>
+    ) : null}
+  </div>
+);
+
 const PostCard: React.FC<{card: VinCard; date: string; seed: string; topic?: boolean; epId: string; index?: string}> = ({card, date, seed, topic, epId, index}) => {
+  if (card.shot) return <ShotCard card={card} seed={seed} epId={epId} topic={topic} />;
   const len = card.text.length + (card.image ? 120 : 0);
   const size = topic ? 52 : len > 200 ? 44 : 48;
   return (
@@ -281,7 +296,7 @@ export const VinReel: React.FC<{ep: VinEpisode}> = ({ep}) => {
 
       {/* ── thân bài: thẻ chủ đề ghim + thẻ trả lời ── */}
       {!inOutro || exit < 1 ? (
-        <div style={{position: 'absolute', top: 250, left: 62, right: 62, display: 'flex', flexDirection: 'column', gap: 44, opacity: 1 - exit, transform: `translateY(${-exit * 80}px)`}}>
+        <div style={{position: 'absolute', top: 250, left: 40, right: 40, display: 'flex', flexDirection: 'column', gap: 44, opacity: 1 - exit, transform: `translateY(${-exit * 80}px)`}}>
           <Pop at={2}>
             <PostCard card={ep.topic} date={ep.date} seed={`${ep.id}-topic`} topic epId={ep.id} />
           </Pop>
