@@ -15,13 +15,17 @@
 |---|---|---|---|
 | otm-tower-white.jpg | Chân tháp One Thousand Museum, ảnh đen trắng | Rob Olivera · CC BY 2.0 | https://commons.wikimedia.org/wiki/File:One_Thousand_Museum_(50741507697).jpg |
 | otm-night.jpg | Tháp One Thousand Museum về đêm | Rob Olivera · CC BY 2.0 | https://commons.wikimedia.org/wiki/File:The_World_Famous_One_Thousand_Museum-_1_of_2.jpg |
-| otm-sky.jpg | Thân tháp nhìn từ dưới lên, trời xanh | Phillip Pessar · CC BY 2.0 | https://commons.wikimedia.org/wiki/File:One_Thousand_Museum_Tower_Downtown_Miami_-_Tower.jpg |
+| otm-sky.jpg (chưa dùng) | Thân tháp nhìn từ dưới lên, trời xanh | Phillip Pessar · CC BY 2.0 | https://commons.wikimedia.org/wiki/File:One_Thousand_Museum_Tower_Downtown_Miami_-_Tower.jpg |
 | otm-street.jpg | Tháp nhìn từ phố, 03/2020 | Teoamez · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1000_Museum_2020-03_01.jpg |
 | otm-base.jpg | Phần đế "bộ xương ngoài" của tháp, 03/2020 | Teoamez · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1000_Museum_2020-03_05.jpg |
 | nu-stadium.jpg | Sân Nu Stadium (Miami Freedom Park) của Inter Miami, 04/2026 | Cuban Boy · CC0 | https://commons.wikimedia.org/wiki/File:Nu_Stadium_2026.jpg |
-| nu-stadium-gate.jpg | Cổng nam Nu Stadium, 04/2026 | Cuban Boy · CC0 | https://commons.wikimedia.org/wiki/File:Nu_Stadium_exterior_South_Gate_(whole_stadium).jpg |
-| beckham-2012.jpg | Beckham áo LA Galaxy, 2012 | U.S. Air Force (Staff Sgt.) · public domain | https://commons.wikimedia.org/wiki/File:David_Beckham_120630-F-NA343-022.jpg |
+| nu-stadium-gate.jpg (chưa dùng) | Cổng nam Nu Stadium, 04/2026 | Cuban Boy · CC0 | https://commons.wikimedia.org/wiki/File:Nu_Stadium_exterior_South_Gate_(whole_stadium).jpg |
+| beckham-2012.jpg (chưa dùng) | Beckham áo LA Galaxy, 2012 | U.S. Air Force (Staff Sgt.) · public domain | https://commons.wikimedia.org/wiki/File:David_Beckham_120630-F-NA343-022.jpg |
 | beckham-unicef.jpg | Beckham áo UNICEF, 2021 (ảnh cắt từ video) | Soccer Aid for Unicef · CC BY 3.0 | https://commons.wikimedia.org/wiki/File:David_Beckham_UNICEF_(cropped).jpg |
+| miami-skyline-bay.jpg | Skyline Miami (khu Brickell) nhìn từ vịnh Biscayne, 2025 — KHÔNG có tòa One Thousand Museum → "Ảnh minh hoạ" | Wilfredo Rodríguez · CC0 | https://commons.wikimedia.org/wiki/File:Miami_skyline_across_Biscayne_Bay_01.jpg |
+| holland-park-street.jpg | Nhà số 17 phố Holland Park, London — KHÔNG phải nhà Beckham → "Ảnh minh hoạ" | David Anstiss · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:No.17_Holland_Park,_Holland_Park_-_geograph.org.uk_-_2737274.jpg |
+| great-tew-cottages.jpg | Nhà đá mái tranh ở làng Great Tew, Cotswolds — KHÔNG phải trang trại Beckham → "Ảnh minh hoạ" | Derek Harper · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cottages,_Great_Tew_-_geograph.org.uk_-_7416064.jpg |
+| great-tew-parkland.jpg | Đồng cỏ quanh Great Tew → "Ảnh minh hoạ" | Derek Harper · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Parkland,_Great_Tew_-_geograph.org.uk_-_7416051.jpg |
 
 `voice.wav` = giọng tạo bằng VieNeu-TTS (clone giọng dẫn tin `voice-presets/bds-news-voice/`, tăng tốc 1,10×), có watermark AI mặc định của VieNeu.
 

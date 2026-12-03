@@ -196,11 +196,11 @@ export const ep003: Episode = {
   id: 'ep003',
   series: 'celeb',
   date: '05/12/2026',
-  source: ['Nguồn: NY Post, The Real Deal, báo Anh', 'Hình ảnh: Wikimedia Commons'],
+  source: ['Nguồn: NY Post, The Real Deal, báo Anh', 'Hình ảnh tổng hợp'],
   title: {
     headline: ['Beckham bán penthouse', 'Zaha Hadid ở Miami,', 'chênh gần 5 triệu đô'],
-    sec: 4.0, // = hết câu hook đầu tiên
-    media: {kind: 'image', src: 'bds/ep003/beckham-2012.jpg', credit: 'David Beckham · Ảnh: U.S. Air Force (public domain)', focus: '50% 25%'},
+    sec: 5.02, // = hết câu hook đầu tiên
+    media: {kind: 'image', src: 'bds/ep003/beckham-victoria-mls-cup.jpg', credit: 'David & Victoria Beckham · MLS Cup 2025 · Ảnh: tổng hợp', focus: '55% 35%'},
   },
   // Công thức kể chuyện: hook có hành trình + con số → bối cảnh (mua 2020) → chi tiết nhanh → nối Inter Miami / tập Messi
   // → cú lật "Nhưng" (~45%: vô địch xong 2 tháng thì bán) → các căn khác → chuyện bên lề (cái hồ ở Cotswolds) → câu chốt → câu hỏi + tập sau.
@@ -249,9 +249,66 @@ export const ep003: Episode = {
     'https://www.banburyguardian.co.uk/news/people/beckhams-win-consent-91m-lake-their-great-tew-home-and-they-can-have-fish-after-all-2951406',
     'https://www.rte.ie/entertainment/2026/0327/1565560-neighbour-complains-about-beckhams-plans-for-lighting',
   ],
+  // sec = mốc kết thúc câu của voice (tăng tốc 1,10×): 5.02 10.12 16.85 19.96 20.91 23.58 28.24 30.51 33.87 37.68 39.76 42.05 46.75 51.03 52.99 56.24 59.95 62.45 66.41 68.42 72.34 (+0.6 đệm)
   segments: [
-    // điền sau khi có voice
+    {media: {kind: 'image', src: 'bds/ep003/otm-night.jpg', credit: 'Tòa One Thousand Museum, Miami · Rob Olivera / CC BY 2.0', focus: '50% 40%'}, sec: 5.1},
+    {
+      media: {kind: 'image', src: 'bds/ep003/otm-street.jpg', credit: 'One Thousand Museum · Teoamez / CC BY-SA 4.0', focus: '55% 30%'},
+      sec: 6.73,
+      facts: [{label: 'MUA', value: '2020 · KHOẢNG 19,8 TRIỆU USD'}, {label: 'QUY ĐỔI', value: 'HƠN 500 TỶ ĐỒNG'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep003/otm-base.jpg', credit: 'One Thousand Museum · Teoamez / CC BY-SA 4.0', focus: '50% 45%'},
+      sec: 3.11,
+      facts: [{label: 'KIẾN TRÚC SƯ', value: 'ZAHA HADID · 62 TẦNG'}],
+    },
+    // Ảnh kênh gửi: không gian bên trong tòa (có vẻ là khu tiện ích chung, không chắc là căn tầng 59) → bắt buộc ghi "minh hoạ"
+    {
+      media: {kind: 'image', src: 'bds/ep003/one-thousand-museum-interior.jpg', credit: 'Bên trong tòa One Thousand Museum · Ảnh minh hoạ', focus: '50% 50%'},
+      sec: 3.62,
+      facts: [{label: 'TẦNG 59', value: '5 PHÒNG NGỦ · ~855 M²'}, {label: 'TRÊN NÓC', value: 'SÂN ĐỖ TRỰC THĂNG'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep003/nu-stadium.jpg', credit: 'Sân Nu Stadium của Inter Miami · Cuban Boy / CC0', focus: '50% 50%'},
+      sec: 4.66,
+      facts: [{label: 'INTER MIAMI', value: 'MÙA MLS ĐẦU TIÊN: 2020'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep003/beckham-messi-mls-cup.jpg', credit: 'Jorge Mas, Jose Mas, Messi, Beckham · Ảnh: tổng hợp', focus: '72% 35%'},
+      sec: 5.63,
+      facts: [{label: 'MLS CUP 2025', value: 'VÔ ĐỊCH · 12/2025'}],
+    },
+    {media: {kind: 'image', src: 'bds/ep003/otm-tower-white.jpg', credit: 'One Thousand Museum · Rob Olivera / CC BY 2.0', focus: '50% 30%'}, sec: 3.81},
+    {
+      media: {kind: 'image', src: 'bds/ep003/miami-skyline-bay.jpg', credit: 'Miami nhìn từ vịnh Biscayne · Ảnh minh hoạ · Wilfredo Rodríguez / CC0', focus: '60% 50%'},
+      sec: 4.37,
+      facts: [{label: 'BÁN', value: '02/2026 · ~24,6 TRIỆU USD'}, {label: 'CHÊNH LỆCH', value: '~4,8 TRIỆU USD · CHƯA TRỪ PHÍ'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep003/holland-park-street.jpg', credit: 'Phố Holland Park, London · Ảnh minh hoạ · David Anstiss / CC BY-SA 2.0', focus: '50% 50%'},
+      sec: 4.7,
+      facts: [{label: 'LONDON · MUA 2013', value: '~31,5 TRIỆU BẢNG (THEO BÁO ANH)'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep003/great-tew-cottages.jpg', credit: 'Làng Great Tew, Cotswolds · Ảnh minh hoạ · Derek Harper / CC BY-SA 2.0', focus: '50% 50%'},
+      sec: 4.28,
+      facts: [{label: 'COTSWOLDS · MUA 2016', value: '~6,15 TRIỆU BẢNG'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep003/great-tew-parkland.jpg', credit: 'Đồng quê Great Tew · Ảnh minh hoạ · Derek Harper / CC BY-SA 2.0', focus: '50% 50%'},
+      sec: 5.21,
+      facts: [{label: 'HỒ NHÂN TẠO (2020)', value: 'BỊ TỪ CHỐI LẦN ĐẦU'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep003/great-tew-parkland.jpg', credit: 'Đồng quê Great Tew · Ảnh minh hoạ · Derek Harper / CC BY-SA 2.0', focus: '30% 60%', zoom: 1.5},
+      sec: 3.71,
+      facts: [{label: 'ĐIỀU KIỆN', value: 'HẦM TRÚ ĐÔNG CHO ĐỘNG VẬT'}],
+    },
+    {media: {kind: 'image', src: 'bds/ep003/beckham-unicef.jpg', credit: 'David Beckham · Soccer Aid for Unicef / CC BY 3.0', focus: '50% 30%'}, sec: 6.46},
+    {media: {kind: 'image', src: 'bds/ep003/beckham-victoria-mls-cup.jpg', credit: 'David & Victoria Beckham · MLS Cup 2025 · Ảnh: tổng hợp', focus: '70% 30%'}, sec: 6.53},
   ],
+  voice: 'bds/ep003/voice.wav', // VieNeu giọng bds-news-voice (ref-5s) + tăng tốc 1,10× — BẢN THỬ, chờ kênh nghe duyệt phát âm
+  voiceSec: 72.2,
 };
 
 // ─── TẬP 4 · TAYLOR SWIFT ───────────────────────────────────────────────────
