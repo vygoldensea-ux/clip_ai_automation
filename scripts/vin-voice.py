@@ -6,10 +6,12 @@ Mỗi thẻ (chủ đề, từng mẹo, thẻ hỏi) = 1 file riêng  public/vin
 → thẻ hiện đúng lúc giọng bắt đầu đọc, không phải canh tay.
 Độ dài từng file được ghi vào src/vin/voice-durations.ts (template tự tính tổng thời lượng).
 
+    npm run voice:vieneu -- --channel vin --episode ep01        # cách chính (= npm run voice:vin -- --episode ep01)
     python3 scripts/vin-voice.py --episode ep01
     python3 scripts/vin-voice.py --episode ep01 --only 3      # tạo lại riêng thẻ số 3
     python3 scripts/vin-voice.py --episode ep01 --voice "Mai Anh"
 
+Giọng mặc định: voice-presets/vin-voice/ref-4s.wav (cắt + lọc nhạc từ clip mẫu).
 Nhịp đọc học từ video mẫu: đọc liền mạch nguyên văn thẻ, ~5,5 âm tiết/giây, gần như không nghỉ → mặc định --speed 1.12.
 """
 import argparse
@@ -60,47 +62,51 @@ def write_durations(d: dict) -> None:
     )
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--episode', required=True)
-    ap.add_argument('--only', type=int, help='chỉ tạo lại thẻ thứ N (0 = chủ đề)')
-    ap.add_argument('--ref', default=str(vv.DEFAULT_REF))
-    ap.add_argument('--voice')
-    ap.add_argument('--speed', type=float, default=1.12)
-    ap.add_argument('--temperature', type=float, default=0.75)
-    a = ap.parse_args()
-
+def generate(ep_id, only=None, ref=None, voice=None, speed=1.12, temperature=0.75):
     import numpy as np
     from vieneu import Vieneu
 
-    lines = episode_lines(a.episode)
-    out_dir = ROOT / 'public/vin' / a.episode
+    lines = episode_lines(ep_id)
+    out_dir = ROOT / 'public/vin' / ep_id
     out_dir.mkdir(parents=True, exist_ok=True)
     tts = Vieneu()
     sr = tts.sample_rate
-    kw = {'voice': a.voice} if a.voice else {'ref_audio': a.ref}
-    durs = read_durations().get(a.episode, [0.0] * len(lines))
+    kw = {'voice': voice} if voice else {'ref_audio': ref or str(vv.VIN_REF)}
+    print(f'Giọng: {voice or Path(kw["ref_audio"]).name} · tốc độ x{speed}', flush=True)
+    durs = read_durations().get(ep_id, [0.0] * len(lines))
     durs = (durs + [0.0] * len(lines))[: len(lines)]
 
     for i, line in enumerate(lines):
-        if a.only is not None and i != a.only:
+        if only is not None and i != only:
             continue
         parts = []
         for u in vv.parse_prosody(line):
-            w = vv.trim_silence(np.asarray(tts.infer(u['text'], temperature=a.temperature, **kw), dtype=np.float32), sr)
+            w = vv.trim_silence(np.asarray(tts.infer(u['text'], temperature=temperature, **kw), dtype=np.float32), sr)
             parts += [w, np.zeros(int(sr * (0.16 if u['end_sentence'] else 0.1)), dtype=np.float32)]
         w = np.concatenate(parts[:-1])
-        if abs(a.speed - 1) > 1e-3:
-            w = vv.tempo(w, sr, a.speed)
+        if abs(speed - 1) > 1e-3:
+            w = vv.tempo(w, sr, speed)
         f = out_dir / f'line-{i:02d}.wav'
         tts.save(w, f)
         durs[i] = round(len(w) / sr, 2)
         print(f'  [{i:02d}] {durs[i]:5.2f}s  {line[:70]}', flush=True)
 
     d = read_durations()
-    d[a.episode] = durs
+    d[ep_id] = durs
     write_durations(d)
     print(f'Xong · tổng giọng {sum(durs):.1f}s → {DUR_FILE.relative_to(ROOT)}')
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--episode', required=True)
+    ap.add_argument('--only', type=int, help='chỉ tạo lại thẻ thứ N (0 = chủ đề)')
+    ap.add_argument('--ref')
+    ap.add_argument('--voice')
+    ap.add_argument('--speed', type=float, default=1.12)
+    ap.add_argument('--temperature', type=float, default=0.75)
+    a = ap.parse_args()
+    generate(a.episode, a.only, a.ref, a.voice, a.speed, a.temperature)
 
 
 if __name__ == '__main__':

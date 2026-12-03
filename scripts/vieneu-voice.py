@@ -36,6 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REF = ROOT / 'voice-presets/bds-news-voice/segments/ref-5s-08_55-13_55.wav'
+VIN_REF = ROOT / 'voice-presets/vin-voice/ref-4s.wav'  # giọng mô phỏng clip mẫu kênh Vũ Trụ Nhà Vin
 
 
 def episode_script(ep_id: str) -> str:
@@ -106,13 +107,29 @@ def main() -> None:
     src = ap.add_mutually_exclusive_group()
     src.add_argument('--episode', help='mã tập, vd ep001 (đọc script trong src/bds/episodes)')
     src.add_argument('--text', help='văn bản cần đọc')
+    ap.add_argument('--channel', choices=['bds', 'vin'], default='bds',
+                    help='vin = kênh Vũ Trụ Nhà Vin: mỗi thẻ 1 file, giọng mô phỏng clip mẫu, tự ghi src/vin/voice-durations.ts')
+    ap.add_argument('--only', type=int, help='(vin) chỉ tạo lại thẻ thứ N, 0 = chủ đề')
     ap.add_argument('--out', help='file wav đầu ra (mặc định public/bds/<episode>/voice.wav)')
-    ap.add_argument('--ref', default=str(DEFAULT_REF), help='giọng mẫu 3–5 giây để clone')
+    ap.add_argument('--ref', default=None, help='giọng mẫu 3–5 giây để clone')
     ap.add_argument('--voice', help='dùng giọng có sẵn của VieNeu (bỏ qua --ref)')
-    ap.add_argument('--speed', type=float, default=1.0, help='tăng/giảm tốc sau khi tạo (vd 1.1)')
+    ap.add_argument('--speed', type=float, default=None, help='tăng/giảm tốc sau khi tạo (vd 1.1)')
     ap.add_argument('--temperature', type=float, default=0.8)
     ap.add_argument('--list-voices', action='store_true', help='liệt kê giọng có sẵn rồi thoát')
     a = ap.parse_args()
+
+    if a.channel == 'vin':
+        if not a.episode:
+            sys.exit('Kênh vin cần --episode')
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('vin_voice', ROOT / 'scripts/vin-voice.py')
+        vin = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(vin)
+        vin.generate(a.episode, only=a.only, ref=a.ref or str(VIN_REF), voice=a.voice,
+                     speed=a.speed or 1.12, temperature=a.temperature)
+        return
+    a.ref = a.ref or str(DEFAULT_REF)
+    a.speed = a.speed or 1.0
 
     from vieneu import Vieneu  # import muộn để --help chạy được khi chưa cài
 

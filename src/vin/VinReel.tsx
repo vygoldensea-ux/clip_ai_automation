@@ -270,8 +270,9 @@ export const VinReel: React.FC<{ep: VinEpisode}> = ({ep}) => {
   // thẻ đang hiện: segment hiện tại (0 = chỉ có chủ đề)
   const cur = tl.segs.findIndex((s) => frame >= s.from && frame < s.from + s.len);
   const exit = interpolate(frame, [tl.outroFrom - 2, tl.outroFrom + 8], [0, 1], clamp);
+  const bed = ep.musicVolume ?? VIN.musicVolume;
   const musicVol = (f: number) =>
-    interpolate(f, [0, 10, tl.outroFrom, tl.outroFrom + 10, tl.total - 18, tl.total], [0, 0.11, 0.11, 0.3, 0.3, 0], clamp);
+    interpolate(f, [0, 8, tl.outroFrom, tl.outroFrom + 10, tl.total - 18, tl.total], [0, bed, bed, Math.min(0.45, bed * 2.2), Math.min(0.45, bed * 2.2), 0], clamp);
 
   return (
     <AbsoluteFill style={{background: C.black}}>
@@ -307,7 +308,7 @@ export const VinReel: React.FC<{ep: VinEpisode}> = ({ep}) => {
       {!inOutro ? <Handle /> : null}
 
       {/* ── âm thanh ── */}
-      <Audio src={staticFile(ep.music ?? VIN.music)} volume={musicVol} loop />
+      {ep.music === '' ? null : <Audio src={staticFile(ep.music ?? VIN.music)} volume={musicVol} loop />}
       {tl.hasVoice
         ? tl.segs.map((s, i) => (
             <Sequence key={i} from={s.voiceAt} durationInFrames={s.len + FPS} layout="none">

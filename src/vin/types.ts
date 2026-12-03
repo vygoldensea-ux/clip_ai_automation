@@ -25,5 +25,8 @@ export type VinEpisode = {
   ask: VinCard;
   /** nguồn tham khảo nội bộ (không hiện trên video) */
   refs?: string[];
+  /** file nhạc nền khác (trong public/), '' để tắt */
   music?: string;
+  /** âm lượng nhạc dưới giọng, mặc định VIN.musicVolume */
+  musicVolume?: number;
 };

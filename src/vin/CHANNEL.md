@@ -17,8 +17,10 @@
 Mọi thẻ chữ / ảnh đều có **viền giấy xé** (kem + sợi giấy trắng); nhãn MẸO là nhãn dán xé nghiêng.
 Từ khoá bọc `**…**` → tô vạch vàng, chữ đỏ.
 
-**Giọng:** đọc liền mạch, gần như không nghỉ, ~5,5 âm tiết/giây (đo từ mẫu) → `--speed 1.12`.
-Giọng trong video mẫu có nhạc lót suốt nên không tách sạch để clone → dùng giọng dẫn tin VieNeu của hệ kênh (`voice-presets/bds-news-voice`).
+**Giọng:** VieNeu clone giọng của clip mẫu — `voice-presets/vin-voice/ref-4s.wav` (cắt 3,9s từ mẫu 2, lọc bớt nhạc bằng ffmpeg; xem README cùng thư mục).
+Đọc liền mạch, gần như không nghỉ, ~5,5 âm tiết/giây (đo từ mẫu) → mặc định `--speed 1.12`.
+
+**Nhạc nền:** lót suốt clip như mẫu — `VIN.music` / `VIN.musicVolume` (0.18) trong `brand.ts`; màn kết tự to lên. Từng tập đổi bằng `music` / `musicVolume`, `music: ''` để tắt.
 
 ## 2. Nhận diện
 
@@ -35,7 +37,7 @@ Giọng trong video mẫu có nhạc lót suốt nên không tách sạch để 
    - Chữ trên thẻ ≤ ~200 ký tự; chữ đọc khác chữ hiện (số, tiếng Anh, viết tắt) → ghi `say`.
    - Ảnh minh hoạ trong thẻ: `image: 'img-01.jpg'` (đặt ở `public/vin/<id>/`) + `credit`.
    - Số liệu phải có nguồn (`refs`); không bịa bài đăng / lời của người thật — thẻ đứng tên kênh.
-2. Giọng: `npm run voice:vin -- --episode <id>` → `public/vin/<id>/line-XX.wav` + tự ghi độ dài vào `src/vin/voice-durations.ts`.
-   Tạo lại 1 thẻ: `--only N` (0 = chủ đề).
+2. Giọng: `npm run voice:vieneu -- --channel vin --episode <id>` (viết tắt `npm run voice:vin -- --episode <id>`) → `public/vin/<id>/line-XX.wav` + tự ghi độ dài vào `src/vin/voice-durations.ts`.
+   Tạo lại 1 thẻ đọc chưa rõ: thêm `--only N` (0 = chủ đề), có thể hạ `--temperature 0.6`.
 3. Preview: `npm run preview` → `Vin-<id>`.
 4. Render: `npm run render:vin -- <id>` → `outputs/vin/<id>.mp4` (-14 LUFS). Trên cloud thêm `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.

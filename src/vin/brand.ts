@@ -13,6 +13,8 @@ export const VIN = {
   cta: 'THEO DÕI VŨ TRỤ NHÀ VIN',
   /** nhạc nền (kênh sở hữu, tạo bằng scripts/gen-bds-audio.py) */
   music: 'bds/music/news-bed.mp3',
+  /** âm lượng nhạc nền dưới giọng đọc (mẫu để nhạc lót rõ suốt clip) — màn kết tự tăng gấp ~2 */
+  musicVolume: 0.18,
 };
 
 export const C = {
