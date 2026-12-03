@@ -1,12 +1,12 @@
 /**
  * Các khối hình dùng chung cho kênh Vũ Trụ BĐS — phong cách GIẤY XÉ (đỏ / kem / vàng).
  * Bố cục: title card nửa trên footage / nửa dưới giấy; thân bài footage mép xé trên nền giấy;
- * khung giấy xé quanh toàn video; nhãn series dạng nhãn dán xé.
+ * viền đỏ PHẲNG quanh toàn video (không xé); nhãn series dạng nhãn dán xé; logo ảnh Vinivers nền trong suốt.
  */
 import React from 'react';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
-import {BRAND, COLOR, FPS, FONT, LOGO, SERIES, SFX, WORDMARK_STYLE} from './brand';
+import {BRAND, COLOR, FPS, FONT, SERIES, SFX, WORDMARK_STYLE} from './brand';
 import type {Theme} from './brand';
 import type {Caption, Fact, LowerThird, Media, Series} from './types';
 
@@ -59,17 +59,10 @@ export const tornRect = (
 export const clipOf = (pts: Pt[]) => `polygon(${pts.map(([a, b]) => `${a.toFixed(1)}px ${b.toFixed(1)}px`).join(',')})`;
 const svgPts = (pts: Pt[]) => pts.map(([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`).join(' ');
 
-/** Khung giấy xé phủ quanh toàn video (lớp trên cùng) */
-export const TornFrame: React.FC<{theme: Theme; inset?: number}> = ({theme, inset = 26}) => {
-  const inner = tornRect(inset, inset, 1080 - 2 * inset, 1920 - 2 * inset, {amp: 9, step: 16, seed: 'frame'});
-  const d = `M0 0 H1080 V1920 H0 Z M${svgPts(inner).replace(/ /g, ' L')} Z`;
-  return (
-    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
-      <polygon points={svgPts(inner)} fill="none" stroke={theme.rim} strokeWidth={9} strokeLinejoin="round" />
-      <path d={d} fill={theme.frame} fillRule="evenodd" />
-    </svg>
-  );
-};
+/** Viền đỏ phẳng quanh toàn video (lớp trên cùng) — mép thẳng. Các element bên trong vẫn giữ mép giấy xé. */
+export const FrameBorder: React.FC<{theme: Theme; inset?: number}> = ({theme, inset = 26}) => (
+  <AbsoluteFill style={{border: `${inset}px solid ${theme.frame}`, pointerEvents: 'none'}} />
+);
 
 /** Nền giấy: màu theme + vân giấy rất nhẹ */
 export const PaperBg: React.FC<{theme: Theme}> = ({theme}) => (
@@ -201,53 +194,19 @@ export const TornMedia: React.FC<{media: Media; top: number; height: number; rim
 
 // ─── LOGO / NHÃN ─────────────────────────────────────────────────────────────
 
-/** 2 dòng chữ logo "VŨ TRỤ / BẤT ĐỘNG SẢN" — gõ bằng font Goldman để dấu tiếng Việt nằm đúng chỗ */
-const LogoWords: React.FC<{fontSize: number}> = ({fontSize}) => (
-  <div
-    style={{
-      fontFamily: FONT,
-      fontWeight: 700,
-      fontSize,
-      lineHeight: 1.5,
-      textAlign: 'center',
-      whiteSpace: 'nowrap',
-      color: LOGO.ink,
-      WebkitTextStroke: `${Math.max(1.5, fontSize * 0.045)}px ${LOGO.stroke}`,
-      paintOrder: 'stroke fill',
-    }}
-  >
-    <div>{BRAND.logo[0]}</div>
-    <div>{BRAND.logo[1]}</div>
-  </div>
-);
-
-/** Logo khối đỏ ôm sát chữ — dùng trong video (góc màn hình, màn kết) */
-export const LogoMark: React.FC<{fontSize?: number}> = ({fontSize = 30}) => (
-  <div
-    style={{
-      background: LOGO.bg,
-      padding: `${fontSize * 0.35}px ${fontSize * 0.7}px`,
-      borderRadius: fontSize * 0.18,
-      boxShadow: `0 ${fontSize * 0.15}px ${fontSize * 0.5}px rgba(0,0,0,0.35)`,
-      display: 'inline-block',
-    }}
-  >
-    <LogoWords fontSize={fontSize} />
-  </div>
-);
-
-/** Logo vuông đầy đủ (avatar kênh, file public/bds/brand/logo.png) — tỷ lệ theo logo gốc */
-export const LogoSquare: React.FC<{size: number}> = ({size}) => (
-  <div style={{width: size, height: size, background: LOGO.bg, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-    <LogoWords fontSize={size * 0.062} />
-  </div>
+/** Logo Vinivers (ảnh PNG nền trong suốt, BRAND.logoImg) — width tính bằng px */
+export const LogoImg: React.FC<{width: number}> = ({width}) => (
+  <Img
+    src={staticFile(BRAND.logoImg)}
+    style={{width, height: 'auto', display: 'block', filter: `drop-shadow(0 ${width * 0.015}px ${width * 0.03}px rgba(0,0,0,0.45))`}}
+  />
 );
 
 /** Logo góc màn hình */
-export const LogoBug: React.FC<{size?: number}> = ({size = 1}) => <LogoMark fontSize={30 * size} />;
+export const LogoBug: React.FC<{size?: number}> = ({size = 1}) => <LogoImg width={150 * size} />;
 
 /** Logo màn kết */
-export const LogoLockup: React.FC = () => <LogoMark fontSize={78} />;
+export const LogoLockup: React.FC = () => <LogoImg width={520} />;
 
 /** Dòng nguồn góc trên trái. onPaper = chữ màu mực trên giấy; ngược lại chữ trắng có bóng (trên footage) */
 export const SourceLabel: React.FC<{lines: string[]; color: string; shadow?: boolean}> = ({lines, color, shadow}) => (

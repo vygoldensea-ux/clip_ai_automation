@@ -6,7 +6,6 @@ import {LuxuryNewsTemplate} from './LuxuryNewsTemplate';
 import {BTCStrategyUpdate} from './BTCStrategyUpdate';
 import {GoldNewsClip} from './GoldNewsClip';
 import {BdsReel, calcBdsMetadata} from './bds/BdsReel';
-import {BdsLogo} from './bds/BdsLogo';
 import {DEMOS} from './bds/episodes/demo';
 import {EPISODES} from './bds/episodes';
 
@@ -53,8 +52,6 @@ export const Root: React.FC = () => {
         width={1080}
         height={1920}
       />
-      {/* Kênh Vũ Trụ BĐS — logo vuông (xuất public/bds/brand/logo.png) */}
-      <Composition id="Bds-Logo" component={BdsLogo} durationInFrames={1} fps={30} width={1254} height={1254} />
       {/* Kênh Vũ Trụ BĐS — mỗi tập là 1 composition, id = Bds-<ep.id> */}
       {[...DEMOS, ...EPISODES].map((ep) => (
         <Composition

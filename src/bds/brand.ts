@@ -1,8 +1,9 @@
 /**
  * Nhận diện kênh Vũ Trụ Bất Động Sản (Golden Sea Studio).
- * Logo (12/2026): khối đỏ + chữ vàng 2 dòng "VŨ TRỤ / BẤT ĐỘNG SẢN" (font Goldman), không còn icon G.
- *   Ảnh tham chiếu: public/bds/brand/logo-ref-2026.png (dấu trong ảnh bị lệch → video luôn GÕ chữ bằng font).
- *   File logo chuẩn xuất từ code: public/bds/brand/logo.png (composition `Bds-Logo`, xem CHANNEL.md).
+ * Logo (12/2026): VINIVERS — dải ruy băng vàng hình chữ "V" + chữ "VINIVERS" kem vân cũ.
+ *   Trong video dùng bản NỀN TRONG SUỐT: public/bds/brand/logo-vinivers.png (BRAND.logoImg).
+ *   Ảnh gốc nền đỏ (avatar kênh): public/bds/brand/logo.png (= logo-vinivers-ref.jpg).
+ * Viền ngoài video: đỏ phẳng, mép thẳng. Ảnh / nền tiêu đề / nhãn dán bên trong vẫn mép giấy xé.
  * Font: Goldman (Google Fonts, OFL) — hỗ trợ đủ dấu tiếng Việt.
  * Đổi màu / tên / handle ở ĐÂY — mọi tập tự cập nhật theo.
  */
@@ -13,8 +14,8 @@ export const BRAND = {
   name: 'VŨ TRỤ BĐS', // bản rút gọn cho logo góc màn hình
   full: 'VŨ TRỤ BẤT ĐỘNG SẢN',
   studio: 'GOLDEN SEA STUDIO',
-  /** 2 dòng chữ trong logo */
-  logo: ['VŨ TRỤ', 'BẤT ĐỘNG SẢN'] as const,
+  /** Logo Vinivers nền trong suốt (tách nền từ logo-vinivers-ref.jpg) */
+  logoImg: 'bds/brand/logo-vinivers.png',
   handle: '@vutrubatdongsan', // TODO: chốt handle thật
   cta: 'THEO DÕI ĐỂ KHÔNG LỠ TIN NHÀ ĐẤT',
   /** Nhạc nền mặc định của kênh (tạo bằng scripts/gen-bds-audio.py) — tập có thể ghi đè bằng `music`.
@@ -47,19 +48,12 @@ export const COLOR = {
   white: '#FFFFFF',
 };
 
-/** Màu logo — lấy mẫu từ logo 12/2026 */
-export const LOGO = {
-  bg: '#A01E18', // nền đỏ
-  ink: '#FFD600', // chữ vàng
-  stroke: '#764103', // viền chữ nâu thẫm
-};
-
 /** Theme giấy xé cho từng mạch nội dung */
 export type Theme = {
   tag: string;
   paper: string; // màu giấy nền
   ink: string; // màu chữ trên giấy
-  frame: string; // màu khung xé quanh video
+  frame: string; // màu viền phẳng quanh video (luôn đỏ)
   rim: string; // viền sợi giấy ở mép xé
   stickerBg: string; // nhãn dán
   stickerInk: string;
@@ -71,8 +65,8 @@ export const SERIES: Record<Series, Theme> = {
   news: {tag: 'TIN NÓNG BĐS', paper: COLOR.cream, ink: COLOR.red, frame: COLOR.red, rim: '#FFFFFF', stickerBg: COLOR.red, stickerInk: COLOR.white, accent: COLOR.yellow},
   // giống mẫu "TỔNG HỢP": giấy vàng, khung đỏ, nhãn đỏ chữ trắng
   analysis: {tag: 'PHÂN TÍCH NHÀ Ở', paper: COLOR.yellow, ink: COLOR.deep, frame: COLOR.red, rim: '#FDE5CD', stickerBg: COLOR.red, stickerInk: COLOR.white, accent: COLOR.cream},
-  // giống mẫu "MEME": giấy đỏ, khung kem, nhãn vàng chữ đỏ
-  celeb: {tag: 'NHÀ CỦA SAO', paper: COLOR.deep, ink: COLOR.cream, frame: COLOR.cream, rim: '#FFFFFF', stickerBg: COLOR.yellow, stickerInk: COLOR.deep, accent: COLOR.yellow},
+  // giống mẫu "MEME": giấy đỏ, viền đỏ, nhãn vàng chữ đỏ
+  celeb: {tag: 'NHÀ CỦA SAO', paper: COLOR.deep, ink: COLOR.cream, frame: COLOR.red, rim: '#FFFFFF', stickerBg: COLOR.yellow, stickerInk: COLOR.deep, accent: COLOR.yellow},
 };
 
 export const FONT = '"Goldman", sans-serif';

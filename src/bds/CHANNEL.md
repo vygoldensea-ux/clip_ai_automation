@@ -16,7 +16,7 @@
 | ↳ `fit: 'full'` | | Footage dọc tràn màn — dùng cho chuyên gia nói, phụ đề in hoa giữa màn, thẻ tên |
 | **Outro** | 2–3s | Logo + CTA theo dõi + handle + 3 nhãn series |
 
-Mọi segment luôn có: nguồn góc trên trái · logo góc trên phải · handle góc dưới phải · khung giấy xé quanh video.
+Mọi segment luôn có: nguồn góc trên trái · logo góc trên phải · handle góc dưới phải · viền đỏ phẳng quanh video.
 Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
 
 **Độ dài khuyến nghị:** tin nóng 35–50s · nhà của sao 45–60s · phân tích 45–90s.
@@ -82,12 +82,12 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
 
 | Thứ | Giá trị |
 |---|---|
-| Logo (12/2026) | Khối đỏ `#A01E18` + chữ vàng `#FFD600` viền nâu `#764103`, 2 dòng "VŨ TRỤ / BẤT ĐỘNG SẢN". File chuẩn: `public/bds/brand/logo.png` (xuất lại: `npx remotion still src/index.ts Bds-Logo public/bds/brand/logo.png`) · ảnh tham chiếu: `logo-ref-2026.png`. Không còn icon G |
+| Logo (12/2026) | **VINIVERS** — ruy băng vàng hình chữ "V" + chữ "VINIVERS" kem vân cũ. Trong video dùng bản **nền trong suốt** `public/bds/brand/logo-vinivers.png` (`BRAND.logoImg`); ảnh gốc nền đỏ (avatar kênh): `logo.png` = `logo-vinivers-ref.jpg` |
 | Font | **Goldman** 400/700 (`public/bds/fonts/`) — font của wordmark, hỗ trợ đủ dấu tiếng Việt. Không thêm font khác |
-| Màu | Đỏ `#A31215` · đỏ thẫm `#960C12` · kem `#F8F4EB` · vàng `#FDCD00` · viền chữ `#7A0A0E` · màu logo: `LOGO` trong `brand.ts` |
-| Phong cách | **Giấy xé**: khung xé quanh video, giấy tiêu đề mép xé, khung ảnh mép xé trên/dưới, nhãn dán xé nghiêng |
+| Màu | Đỏ `#A31215` · đỏ thẫm `#960C12` · kem `#F8F4EB` · vàng `#FDCD00` · viền chữ `#7A0A0E` |
+| Phong cách | **Giấy xé bên trong, viền ngoài phẳng**: viền quanh video là **đỏ phẳng, mép thẳng** (mọi series, từ 12/2026); giấy tiêu đề mép xé, khung ảnh mép xé trên/dưới, nhãn dán xé nghiêng — giữ nguyên |
 | Theme theo series | Tin nóng = giấy kem + khung đỏ + nhãn đỏ · Phân tích = giấy vàng + khung đỏ + nhãn đỏ · Nhà của sao = giấy đỏ + khung kem + nhãn vàng |
 
-- Chữ "VŨ TRỤ BẤT ĐỘNG SẢN" trong video được **gõ bằng font Goldman**, không dùng ảnh logo, để dấu tiếng Việt nằm đúng chỗ (dấu trong ảnh logo gửi lên bị lệch/vỡ). Logo góc màn hình = `LogoBug`, màn kết = `LogoLockup` trong `parts.tsx`.
+- Logo trong video là **ảnh PNG nền trong suốt** (tách nền đỏ từ logo gốc). Logo góc màn hình = `LogoBug` (rộng 150px), màn kết = `LogoLockup` (520px) trong `parts.tsx`. Đổi logo: thay file và `BRAND.logoImg`.
 - Tiêu đề: mỗi phần tử trong `headline` = đúng 1 dòng; template tự co chữ theo dòng dài nhất. Giữ mỗi dòng ≤ 22 ký tự để chữ to đẹp, tối đa 4 dòng.
 - Đổi tên, handle, màu, nhãn series → chỉ sửa `src/bds/brand.ts`.

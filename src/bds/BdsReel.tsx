@@ -25,7 +25,7 @@ import {
   SeriesSticker,
   Sfx,
   SourceLabel,
-  TornFrame,
+  FrameBorder,
   TornMedia,
   TornSticker,
   clipOf,
@@ -261,8 +261,8 @@ export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
       <Sequence from={cursor} durationInFrames={f.outro}>
         <Outro ep={ep} />
       </Sequence>
-      {/* Khung giấy xé phủ ngoài cùng, xuyên suốt clip */}
-      <TornFrame theme={SERIES[ep.series]} />
+      {/* Viền đỏ phẳng phủ ngoài cùng, xuyên suốt clip */}
+      <FrameBorder theme={SERIES[ep.series]} />
       {ep.voice ? <Audio src={staticFile(ep.voice)} /> : null}
       {music ? <Audio src={staticFile(music)} volume={musicVol} loop /> : null}
     </AbsoluteFill>

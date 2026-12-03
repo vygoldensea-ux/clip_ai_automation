@@ -4,7 +4,7 @@
 
 Mọi video bất động sản (tin nóng, phân tích nhà ở, nhà của sao…) **BẮT BUỘC** dựng bằng template có sẵn:
 
-- **Template:** composition `Bds-<id>` = `src/bds/BdsReel.tsx` (giấy xé đỏ/kem/vàng, logo khối đỏ chữ vàng "VŨ TRỤ / BẤT ĐỘNG SẢN", font Goldman). **KHÔNG tự dựng layout / component mới.**
+- **Template:** composition `Bds-<id>` = `src/bds/BdsReel.tsx` (giấy xé đỏ/kem/vàng cho ảnh & element, viền ngoài video đỏ phẳng, logo ảnh VINIVERS nền trong suốt `public/bds/brand/logo-vinivers.png`, font Goldman). **KHÔNG tự dựng layout / component mới.**
 - **Mỗi tập = 1 file dữ liệu** trong `src/bds/episodes/` (xem `s1-nha-cua-sao.ts`), thêm vào `EPISODES` trong `src/bds/episodes/index.ts`.
 - **Quy trình + checklist:** `src/bds/CHANNEL.md` · **Cách viết hook / dẫn / nhấn nhá:** `src/bds/STYLE-DAN-CHUYEN.md`
 - **Giọng:** `npm run voice:vieneu -- --episode <id>` (VieNeu clone giọng dẫn tin `bds-news-voice`, LUÔN thêm `--speed 1.1` — giọng kênh đã chọn; từ nước ngoài đọc theo bảng `PRONOUNCE` trong `scripts/vieneu-voice.py`, vd Florida = "phờ lo ri đa"; nhạc nền mặc định `soft-bed.mp3`) → điền `voice`, `voiceSec`, canh `sec` theo mốc câu in ra.
