@@ -207,19 +207,19 @@ export const ep003: Episode = {
   script:
     '[chậm] Từ cậu bé đá bóng ở Đông London… đến ông chủ một câu lạc bộ vô địch nước Mỹ. ' +
     '// Và căn penthouse Beckham chọn giữa Miami… vừa được bán, chênh gần năm triệu đô. ' +
-    '[thường] Năm hai nghìn không trăm hai mươi, theo hồ sơ nhà đất, công ty của nhà Beckham mua nguyên tầng năm mươi chín tòa One Thousand Museum, giá khoảng mười chín phẩy tám triệu đô, hơn năm trăm tỷ đồng. ' +
-    'Tòa tháp sáu mươi hai tầng này là tòa nhà ở chọc trời đầu tiên, và cũng là cuối cùng, của kiến trúc sư Zaha Hadid ở Tây bán cầu. ' +
-    '[nhanh] Năm phòng ngủ. Rộng khoảng tám trăm năm mươi mét vuông. Và trên nóc tòa nhà… có cả sân đỗ trực thăng. ' +
-    '[thường] Cũng năm hai nghìn không trăm hai mươi, Inter Miami, câu lạc bộ Beckham đồng sở hữu, đá mùa giải MLS đầu tiên. ' +
-    'Rồi Messi tới, như tập trước mình đã kể. Tháng mười hai năm hai nghìn không trăm hai mươi lăm, Inter Miami vô địch MLS Cup. ' +
+    '[thường] Năm hai nghìn không trăm hai mươi, công ty của nhà Beckham mua nguyên tầng năm mươi chín tòa One Thousand Museum, khoảng mười chín phẩy tám triệu đô. ' +
+    'Tòa tháp sáu mươi hai tầng do kiến trúc sư Zaha Hadid thiết kế. ' +
+    '[nhanh] Năm phòng ngủ. Và trên nóc tòa nhà… có cả sân đỗ trực thăng. ' +
+    '[thường] Cùng năm đó, Inter Miami, đội bóng Beckham đồng sở hữu, đá mùa giải MLS đầu tiên. ' +
+    'Rồi Messi tới, như tập trước mình đã kể. Tháng mười hai năm ngoái, Inter Miami vô địch MLS Cup. ' +
     '[chậm] Nhưng chỉ hai tháng sau chức vô địch… căn penthouse được bán. ' +
-    '[thường] Giá khoảng hai mươi tư phẩy sáu triệu đô, hơn sáu trăm tỷ đồng. Chênh khoảng bốn phẩy tám triệu đô, chưa trừ chi phí. ' +
-    '[nhanh] Và đó chưa phải tất cả. Ở London, nhà Beckham có căn nhà phố ở Holland Park, mua năm hai nghìn không trăm mười ba, theo báo Anh khoảng ba mươi mốt phẩy năm triệu bảng. ' +
-    'Ở vùng quê Cotswolds, một trang trại mua cuối năm hai nghìn không trăm mười sáu, khoảng sáu phẩy mười lăm triệu bảng. ' +
-    '[thường] Ở đó, họ xin đào một cái hồ nhân tạo. Vài người hàng xóm gọi nó là quái vật, và lần đầu, hội đồng địa phương từ chối. ' +
-    'Lần sau mới được duyệt, kèm điều kiện: xây thêm một hầm trú đông cho động vật hoang dã. ' +
+    '[thường] Giá khoảng hai mươi tư phẩy sáu triệu đô. Chênh khoảng bốn phẩy tám triệu, chưa trừ chi phí. ' +
+    '[nhanh] Ở London, căn nhà phố Holland Park mua năm hai nghìn không trăm mười ba, theo báo Anh khoảng ba mươi mốt phẩy năm triệu bảng. ' +
+    'Ở vùng quê Cotswolds, trang trại mua năm hai nghìn không trăm mười sáu, khoảng sáu phẩy mười lăm triệu bảng. ' +
+    '[thường] Ở đó, họ xin đào một hồ nhân tạo. Hàng xóm gọi là quái vật, hội đồng địa phương từ chối lần đầu. ' +
+    'Lần sau mới được duyệt, kèm điều kiện xây hầm trú đông cho động vật hoang dã. ' +
     '[chậm] Bán nhà ở Miami thì chênh vài triệu đô. // Còn ở quê nhà nước Anh… đào cái hồ cũng phải xin hai lần. ' +
-    '[thường] Theo bạn, căn nào đáng sống nhất: Miami, London hay Cotswolds? // Comment ngay, và follow để xem tập sau: biệt thự ven biển của Taylor Swift!',
+    '[thường] Theo bạn, căn nào đáng sống nhất? // Comment ngay, và follow để xem tập sau: biệt thự ven biển của Taylor Swift!',
   refs: [
     // Penthouse: Beckham Brand Limited mua 2020 khoảng 19,8 triệu USD (hồ sơ nhà đất, theo NY Post); bán 02/2026 khoảng 24,6 triệu USD (24,625 triệu);
     // nguyên tầng 59, 5 phòng ngủ, 6,5 phòng tắm, khoảng 9.200 sqft (~855 m²) — có báo ghi 11.046 sqft (gồm sân hiên?) → dùng "khoảng"
