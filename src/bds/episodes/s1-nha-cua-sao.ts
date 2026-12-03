@@ -196,7 +196,7 @@ export const ep003: Episode = {
   id: 'ep003',
   series: 'celeb',
   date: '05/12/2026',
-  source: ['Nguồn: NY Post, The Real Deal, báo Anh', 'Hình ảnh tổng hợp'],
+  source: ['Nguồn: NY Post, báo Anh', 'Hình ảnh tổng hợp'],
   title: {
     headline: ['Beckham bán penthouse', 'Zaha Hadid ở Miami,', 'chênh gần 5 triệu đô'],
     sec: 5.02, // = hết câu hook đầu tiên
@@ -253,7 +253,7 @@ export const ep003: Episode = {
   segments: [
     {media: {kind: 'image', src: 'bds/ep003/otm-night.jpg', credit: 'Tòa One Thousand Museum, Miami · Rob Olivera / CC BY 2.0', focus: '50% 40%'}, sec: 5.1},
     {
-      media: {kind: 'image', src: 'bds/ep003/otm-street.jpg', credit: 'One Thousand Museum · Teoamez / CC BY-SA 4.0', focus: '55% 30%'},
+      media: {kind: 'image', src: 'bds/ep003/otm-street.jpg', credit: 'One Thousand Museum · Teoamez / CC BY-SA 4.0', focus: '50% 0%'},
       sec: 6.73,
       facts: [{label: 'MUA', value: '2020 · KHOẢNG 19,8 TRIỆU USD'}, {label: 'QUY ĐỔI', value: 'HƠN 500 TỶ ĐỒNG'}],
     },
@@ -266,7 +266,7 @@ export const ep003: Episode = {
     {
       media: {kind: 'image', src: 'bds/ep003/one-thousand-museum-interior.jpg', credit: 'Bên trong tòa One Thousand Museum · Ảnh minh hoạ', focus: '50% 50%'},
       sec: 3.62,
-      facts: [{label: 'TẦNG 59', value: '5 PHÒNG NGỦ · ~855 M²'}, {label: 'TRÊN NÓC', value: 'SÂN ĐỖ TRỰC THĂNG'}],
+      facts: [{label: 'TẦNG 59', value: '5 PHÒNG NGỦ · KHOẢNG 855 M²'}, {label: 'TRÊN NÓC', value: 'SÂN ĐỖ TRỰC THĂNG'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep003/nu-stadium.jpg', credit: 'Sân Nu Stadium của Inter Miami · Cuban Boy / CC0', focus: '50% 50%'},
@@ -282,17 +282,17 @@ export const ep003: Episode = {
     {
       media: {kind: 'image', src: 'bds/ep003/miami-skyline-bay.jpg', credit: 'Miami nhìn từ vịnh Biscayne · Ảnh minh hoạ · Wilfredo Rodríguez / CC0', focus: '60% 50%'},
       sec: 4.37,
-      facts: [{label: 'BÁN', value: '02/2026 · ~24,6 TRIỆU USD'}, {label: 'CHÊNH LỆCH', value: '~4,8 TRIỆU USD · CHƯA TRỪ PHÍ'}],
+      facts: [{label: 'BÁN', value: '02/2026 · KHOẢNG 24,6 TRIỆU USD'}, {label: 'CHÊNH LỆCH', value: 'KHOẢNG 4,8 TRIỆU USD (CHƯA TRỪ PHÍ)'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep003/holland-park-street.jpg', credit: 'Phố Holland Park, London · Ảnh minh hoạ · David Anstiss / CC BY-SA 2.0', focus: '50% 50%'},
       sec: 4.7,
-      facts: [{label: 'LONDON · MUA 2013', value: '~31,5 TRIỆU BẢNG (THEO BÁO ANH)'}],
+      facts: [{label: 'LONDON · MUA 2013', value: 'KHOẢNG 31,5 TRIỆU BẢNG'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep003/great-tew-cottages.jpg', credit: 'Làng Great Tew, Cotswolds · Ảnh minh hoạ · Derek Harper / CC BY-SA 2.0', focus: '50% 50%'},
       sec: 4.28,
-      facts: [{label: 'COTSWOLDS · MUA 2016', value: '~6,15 TRIỆU BẢNG'}],
+      facts: [{label: 'COTSWOLDS · MUA 2016', value: 'KHOẢNG 6,15 TRIỆU BẢNG'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep003/great-tew-parkland.jpg', credit: 'Đồng quê Great Tew · Ảnh minh hoạ · Derek Harper / CC BY-SA 2.0', focus: '50% 50%'},
