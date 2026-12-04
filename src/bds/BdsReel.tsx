@@ -10,7 +10,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import type {CalculateMetadataFunction} from 'remotion';
 
-import {BRAND, COLOR, FPS, SERIES, FONT, fontCss} from './brand';
+import {BRAND, COLOR, FPS, SAFE, SAFE_Y, SERIES, FONT, fontCss} from './brand';
 import {AnalysisSegment, AnalysisTitle} from './analysis';
 import {CoverCard, Hook3DCard, TitleOverlay} from './intro';
 import {
@@ -39,9 +39,11 @@ export const COVER_SEC = 0.2;
 /** Mở đầu 3D cần tối thiểu 3s để chạy hết nhịp dựng hình */
 const HOOK3D_MIN_SEC = 3.2;
 
-// Khung footage ở chế độ 'band' — tràn ngang 1080px, cao 1000px, kẻ vàng trên/dưới
-const BAND_TOP = 380;
-const BAND_H = 1000;
+// Khung footage ở chế độ 'band' — tràn ngang 1080px, kẻ vàng trên/dưới.
+// Canh theo safe zone TikTok: đầu trang (nguồn + logo) 250–380, dải ảnh 400–1220, chữ/thẻ 1240–1470.
+const BAND_TOP = 400;
+const BAND_H = 820;
+const BELOW = BAND_TOP + BAND_H + 24; // 1244 — chỗ cho phụ đề / thẻ số / thẻ tên
 
 export const episodeFrames = (ep: Episode) => {
   const cover = ep.cover ? Math.round(COVER_SEC * FPS) : 0;
@@ -64,7 +66,7 @@ const TitleCard: React.FC<{ep: Episode}> = ({ep}) => {
       <MediaView media={media} />
       <TitleOverlay ep={ep} start={3} credit={media.credit} themeAccent={SERIES[ep.series].accent} />
       {ep.title.note ? (
-        <div style={{position: 'absolute', right: 90, bottom: 200, fontFamily: FONT, fontSize: 30, fontStyle: 'italic', color: COLOR.grey}}>
+        <div style={{position: 'absolute', right: SAFE.right + 10, top: SAFE_Y - 46, fontFamily: FONT, fontSize: 30, fontStyle: 'italic', color: COLOR.grey}}>
           {ep.title.note}
         </div>
       ) : null}
@@ -86,10 +88,10 @@ const SegmentView: React.FC<{seg: Segment; ep: Episode}> = ({seg, ep}) => {
         <>
           <DarkBg theme={t} />
           <BandMedia media={seg.media} top={BAND_TOP} height={BAND_H} />
-          <div style={{position: 'absolute', left: 60, top: BAND_TOP + BAND_H - 80}}>
+          <div style={{position: 'absolute', left: SAFE.left, top: BAND_TOP + BAND_H - 64}}>
             <DateTag date={ep.date} bg="rgba(0,0,0,0.55)" ink={COLOR.white} />
           </div>
-          <CreditTag text={seg.media.credit} style={{right: 40, top: BAND_TOP + 26}} />
+          <CreditTag text={seg.media.credit} style={{left: SAFE.left, top: BAND_TOP + 20, maxWidth: 860}} />
         </>
       ) : (
         <>
@@ -102,23 +104,23 @@ const SegmentView: React.FC<{seg: Segment; ep: Episode}> = ({seg, ep}) => {
         </>
       )}
 
-      <div style={{position: 'absolute', left: 70, top: 200}}>
+      <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 14}}>
         <SourceLabel lines={ep.source} color={textColor} shadow={!isBand} />
       </div>
-      <div style={{position: 'absolute', right: 60, top: 190}}>
-        <LogoBug />
+      <div style={{position: 'absolute', right: SAFE.left, top: SAFE.top}}>
+        <LogoBug size={0.8} />
       </div>
 
-      {seg.lowerThird ? (
-        <NameCard data={seg.lowerThird} top={isBand ? BAND_TOP + BAND_H + 40 : 1330} series={ep.series} />
-      ) : null}
+      {seg.lowerThird ? <NameCard data={seg.lowerThird} top={isBand ? BELOW : 1250} series={ep.series} /> : null}
       {seg.facts?.length ? (
-        <FactCards facts={seg.facts} top={isBand ? (hasCaps ? BAND_TOP + BAND_H + 150 : BAND_TOP + BAND_H + 50) : 400} series={ep.series} />
+        // có cả phụ đề → thẻ số đặt trong dải ảnh (góc trên trái) để không chồng phụ đề
+        <FactCards facts={seg.facts} top={isBand ? (hasCaps ? BAND_TOP + 70 : BELOW) : 420} series={ep.series} />
       ) : null}
-      {hasCaps ? <Captions captions={seg.captions!} top={isBand ? BAND_TOP + BAND_H + 40 : 1000} color={textColor} shadow={!isBand} /> : null}
+      {hasCaps ? <Captions captions={seg.captions!} top={isBand ? BELOW : 1000} color={textColor} shadow={!isBand} /> : null}
 
-      {!isBand ? <CreditTag text={seg.media.credit} style={{left: 60, bottom: 210}} /> : null}
-      <Handle color={textColor} shadow={!isBand} />
+      {!isBand ? <CreditTag text={seg.media.credit} style={{left: SAFE.left, top: SAFE.top + 130, maxWidth: 860}} /> : null}
+      {/* dải ảnh: @handle nằm góc phải dưới trong ảnh, cạnh ngày đăng; toàn màn: trên vùng che phía dưới */}
+      <Handle color={COLOR.white} shadow style={isBand ? {top: BAND_TOP + BAND_H - 56} : undefined} />
     </AbsoluteFill>
   );
 };
@@ -135,16 +137,17 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
   return (
     <AbsoluteFill>
       <DarkBg theme={t} />
-      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', fontFamily: FONT, color: COLOR.white, textAlign: 'center'}}>
+      {/* căn giữa trong vùng an toàn dọc (250–1470), mọi chữ rộng ≤ 800px để tránh cột icon */}
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', paddingTop: SAFE.top, paddingBottom: SAFE.bottom, fontFamily: FONT, color: COLOR.white, textAlign: 'center'}}>
         <div style={logoIn}>
           <LogoLockup />
         </div>
         <div style={{width: 520 * rule, height: 4, background: COLOR.gold, marginTop: 60}} />
-        <div style={{marginTop: 50, fontSize: 40, fontWeight: 700, lineHeight: 1.3, padding: '0 100px', ...fadeUp(frame, 10, 10)}}>
+        <div style={{marginTop: 50, fontSize: 36, fontWeight: 700, lineHeight: 1.3, padding: `0 ${SAFE.right}px`, ...fadeUp(frame, 10, 10)}}>
           {BRAND.cta}
         </div>
         <div style={{marginTop: 30, fontSize: 40, fontWeight: 700, color: COLOR.gold, ...fadeUp(frame, 16, 10)}}>{BRAND.handle}</div>
-        <div style={{display: 'flex', gap: 14, marginTop: 70}}>
+        <div style={{display: 'flex', gap: 10, marginTop: 70}}>
           {(Object.keys(SERIES) as (keyof typeof SERIES)[]).map((k, i) => (
             <Label
               key={k}
@@ -153,7 +156,7 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
               ink={SERIES[k].labelInk}
               // màn kết nền đen: nhãn nền đen (Phân tích) thêm viền trắng cho nổi
               border={SERIES[k].labelBg === COLOR.black ? COLOR.white : SERIES[k].labelBorder}
-              fontSize={26}
+              fontSize={22}
               start={OUTRO_LABEL_AT + i * 4}
             />
           ))}

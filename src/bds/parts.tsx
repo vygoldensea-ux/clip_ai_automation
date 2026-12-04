@@ -6,7 +6,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
-import {BRAND, COLOR, FPS, FONT, SERIES, SFX} from './brand';
+import {BRAND, COLOR, FPS, FONT, SAFE, SAFE_Y, SERIES, SFX} from './brand';
 import type {Theme} from './brand';
 import type {Caption, Fact, LowerThird, Media, Series} from './types';
 
@@ -215,8 +215,8 @@ export const Captions: React.FC<{captions: Caption[]; top: number; color: string
     <div
       style={{
         position: 'absolute',
-        left: 70,
-        right: 70,
+        left: SAFE.left,
+        right: SAFE.right,
         top,
         textAlign: 'center',
         fontFamily: FONT,
@@ -240,7 +240,7 @@ export const FactCards: React.FC<{facts: Fact[]; top: number; series: Series}> =
   const {fps} = useVideoConfig();
   const t = SERIES[series];
   return (
-    <div style={{position: 'absolute', left: 60, right: 60, top, display: 'flex', flexDirection: 'column', gap: 20}}>
+    <div style={{position: 'absolute', left: SAFE.left, right: SAFE.right, top, display: 'flex', flexDirection: 'column', gap: 20}}>
       {facts.map((f, i) => (
         <Sfx key={`sfx-${f.label}`} name="pop" at={(f.at ?? 0.4 + i * 0.5) * fps} volume={0.35} />
       ))}
@@ -332,12 +332,14 @@ export const CreditTag: React.FC<{text?: string; style?: React.CSSProperties}> =
     </div>
   ) : null;
 
-export const Handle: React.FC<{color: string; shadow?: boolean}> = ({color, shadow}) => (
+/** @handle — mặc định góc phải ngay trên vùng che phía dưới của TikTok, tránh cột icon */
+export const Handle: React.FC<{color: string; shadow?: boolean; style?: React.CSSProperties}> = ({color, shadow, style}) => (
   <div
     style={{
       position: 'absolute',
-      right: 70,
-      bottom: 160,
+      right: SAFE.right + 10,
+      top: SAFE_Y - 46,
+      ...style,
       fontFamily: FONT,
       fontWeight: 700,
       fontSize: 28,

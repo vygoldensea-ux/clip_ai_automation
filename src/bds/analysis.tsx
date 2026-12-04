@@ -9,7 +9,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 
-import {COLOR, FONT, SERIES} from './brand';
+import {COLOR, FONT, SAFE, SERIES} from './brand';
 import {CreditTag, FactCards, Handle, LogoBug, MediaView, SeriesLabel, Sfx, SourceLabel, clamp} from './parts';
 import type {Episode, Media, Segment} from './types';
 
@@ -202,7 +202,11 @@ export const StickerMedia: React.FC<{media: Media; left: number; top: number; wi
 };
 
 /** Logo trên nền sáng: bản chữ VINIVERS đen, không ô nền */
-const LogoBadge: React.FC = () => <LogoBug size={0.9} dark />;
+const LogoBadge: React.FC = () => <LogoBug size={0.8} dark />;
+
+// Bố cục theo safe zone TikTok: chữ x 60–940, y 250–1470; sticker không lấn cột icon (x > 940)
+const TEXT_W = 860;
+const STICKER_W = 790;
 
 // ─── TITLE + SEGMENT ─────────────────────────────────────────────────────────
 
@@ -217,18 +221,18 @@ export const AnalysisTitle: React.FC<{ep: Episode}> = ({ep}) => {
   return (
     <AbsoluteFill>
       <LightBg />
-      <GridPatch left={40} top={230} width={1000} height={560} />
-      <div style={{position: 'absolute', left: 70, top: 170}}>
-        <SeriesLabel series={ep.series} start={2} fontSize={34} />
+      <GridPatch left={40} top={330} width={1000} height={480} />
+      <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 14}}>
+        <SeriesLabel series={ep.series} start={2} fontSize={32} />
       </div>
       <Sfx name="pop" at={2} volume={0.4} />
-      <div style={{position: 'absolute', right: 50, top: 150}}>
+      <div style={{position: 'absolute', right: SAFE.left, top: SAFE.top}}>
         <LogoBadge />
       </div>
-      <KineticText src={src} left={70} top={300} width={940} start={4} />
-      {media ? <StickerMedia media={media} left={110} top={860} width={860} height={700} start={Math.min(end, 30)} doodle="arrow" id="title" /> : null}
+      <KineticText src={src} left={SAFE.left + 10} top={390} width={TEXT_W} start={4} />
+      {media ? <StickerMedia media={media} left={100} top={800} width={STICKER_W} height={580} start={Math.min(end, 30)} doodle="arrow" id="title" /> : null}
       <Sfx name="whoosh" at={Math.min(end, 30)} volume={0.4} />
-      {media?.credit ? <CreditTag text={media.credit} style={{left: 110, top: 1600, background: 'rgba(0,0,0,0.6)', opacity: interpolate(frame, [Math.min(end, 30) + 6, Math.min(end, 30) + 12], [0, 1], clamp)}} /> : null}
+      {media?.credit ? <CreditTag text={media.credit} style={{left: 100, top: 1402, background: 'rgba(0,0,0,0.6)', opacity: interpolate(frame, [Math.min(end, 30) + 6, Math.min(end, 30) + 12], [0, 1], clamp)}} /> : null}
     </AbsoluteFill>
   );
 };
@@ -237,10 +241,11 @@ export const AnalysisSegment: React.FC<{seg: Segment; ep: Episode; index: number
   const hasMedia = Boolean(seg.media.src);
   const kin = seg.kinetic;
   const end = kin ? kineticEnd(kin, 2) : 2;
-  const textTop = hasMedia ? 300 : 640;
+  const textTop = hasMedia ? 380 : 640;
   const facts = seg.facts?.length ? seg.facts : undefined;
-  const mediaTop = kin ? 820 : 420;
-  const mediaH = facts ? 600 : 720;
+  const mediaTop = kin ? 790 : 420;
+  // sticker + credit (+ thẻ số) phải kết thúc trước y=1470
+  const mediaH = facts ? 360 : kin ? 560 : 900;
   const doodle = seg.doodle ?? DOODLES[index % DOODLES.length];
   const t = SERIES[ep.series];
   const frame = useCurrentFrame();
@@ -249,20 +254,20 @@ export const AnalysisSegment: React.FC<{seg: Segment; ep: Episode; index: number
     <AbsoluteFill>
       <LightBg />
       {kin ? <GridPatch left={40} top={textTop - 70} width={1000} height={460} /> : null}
-      <div style={{position: 'absolute', left: 70, top: 150}}>
+      <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 14}}>
         <SourceLabel lines={ep.source} color={COLOR.black} />
       </div>
-      <div style={{position: 'absolute', right: 50, top: 140}}>
+      <div style={{position: 'absolute', right: SAFE.left, top: SAFE.top}}>
         <LogoBadge />
       </div>
-      {kin ? <KineticText src={kin} left={70} top={textTop} width={940} start={2} /> : null}
+      {kin ? <KineticText src={kin} left={SAFE.left + 10} top={textTop} width={TEXT_W} start={2} /> : null}
       {hasMedia ? (
         <>
           <StickerMedia
             media={seg.media}
-            left={index % 2 ? 90 : 130}
+            left={index % 2 ? 90 : 120}
             top={mediaTop}
-            width={860}
+            width={STICKER_W}
             height={mediaH}
             start={mStart}
             doodle={doodle}
@@ -270,11 +275,11 @@ export const AnalysisSegment: React.FC<{seg: Segment; ep: Episode; index: number
             id={`s${index}`}
           />
           <Sfx name="whoosh" at={mStart} volume={0.35} />
-          <CreditTag text={seg.media.credit} style={{left: 130, top: mediaTop + mediaH + 22, background: 'rgba(0,0,0,0.6)', opacity: interpolate(frame, [mStart + 6, mStart + 12], [0, 1], clamp)}} />
+          <CreditTag text={seg.media.credit} style={{left: 120, top: mediaTop + mediaH + 18, background: 'rgba(0,0,0,0.6)', opacity: interpolate(frame, [mStart + 6, mStart + 12], [0, 1], clamp)}} />
         </>
       ) : null}
-      {facts ? <FactCards facts={facts} top={hasMedia ? mediaTop + mediaH + 80 : 1200} series={ep.series} /> : null}
-      <Handle color={t.ink} />
+      {facts ? <FactCards facts={facts} top={hasMedia ? mediaTop + mediaH + 64 : 1150} series={ep.series} /> : null}
+      <Handle color={t.ink} style={facts && hasMedia ? {top: mediaTop + mediaH + 18} : undefined} />
     </AbsoluteFill>
   );
 };

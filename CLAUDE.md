@@ -9,6 +9,7 @@ Mọi video bất động sản (tin nóng, phân tích nhà ở, nhà của sao
 - **Quy trình + checklist:** `src/bds/CHANNEL.md` · **Cách viết hook / dẫn / nhấn nhá:** `src/bds/STYLE-DAN-CHUYEN.md`
 - **Giọng:** `npm run voice:vieneu -- --episode <id>` (VieNeu clone giọng dẫn tin `bds-news-voice`, LUÔN thêm `--speed 1.1` — giọng kênh đã chọn; từ nước ngoài đọc theo bảng `PRONOUNCE` trong `scripts/vieneu-voice.py`, vd Florida = "phờ lo ri đa"; nhạc nền mặc định `soft-bed.mp3`) → điền `voice`, `voiceSec`, canh `sec` theo mốc câu in ra.
 - **Render:** `npm run render:bds -- <id>` (đã chuẩn hoá -14 LUFS). Trên cloud: `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+- **Safe zone TikTok:** chữ / số / logo chỉ trong x 60–940, y 250–1470 (`SAFE` trong `src/bds/brand.ts`); kiểm tra bằng `scripts/bds-safezone.py`.
 - **Số liệu phải có nguồn** (`refs`), dùng "khoảng / theo báo…"; không bịa lời thoại cho người thật.
 
 Mọi rule bên dưới chỉ áp dụng cho kênh **Xóm Làm Crypto**.

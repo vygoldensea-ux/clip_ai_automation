@@ -218,7 +218,7 @@ export const ep003: Episode = {
     outline: [[39.6, 20.6], [52.4, 21.4], [54.2, 26.5], [37.9, 26.5]],
     labels: [
       {text: 'TẦNG 59', at: [46, 15.5]},
-      {text: 'KHOẢNG 855 M²', at: [74, 23.5]},
+      {text: 'KHOẢNG 855 M²', at: [66, 28]},
       {text: '62 TẦNG', at: [22, 46]},
     ],
   },

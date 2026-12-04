@@ -22,6 +22,15 @@ Chế độ `band`: nền đen, ảnh cạnh thẳng kẻ vàng mảnh trên/dư
 
 **Độ dài khuyến nghị:** tin nóng 35–50s · nhà của sao 45–60s · phân tích 45–90s.
 
+### Safe zone TikTok (12/2026) — BẮT BUỘC
+
+Khung 1080×1920: giao diện TikTok che **250px trên** (Following/For You), **450px dưới** (tên kênh, caption, nhạc, menu),
+**140px bên phải từ y=370** (avatar, tim, bình luận, lưu, chia sẻ), chừa lề trái 60px.
+→ Mọi chữ / số / logo / nhãn nằm trong **x 60–940, y 250–1470** (hằng `SAFE`, `SAFE_Y`, `SAFE_W` trong `brand.ts`; Reels/Shorts che ít hơn nên vừa luôn).
+Ảnh nền được tràn ra vùng che, chữ thì không. Template đã canh sẵn: nguồn + logo ở y 250–380, dải ảnh 400–1220, phụ đề / thẻ số / thẻ tên 1244–1470,
+tiêu đề mở đầu xếp từ y=1470 ngược lên, @handle nằm trong dải ảnh (góc phải dưới), nhãn 3D tự ép vào vùng an toàn.
+Kiểm tra: `python3 scripts/bds-safezone.py khung1.png khung2.png -o outputs/bds/<ep>-safezone.jpg` (tô đỏ vùng bị che).
+
 ### Mở đầu & ảnh bìa (12/2026)
 
 | Phần | Field | Cách làm |

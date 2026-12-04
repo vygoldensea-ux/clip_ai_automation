@@ -8,7 +8,7 @@
 import React from 'react';
 import {AbsoluteFill, Img, interpolate, Easing, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
-import {COLOR, FONT, SERIES} from './brand';
+import {COLOR, FONT, SAFE, SAFE_W, SAFE_Y, SERIES} from './brand';
 import {CreditTag, DateTag, LogoBug, MediaView, SeriesLabel, Sfx, SourceLabel, TEXT_SHADOW, clamp, fadeUp} from './parts';
 import type {Cover, Episode, Hook3D, ScreenPt} from './types';
 
@@ -16,8 +16,8 @@ import type {Cover, Episode, Hook3D, ScreenPt} from './types';
 export const fitSize = (text: string, width: number, max: number, min = 30, em = 0.68) =>
   Math.round(Math.max(min, Math.min(max, width / (Math.max(1, text.length) * em))));
 
-/** Cỡ chữ tiêu đề nhiều dòng — theo dòng dài nhất, vừa 920px */
-export const headlineSize = (lines: string[]) => fitSize(lines.reduce((a, b) => (b.length > a.length ? b : a), ''), 920, 66, 42, 0.7);
+/** Cỡ chữ tiêu đề nhiều dòng — theo dòng dài nhất, vừa bề rộng safe zone (880px) */
+export const headlineSize = (lines: string[]) => fitSize(lines.reduce((a, b) => (b.length > a.length ? b : a), ''), SAFE_W, 66, 40, 0.8);
 
 // ─── ẢNH BÌA (THUMBNAIL) ─────────────────────────────────────────────────────
 
@@ -28,8 +28,10 @@ const Pin: React.FC<{size: number}> = ({size}) => (
 );
 
 export const CoverCard: React.FC<{cover: Cover}> = ({cover}) => {
-  const bigSize = fitSize(cover.big, 820, 480, 150, 0.8);
-  const nameSize = fitSize(cover.name, 980, 124, 56, 0.74);
+  // bố cục trong safe zone TikTok: số to từ y≈260, tên kết thúc trên y=1470, mọi chữ rộng ≤ 800 (x 140–940)
+  const bigSize = fitSize(cover.big, 780, 440, 150, 0.8);
+  const nameSize = fitSize(cover.name, 800, 116, 56, 0.86);
+  const cutH = cover.cutoutH ?? 900;
   return (
     <AbsoluteFill style={{background: COLOR.black}}>
       <MediaView media={cover.media} zoom={false} />
@@ -46,16 +48,16 @@ export const CoverCard: React.FC<{cover: Cover}> = ({cover}) => {
               position: 'absolute',
               left: 90,
               right: 90,
-              bottom: 380,
-              height: (cover.cutoutH ?? 1080) * 0.75,
+              bottom: 640,
+              height: cutH * 0.75,
               background: `radial-gradient(ellipse at 50% 55%, ${COLOR.gold}55 0%, ${COLOR.gold}18 40%, transparent 70%)`,
             }}
           />
-          <div style={{position: 'absolute', left: 0, right: 0, bottom: 300, display: 'flex', justifyContent: 'center'}}>
+          <div style={{position: 'absolute', left: 0, right: 0, bottom: 590, display: 'flex', justifyContent: 'center'}}>
             <Img
               src={staticFile(cover.cutout)}
               style={{
-                height: cover.cutoutH ?? 1080,
+                height: cutH,
                 width: 'auto',
                 maxWidth: 1080,
                 objectFit: 'contain',
@@ -68,7 +70,7 @@ export const CoverCard: React.FC<{cover: Cover}> = ({cover}) => {
         </>
       ) : null}
       {/* SỐ TO + chữ đè */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 170, display: 'flex', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: SAFE.top - 10, display: 'flex', justifyContent: 'center'}}>
         <div style={{position: 'relative'}}>
           <div
             style={{
@@ -92,8 +94,8 @@ export const CoverCard: React.FC<{cover: Cover}> = ({cover}) => {
         </div>
       </div>
       {/* Dòng phụ + TÊN + địa điểm */}
-      <div style={{position: 'absolute', left: 40, right: 40, bottom: 150, textAlign: 'center', fontFamily: FONT, color: COLOR.white}}>
-        <div style={{fontSize: 44, fontWeight: 400, textShadow: TEXT_SHADOW}}>{cover.kicker}</div>
+      <div style={{position: 'absolute', left: SAFE.right, right: SAFE.right, bottom: SAFE.bottom + 10, textAlign: 'center', fontFamily: FONT, color: COLOR.white}}>
+        <div style={{fontSize: fitSize(cover.kicker, 800, 42, 30, 0.56), fontWeight: 400, textShadow: TEXT_SHADOW}}>{cover.kicker}</div>
         <div style={{fontSize: nameSize, fontWeight: 700, lineHeight: 1.05, marginTop: 6, textTransform: 'uppercase', whiteSpace: 'nowrap', textShadow: TEXT_SHADOW}}>{cover.name}</div>
         {cover.place ? (
           <div
@@ -160,7 +162,11 @@ const MeasureLabel: React.FC<{text: string; at: ScreenPt; start: number}> = ({te
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const p = spring({frame: frame - start, fps, config: {damping: 14, stiffness: 180}});
-  const [x, y] = px(at);
+  // ép nhãn nằm trọn trong safe zone (ước bề rộng theo số ký tự)
+  const [x0, y0] = px(at);
+  const halfW = (text.length * 40 * 0.74 + 42) / 2;
+  const x = Math.min(1080 - SAFE.right - halfW, Math.max(SAFE.left + halfW, x0));
+  const y = Math.min(SAFE_Y - 40, Math.max(SAFE.top + 34, y0));
   return (
     <div
       style={{
@@ -293,36 +299,41 @@ export const TitleOverlay: React.FC<{ep: Episode; start: number; credit?: string
   const frame = useCurrentFrame();
   const bg = interpolate(frame, [start - 6, start + 8], [0, 1], clamp);
   const lines = ep.title.headline;
+  // xếp từ dưới lên: tiêu đề kết thúc ngay trên vùng che phía dưới (y=1470) → ngày đăng → nhãn series → credit
+  const hs = headlineSize(lines);
+  const headTop = Math.round(SAFE_Y - lines.length * hs * 1.22 - 6);
+  const dateTop = headTop - 62;
+  const labelTop = dateTop - 92;
   return (
     <>
       <AbsoluteFill
         style={{
           opacity: bg,
-          background: 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.82) 68%, rgba(0,0,0,0.94) 100%)',
+          background: 'linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 58%, rgba(0,0,0,0.92) 80%)',
         }}
       />
-      <div style={{position: 'absolute', left: 70, top: 150, ...fadeUp(frame, start, 8, 10)}}>
+      <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top + 14, ...fadeUp(frame, start, 8, 10)}}>
         <SourceLabel lines={ep.source} color={COLOR.white} shadow />
       </div>
-      <div style={{position: 'absolute', right: 60, top: 140, ...fadeUp(frame, start, 8, 10)}}>
-        <LogoBug />
+      <div style={{position: 'absolute', right: SAFE.left, top: SAFE.top, ...fadeUp(frame, start, 8, 10)}}>
+        <LogoBug size={0.8} />
       </div>
-      <div style={{position: 'absolute', left: 70, top: 1250}}>
+      <div style={{position: 'absolute', left: SAFE.left, top: labelTop}}>
         <SeriesLabel series={ep.series} start={start} />
       </div>
       <Sfx name="pop" at={start} volume={0.4} />
-      <div style={{position: 'absolute', left: 70, top: 1352, ...fadeUp(frame, start + 4, 8, 10)}}>
+      <div style={{position: 'absolute', left: SAFE.left, top: dateTop, ...fadeUp(frame, start + 4, 8, 10)}}>
         <DateTag date={ep.date} bg={COLOR.white} ink={COLOR.black} />
       </div>
       <div
         style={{
           position: 'absolute',
-          left: 70,
-          right: 70,
-          top: 1420,
+          left: SAFE.left,
+          right: SAFE.right,
+          top: headTop,
           fontFamily: FONT,
           fontWeight: 900,
-          fontSize: headlineSize(lines),
+          fontSize: hs,
           lineHeight: 1.22,
           whiteSpace: 'nowrap',
           textTransform: 'uppercase',
@@ -335,7 +346,7 @@ export const TitleOverlay: React.FC<{ep: Episode; start: number; credit?: string
         ))}
       </div>
       <div style={{opacity: interpolate(frame, [start, start + 8], [0, 1], clamp)}}>
-        <CreditTag text={credit} style={{right: 40, top: 1190}} />
+        <CreditTag text={credit} style={{left: SAFE.left, top: labelTop - 44, maxWidth: 860}} />
       </div>
     </>
   );

@@ -58,6 +58,11 @@ Hook có hành trình/nghịch lý + con số → bối cảnh (mua khi nào, ba
 - **Đừng** thêm CSS `drop-shadow`/`mask-image` phủ cả màn trong lớp 3D, cũng đừng dùng `preserve-3d`: ảnh tĩnh vẫn đúng nhưng khi render nhiều luồng, khung bị lặp thành nhiều ô. Quầng sáng đã có sẵn trong PNG (`--glow`). Sau khi render phải trích khung 1–3s ra xem.
 - Kiểm tra nhanh từng khung: `npx remotion still src/index.ts Bds-<ep> out.jpg --frame=N --scale=0.5 --browser-executable=$BROWSER`.
 
+## 5c. Safe zone TikTok
+- Chữ/số/logo/nhãn chỉ nằm trong x 60–940, y 250–1470 (`SAFE` trong `brand.ts`). Template đã canh sẵn: KHÔNG đặt toạ độ tay ngoài vùng này.
+- Dữ liệu tập cũng phải vừa: tiêu đề ≤ 22 ký tự/dòng, giá trị thẻ số ≤ 26 ký tự, `hook3d.labels` đặt trong x 10–85%, y 15–75%.
+- Sau render: `python3 scripts/bds-safezone.py <khung...> -o outputs/bds/<ep>-safezone.jpg` → không chữ nào được rơi vào vùng đỏ.
+
 ## 6. Render & bàn giao
 - `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npm run render:bds -- <ep>` → `outputs/bds/<ep>.mp4` (−14 LUFS).
 - Trích khung: `ffmpeg -ss <giây> -i outputs/bds/<ep>.mp4 -frames:v 1 frame.jpg` → xem lại từng khung (thẻ số, credit, cắt mặt).
@@ -69,4 +74,4 @@ Hook có hành trình/nghịch lý + con số → bối cảnh (mua khi nào, ba
 - [ ] Mọi ảnh có `credit`; ảnh không phải căn nhà ghi "Ảnh minh hoạ"
 - [ ] Không còn `~`, `[ngoặc vuông]`, placeholder; `voiceSec` khớp file
 - [ ] Bảng phát âm đã được kênh duyệt; giọng `--speed 1.1`
-- [ ] Đã xem 4+ khung hình sau render
+- [ ] Đã xem 4+ khung hình sau render + ảnh safe zone (không chữ nào trong vùng đỏ)

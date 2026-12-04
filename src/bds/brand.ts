@@ -40,6 +40,17 @@ export const SFX = {
  * Bảng màu (12/2026): ĐEN – TRẮNG – VÀNG cho cả kênh. Không còn giấy xé.
  * Vàng lấy theo ruy băng chữ "V" của logo VINIVERS.
  */
+/**
+ * Safe zone TikTok trên khung 1080×1920 (Reels/Shorts rộng hơn → vừa luôn):
+ * trên 250px · dưới 450px · phải 140px từ y=370 (cột icon) · trái 60px.
+ * Mọi chữ, số, logo, nhãn phải nằm trong x 60–940, y 250–1470. Kiểm tra: scripts/bds-safezone.py
+ */
+export const SAFE = {top: 250, bottom: 450, left: 60, right: 140, iconTop: 370} as const;
+/** y cuối cùng chữ được phép chạm tới (1920 − 450) */
+export const SAFE_Y = 1920 - SAFE.bottom;
+/** bề rộng vùng an toàn (1080 − 60 − 140) */
+export const SAFE_W = 1080 - SAFE.left - SAFE.right;
+
 export const COLOR = {
   black: '#0A0A0A', // nền chính
   panel: '#151515', // khối nền phụ
