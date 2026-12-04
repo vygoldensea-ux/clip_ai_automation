@@ -12,6 +12,20 @@
 | cao-toc-bien-hoa-vung-tau.jpg | Đồ hoạ hướng tuyến cao tốc Biên Hòa – Vũng Tàu (nút giao Long Thành → Hội Bài – Châu Pha → QL51 / QL56) | Do kênh cung cấp — đồ hoạ báo **Dân Trí** (có logo) | credit "Đồ hoạ: Dân Trí"; khung sticker cắt mất góc logo → credit ghi rõ nguồn |
 | vietnam-map.jpg | Bản đồ Việt Nam dạng ảnh | Do kênh cung cấp | **không dùng nữa** — thay bằng bản đồ vector bên dưới |
 
+## Clip từ video ref kênh gửi (bản 3, 12/2026)
+
+Cắt từ video ngang 18s kênh gửi (`7c1d92cc-1204_1.mp4`, 1920×1080, không rõ gốc — có vẻ phim giới thiệu dự án). Đã bỏ tiếng, thu 1280×720, làm chậm (nội suy khung) cho khớp độ dài đoạn.
+Phim phối cảnh → credit ghi "(không phải ảnh thật)"; cảnh flycam → "Video: tổng hợp".
+
+| File | Cảnh trong ref | Nội dung | Dùng ở đoạn |
+|---|---|---|---|
+| ref-skyline.mp4 | 12,8–18,0s | Phối cảnh các toà tháp nhìn từ biển | 1 · Blanca City 96 ha |
+| ref-plaza.mp4 | 3,6–6,0s | Phối cảnh quảng trường trắng, hàng cọ, mặt biển | 2 · Thành phố trắng |
+| ref-aqua.mp4 | 6,1–10,0s | Phối cảnh hồ tạo sóng + làn trượt công viên nước | 4 · Sun World |
+| ref-mall.mp4 | 10,1–12,6s | Phối cảnh trung tâm thương mại mặt biển + tháp | 5 · Theo quy hoạch |
+| ref-vungtau.mp4 | 0–1,2s | Flycam núi Nhỏ, bờ biển Vũng Tàu | 6 · Biển trước nhà |
+| (không dùng) | 1,3–3,5s | Cảng container | kịch bản không nói tới cảng |
+
 ## Ảnh Wikimedia Commons (bản 1280px)
 
 | File | Nội dung | Tác giả · giấy phép | Trang gốc |

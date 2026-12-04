@@ -27,12 +27,19 @@ export const TEXT_SHADOW = '0 3px 0 rgba(0,0,0,0.55), 0 0 18px rgba(0,0,0,0.55)'
 
 // ─── ÂM THANH ────────────────────────────────────────────────────────────────
 
-/** Phát 1 hiệu ứng âm thanh tại `at` (frame, tính trong Sequence cha) */
-export const Sfx: React.FC<{name: keyof typeof SFX; at: number; volume?: number}> = ({name, at, volume = 0.6}) => (
-  <Sequence from={Math.max(0, Math.round(at))} durationInFrames={2 * FPS} layout="none">
-    <Audio src={staticFile(SFX[name])} volume={volume} />
-  </Sequence>
-);
+/** Mức hiệu ứng âm thanh của tập (ep.sfx): 'full' mọi tiếng · 'light' chỉ tiếng có `keep` · 'none' tắt hết */
+export const SfxLevel = React.createContext<'full' | 'light' | 'none'>('full');
+
+/** Phát 1 hiệu ứng âm thanh tại `at` (frame, tính trong Sequence cha). `keep` = vẫn phát ở mức 'light' */
+export const Sfx: React.FC<{name: keyof typeof SFX; at: number; volume?: number; keep?: boolean}> = ({name, at, volume = 0.6, keep}) => {
+  const level = React.useContext(SfxLevel);
+  if (level === 'none' || (level === 'light' && !keep)) return null;
+  return (
+    <Sequence from={Math.max(0, Math.round(at))} durationInFrames={2 * FPS} layout="none">
+      <Audio src={staticFile(SFX[name])} volume={volume} />
+    </Sequence>
+  );
+};
 
 // ─── NỀN / NHÃN ──────────────────────────────────────────────────────────────
 

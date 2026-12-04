@@ -27,6 +27,7 @@ import {
   MediaView,
   NameCard,
   Sfx,
+  SfxLevel,
   SourceLabel,
   fadeUp,
 } from './parts';
@@ -164,13 +165,13 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
       </AbsoluteFill>
       {/* Âm thanh màn kết — khớp từng phần tử xuất hiện */}
       <Sfx name="whoosh" at={0} volume={0.5} />
-      <Sfx name="impact" at={8} volume={0.7} />
+      <Sfx name="impact" at={8} volume={0.7} keep />
       <Sfx name="pop" at={10} volume={0.5} />
       <Sfx name="pop" at={16} volume={0.5} />
       {[0, 1, 2].map((i) => (
         <Sfx key={i} name="pop" at={OUTRO_LABEL_AT + i * 4} volume={0.4} />
       ))}
-      <Sfx name="ding" at={OUTRO_LABEL_AT + 14} volume={0.45} />
+      <Sfx name="ding" at={OUTRO_LABEL_AT + 14} volume={0.45} keep />
     </AbsoluteFill>
   );
 };
@@ -192,6 +193,7 @@ export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
           extrapolateRight: 'clamp',
         });
   return (
+    <SfxLevel.Provider value={ep.sfx ?? 'full'}>
     <AbsoluteFill style={{background: SERIES[ep.series].bg}}>
       <style>{fontCss()}</style>
       {ep.cover ? (
@@ -221,6 +223,7 @@ export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
       ) : null}
       {music ? <Audio src={staticFile(music)} volume={musicVol} loop /> : null}
     </AbsoluteFill>
+    </SfxLevel.Provider>
   );
 };
 

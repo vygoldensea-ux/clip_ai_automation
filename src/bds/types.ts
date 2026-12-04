@@ -206,6 +206,11 @@ export type Episode = {
   voiceSec?: number;
   /** Nhạc nền trong /public — '' = không có */
   music?: string;
+  /**
+   * Mức hiệu ứng âm thanh: 'full' (mặc định) · 'light' = chỉ 4 tiếng chính (bay vào bản đồ, nhà dựng xong, logo màn kết, chuông chốt)
+   * · 'none' = tắt hết. Phân tích nhà ở dùng 'light' (kênh 12/2026: nhịp chậm, bớt sound effect).
+   */
+  sfx?: 'full' | 'light' | 'none';
   /** Độ dài outro (giây) — mặc định 2.5 */
   outroSec?: number;
 };

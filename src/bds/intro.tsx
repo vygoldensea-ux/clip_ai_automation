@@ -287,7 +287,7 @@ export const Hook3DCard: React.FC<{ep: Episode; hook: Hook3D}> = ({ep, hook}) =>
         <Sfx key={`s-${l.text}`} name="pop" at={T.labels + i * 6} volume={0.35} />
       ))}
       <Sfx name="whoosh" at={T.photo[0]} volume={0.45} />
-      <Sfx name="impact" at={T.photo[1] - 2} volume={0.5} />
+      <Sfx name="impact" at={T.photo[1] - 2} volume={0.5} keep />
 
       {/* Tiêu đề nửa dưới */}
       <TitleOverlay ep={ep} start={T.title} credit={hook.media.credit} themeAccent={t.accent} />
@@ -357,7 +357,7 @@ export const TitleOverlay: React.FC<{ep: Episode; start: number; credit?: string
 // bản đồ → ghim thành phố → ảnh toàn cảnh dự án nở ra từ ghim, zoom vào 1 căn → căn nhà dựng 3D từ đất (Hook3DCard) → tiêu đề
 
 /** Mốc khung hình của 3 cảnh */
-const M = {map: [0, 50], site: [40, 90], build: 82} as const;
+const M = {map: [0, 75], site: [62, 128], build: 118} as const;
 /** Thời lượng tối thiểu của mở đầu zoom bản đồ (giây) = cảnh dựng 3D bắt đầu + đủ cho tiêu đề */
 export const HOOKMAP_MIN_SEC = (M.build + 110) / 30;
 
@@ -374,7 +374,7 @@ const VectorZoom: React.FC<{stage: MapStage; site: ZoomStage; fade: [number, num
   const p = interpolate(frame, M.map as unknown as number[], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
   let span = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * p);
   // sau cảnh bản đồ: zoom tiếp đúng nhịp ảnh dự án phía trước → không lộ nền đen
-  if (frame > M.map[1]) span = s1 * (zoomAt(M.map[1], M.site, site.zoom) / zoomAt(Math.min(frame, 80), M.site, site.zoom));
+  if (frame > M.map[1]) span = s1 * (zoomAt(M.map[1], M.site, site.zoom) / zoomAt(Math.min(frame, M.build - 2), M.site, site.zoom));
   const a = project(stage.at);
   const b = project(stage.startAt);
   // lệch tâm co theo (span/s0)^1.7 → điểm đích tiến dần về giữa màn khi zoom (đường bay mượt, không giật)
@@ -533,7 +533,7 @@ export const HookMapCard: React.FC<{ep: Episode; hook: HookMap}> = ({ep, hook}) 
       {/* 1. Bản đồ → zoom vào thành phố */}
       {'vector' in hook.map ? (
         <>
-          <VectorZoom stage={hook.map} site={hook.site} fade={[-1, 0, 78, 80]} />
+          <VectorZoom stage={hook.map} site={hook.site} fade={[-1, 0, M.build - 4, M.build - 2]} />
           <ZoomPin label={hook.map.label} sub={hook.map.sub} pin={hook.map.pin ?? true} start={M.map[0] + 14} end={M.site[0] + 8} at={vectorPinAt(hook.map, frame)} />
         </>
       ) : (
@@ -551,7 +551,7 @@ export const HookMapCard: React.FC<{ep: Episode; hook: HookMap}> = ({ep, hook}) 
           <Hook3DCard ep={ep} hook={hook.build} />
         </AbsoluteFill>
       </Sequence>
-      <Sfx name="whoosh" at={M.map[0] + 2} volume={0.4} />
+      <Sfx name="whoosh" at={M.map[0] + 2} volume={0.4} keep />
       <Sfx name="pop" at={M.map[0] + 16} volume={0.4} />
       <Sfx name="whoosh" at={M.site[0]} volume={0.45} />
       <Sfx name="pop" at={M.site[0] + 14} volume={0.4} />
