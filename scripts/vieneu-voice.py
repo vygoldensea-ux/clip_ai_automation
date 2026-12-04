@@ -64,6 +64,14 @@ PRONOUNCE = {
     'MLS': 'em eo ét',
     'Cup': 'cúp',
     'Messi': 'mét xi',
+    # pt001 · Blanca City (chờ kênh duyệt)
+    'Blanca City': 'bờ lan ca xi ti',
+    'Blanca': 'bờ lan ca',
+    'Sun Group': 'xăn grúp',
+    'Sun World': 'xăn guơn',
+    'Beacon': 'bi cần',
+    'Casa': 'ca xa',
+    'studio': 'xì tu đi ô',
 }
 
 

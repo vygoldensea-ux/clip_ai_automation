@@ -5,5 +5,6 @@
  */
 import type {Episode} from '../types';
 import {SEASON1} from './s1-nha-cua-sao';
+import {SEASON_PT} from './s2-phan-tich';
 
-export const EPISODES: Episode[] = [...SEASON1];
+export const EPISODES: Episode[] = [...SEASON1, ...SEASON_PT];

@@ -1,0 +1,123 @@
+/**
+ * Mạch PHÂN TÍCH NHÀ Ở — dạng kinetic nền sáng (chữ gõ, highlight vàng, ảnh sticker halftone, nét vẽ tay).
+ * Mã tập: pt001, pt002… → composition Bds-pt001. Làm tập mới: lệnh /phantich.
+ *
+ * Giọng: trung lập, dễ hiểu, KHÔNG khuyên mua/bán; luôn có câu "thông tin tham khảo, không phải lời khuyên đầu tư".
+ * Giá từ môi giới → nói rõ "theo các sàn môi giới"; số từ chủ đầu tư → "theo chủ đầu tư".
+ */
+import type {Episode} from '../types';
+
+// ─── PT001 · BLANCA CITY VŨNG TÀU ───────────────────────────────────────────
+// Ảnh: public/bds/pt001/CREDITS.md. Kiểm chứng: refs + bảng cuối CREDITS.
+export const pt001: Episode = {
+  id: 'pt001',
+  series: 'analysis',
+  date: '06/12/2026',
+  source: ['Nguồn: The Investor, Tiền Phong,', 'SGGP, sàn môi giới · Ảnh minh hoạ'],
+  title: {
+    headline: ['Blanca City', '37.000 tỷ bên biển:', 'người mua cần biết gì?'],
+    sec: 6.0, // = hết câu hook (canh lại theo mốc giọng)
+    media: {kind: 'image', src: 'bds/pt001/vung-tau-beach-vertical.jpg', credit: 'Biển Bãi Sau, Vũng Tàu · Ảnh minh hoạ', focus: '50% 40%'},
+  },
+  cover: {
+    media: {kind: 'image', src: 'bds/pt001/bai-sau-1.jpg', focus: '50% 50%'},
+    big: '37.000',
+    over: ['TỶ', 'ĐỒNG'],
+    kicker: 'Đô thị biển khoảng 96 ha · Sun Group',
+    name: 'Blanca City',
+    place: 'Vũng Tàu, TP.HCM',
+  },
+  // Công thức phân tích: hook có hành trình + con số → dự án là gì (quy mô, vốn, tiến độ) → hạ tầng vừa đổi
+  // → giá (theo môi giới) → cú lật "Nhưng" 3 điều cần xem kỹ (thời hạn sở hữu · mốc bàn giao · cạnh tranh cho thuê)
+  // → câu chốt 2 vế → "thông tin tham khảo" → câu hỏi kéo bình luận.
+  script:
+    '[chậm] Một bãi đất trống sát biển Vũng Tàu. // Chưa đầy hai năm sau, nó thành một thành phố trắng… ba mươi bảy nghìn tỷ đồng. ' +
+    '[thường] Đó là Blanca City của Sun Group, trên đường Ba Tháng Hai, sát biển Bãi Sau. Rộng khoảng chín mươi sáu héc ta, khởi công tháng năm năm ngoái. ' +
+    '[nhanh] Công viên nước Sun World đã mở cửa từ tháng hai. Sáu tòa tháp Blanca cao ba mươi tư đến bốn mươi tầng đang mọc lên. Dự kiến khoảng mười ba nghìn cư dân. ' +
+    '[thường] Hạ tầng cũng vừa đổi khác. Cao tốc Biên Hòa, Vũng Tàu thông xe toàn tuyến từ tháng năm. Và Vũng Tàu giờ là một phần của Thành phố Hồ Chí Minh. ' +
+    '[thường] Giá thì sao? Theo các sàn môi giới, căn studio chào từ khoảng ba tỷ đồng. Hai phòng ngủ khoảng sáu đến bảy tỷ. ' +
+    '[chậm] Nhưng trước khi xuống tiền… có ba điều cần xem kỹ. ' +
+    '[thường] Một. Theo thông tin bán hàng, căn hộ Blanca sở hữu năm mươi năm. Sở hữu lâu dài là phân khu Beacon và nhà thấp tầng Casa. ' +
+    '[thường] Hai. Dự án vẫn đang xây, mỗi trang bán hàng báo một mốc bàn giao. Hãy hỏi mốc ghi trong hợp đồng. ' +
+    '[nhanh] Ba. Hàng nghìn căn sẽ xong gần như cùng lúc. Mua để cho thuê, bạn sẽ cạnh tranh với chính hàng xóm của mình. ' +
+    '[chậm] Biển thì đẹp quanh năm. // Còn hợp đồng… thì phải đọc thật kỹ. ' +
+    '[thường] Thông tin chỉ để tham khảo, không phải lời khuyên đầu tư. // Bạn sẽ mua nhà biển để ở, hay để cho thuê? Bình luận cho mình biết nhé!',
+  refs: [
+    // Quy mô 96 ha (The Investor) / 96,6 ha (VnExpress, Sun Group); vốn khoảng 37.000 tỷ (~1,43 tỷ USD); khởi công 16/5/2025;
+    // khoảng 13.000 cư dân, tối đa 11.000 khách/ngày khi hoàn thành. Phường 10, 11 cũ → nay phường Rạch Dừa / Phước Thắng, TP.HCM
+    'https://theinvestor.vn/vietnams-property-major-sun-group-starts-143-bln-urban-project-in-southern-vietnam-d15698.html',
+    'https://vnexpress.net/sun-group-ra-mat-thanh-pho-trang-blanca-city-ben-bien-vung-tau-4893574.html',
+    'https://cafeland.vn/tin-tuc/sun-group-khoi-cong-khu-do-thi-bien-37000-ty-dong-lon-bac-nhat-vung-tau-138433.html',
+    // Phân khu Blanca: 6 tòa tháp 34–40 tầng, ra mắt 06/2025, kiến trúc Aedas; thấp tầng Casa ra mắt 07/2025
+    'https://vtcnews.vn/sun-group-ra-mat-cac-toa-thap-blanca-tam-diem-dau-tu-va-nghi-duong-vung-tau-ar949751.html',
+    'https://diendandoanhnghiep.vn/sun-group-ra-mat-cac-toa-thap-blanca-dau-tien-ben-bien-vung-tau-10156230.html',
+    // Công viên nước Sun World Vũng Tàu Aqua Adventure khai trương 12/02/2026 (khoảng 15 ha; trang khác ghi 19 ha → không nêu diện tích)
+    'https://www.sggp.org.vn/khai-truong-cong-vien-nuoc-sun-world-vung-tau-aqua-adventure-post838448.html',
+    // Cao tốc Biên Hòa – Vũng Tàu thông xe toàn tuyến 18/5/2026 (khai thác tạm thành phần 1), dài gần 54 km
+    'https://tienphong.vn/thong-xe-toan-tuyen-cao-toc-bien-hoa-vung-tau-post1844264.tpo',
+    // Giá: TRANG MÔI GIỚI, không phải bảng giá chính thức — studio từ khoảng 2,8–3,4 tỷ; 2PN khoảng 5,8–7,5 tỷ; đơn giá hay dẫn khoảng 94 triệu/m²
+    'https://sunmiennam.vn/bang-gia-can-ho-blanca-city-vung-tau-moi-nhat/',
+    'https://smartrealtors.vn/gia-ban-blanca-city-bao-nhieu-dat-hay-re/',
+    'https://nitiland.vn/gia-ban-blanca-city/',
+    // Thời hạn sở hữu: nhiều trang bán hàng ghi căn hộ Blanca 50 năm; Beacon + Casa lâu dài (có trang ghi Casa Villa 50 năm → chỉ nói "theo thông tin bán hàng")
+    'https://sungroupsr.vn/can-ho-blanca-city/',
+    'https://anninhthudo.vn/nhung-yeu-to-dua-beacon-tower-vao-tam-ngam-cua-gioi-tinh-hoa-post657468.antd',
+    // Bàn giao: trang ghi Q4/2026, trang ghi từ 2027; Beacon 04/2026 còn làm móng (CafeLand) → không nêu mốc, khuyên đọc hợp đồng
+    'https://cafeland.vn/du-an/phan-khu-can-ho-beacon-tower-blanca-city-tai-tphcm-5376.html',
+  ],
+  // sec = thời lượng từng đoạn, canh theo mốc kết thúc câu của voice (điền sau khi tạo giọng)
+  segments: [
+    {
+      media: {kind: 'image', src: 'bds/pt001/bai-sau-1.jpg', credit: 'Biển Bãi Sau, Vũng Tàu · Ảnh minh hoạ'},
+      sec: 7.5,
+      kinetic: 'Blanca City · Sun Group\n# ==96 ha== sát biển\nkhởi công 5/2025',
+      facts: [{label: 'VỐN', value: 'KHOẢNG 37.000 TỶ'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/pt001/towers.jpg', credit: 'Ảnh minh hoạ'},
+      sec: 7.0,
+      kinetic: '# 6 tòa tháp\ncao ==34–40 tầng==\nkhoảng 13.000 cư dân',
+    },
+    {
+      media: {kind: 'image', src: 'bds/pt001/expressway.jpg', credit: 'Ảnh minh hoạ'},
+      sec: 7.5,
+      kinetic: 'Cao tốc Biên Hòa – Vũng Tàu\n# ==thông xe== 5/2026\nVũng Tàu nay thuộc TP.HCM',
+    },
+    {
+      media: {kind: 'image', src: 'bds/pt001/apartment.jpg', credit: 'Ảnh minh hoạ'},
+      sec: 7.0,
+      kinetic: '# Giá bao nhiêu?\nstudio từ ==khoảng 3 tỷ==\n2 phòng ngủ: 6–7 tỷ',
+      facts: [{label: 'MÔI GIỚI', value: 'KHOẢNG 94 TRIỆU/M²'}],
+    },
+    {
+      media: {kind: 'image', src: '', hint: ''},
+      sec: 3.0,
+      kinetic: '# Nhưng…\ncó ==3 điều==\ncần xem kỹ',
+    },
+    {
+      media: {kind: 'image', src: 'bds/pt001/towers.jpg', credit: 'Ảnh minh hoạ', focus: '50% 20%'},
+      sec: 7.0,
+      kinetic: '# 1 · Thời hạn sở hữu\nBlanca: ==50 năm==\nBeacon, Casa: lâu dài',
+      doodle: 'circle',
+    },
+    {
+      media: {kind: 'image', src: 'bds/pt001/contract.jpg', credit: 'Ảnh minh hoạ'},
+      sec: 6.0,
+      kinetic: '# 2 · Mốc bàn giao\nđọc ==trong hợp đồng==\nkhông phải tờ rơi',
+      doodle: 'underline',
+    },
+    {
+      media: {kind: 'image', src: 'bds/pt001/bai-sau-2.jpg', credit: 'Ảnh minh hoạ'},
+      sec: 6.0,
+      kinetic: '# 3 · Cho thuê\ncạnh tranh với\n==chính hàng xóm==',
+      doodle: 'arrow',
+    },
+    {
+      media: {kind: 'image', src: '', hint: ''},
+      sec: 9.0,
+      kinetic: 'Thông tin tham khảo,\n# ==không phải==\n# lời khuyên đầu tư',
+    },
+  ],
+};
+
+export const SEASON_PT: Episode[] = [pt001];
