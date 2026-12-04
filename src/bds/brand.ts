@@ -3,7 +3,7 @@
  * Logo (12/2026): VINIVERS — dải ruy băng vàng hình chữ "V" + chữ "VINIVERS" kem vân cũ.
  *   Trong video dùng bản NỀN TRONG SUỐT: public/bds/brand/logo-vinivers.png (BRAND.logoImg).
  *   Ảnh gốc nền đỏ (avatar kênh): public/bds/brand/logo.png (= logo-vinivers-ref.jpg).
- * Không viền ngoài: viền và nền là một (nền liền), ảnh tràn sát mép. Ảnh / nền tiêu đề / nhãn dán vẫn mép giấy xé.
+ * Tông ĐEN – TRẮNG – VÀNG (12/2026): nền đen liền, ảnh tràn sát mép, cạnh thẳng (không còn giấy xé), nhấn vàng.
  * Font: Goldman (Google Fonts, OFL) — hỗ trợ đủ dấu tiếng Việt.
  * Đổi màu / tên / handle ở ĐÂY — mọi tập tự cập nhật theo.
  */
@@ -16,6 +16,8 @@ export const BRAND = {
   studio: 'GOLDEN SEA STUDIO',
   /** Logo Vinivers nền trong suốt (tách nền từ logo-vinivers-ref.jpg) */
   logoImg: 'bds/brand/logo-vinivers.png',
+  /** Bản chữ VINIVERS đen — dùng trên nền sáng (Phân tích), không cần ô nền */
+  logoImgDark: 'bds/brand/logo-vinivers-dark.png',
   handle: '@vutrubatdongsan', // TODO: chốt handle thật
   cta: 'THEO DÕI ĐỂ KHÔNG LỠ TIN NHÀ ĐẤT',
   /** Nhạc nền mặc định của kênh (tạo bằng scripts/gen-bds-audio.py) — tập có thể ghi đè bằng `music`.
@@ -35,37 +37,40 @@ export const SFX = {
 } as const;
 
 /**
- * Bảng màu — lấy theo mẫu UI giấy xé (đỏ / kem / vàng) + vàng gold của icon G.
+ * Bảng màu (12/2026): ĐEN – TRẮNG – VÀNG cho cả kênh. Không còn giấy xé.
+ * Vàng lấy theo ruy băng chữ "V" của logo VINIVERS.
  */
 export const COLOR = {
-  red: '#A31215', // đỏ khung / nhãn
-  mid: '#B51A1D',
-  deep: '#960C12', // đỏ thẫm (giấy đỏ)
-  yellow: '#FDCD00', // giấy vàng / chữ wordmark
-  gold: '#D9A85B', // icon G
-  outline: '#7A0A0E', // viền chữ wordmark
-  cream: '#F8F4EB', // giấy kem
+  black: '#0A0A0A', // nền chính
+  panel: '#151515', // khối nền phụ
+  line: '#2A2A2A', // đường kẻ mảnh trên nền đen
+  gold: '#F2C230', // vàng nhấn (logo V)
+  goldDeep: '#C8971C', // vàng đậm (viền, bóng)
+  goldGlow: '#FFD866', // vàng sáng (nét 3D phát sáng)
   white: '#FFFFFF',
+  grey: '#BDBDBD',
+  paperLight: '#F1F1EF', // nền sáng mạch Phân tích
+  highlight: '#FFE033', // dải highlight vàng (mạch Phân tích)
 };
 
-/** Theme giấy xé cho từng mạch nội dung */
+/** Theme cho từng mạch nội dung — cùng tông đen/trắng/vàng, khác nhau ở nhãn series */
 export type Theme = {
   tag: string;
-  paper: string; // màu giấy nền
-  ink: string; // màu chữ trên giấy
-  rim: string; // viền sợi giấy ở mép xé
-  stickerBg: string; // nhãn dán
-  stickerInk: string;
-  accent: string; // nhãn thẻ số liệu
+  bg: string; // nền
+  ink: string; // chữ trên nền
+  accent: string; // màu nhấn (đường kẻ, dòng tiêu đề cuối, nhãn thẻ số liệu)
+  labelBg: string; // nhãn series
+  labelInk: string;
+  labelBorder: string;
+  valueBg: string; // ô giá trị thẻ số liệu
+  valueInk: string;
 };
 
 export const SERIES: Record<Series, Theme> = {
-  // giống mẫu "TIN NỘI KHU": giấy kem, khung đỏ, nhãn đỏ chữ trắng
-  news: {tag: 'TIN NÓNG BĐS', paper: COLOR.cream, ink: COLOR.red, rim: '#FFFFFF', stickerBg: COLOR.red, stickerInk: COLOR.white, accent: COLOR.yellow},
-  // giống mẫu "TỔNG HỢP": giấy vàng, khung đỏ, nhãn đỏ chữ trắng
-  analysis: {tag: 'PHÂN TÍCH NHÀ Ở', paper: COLOR.yellow, ink: COLOR.deep, rim: '#FDE5CD', stickerBg: COLOR.red, stickerInk: COLOR.white, accent: COLOR.cream},
-  // giống mẫu "MEME": giấy đỏ, nhãn vàng chữ đỏ
-  celeb: {tag: 'NHÀ CỦA SAO', paper: COLOR.deep, ink: COLOR.cream, rim: '#FFFFFF', stickerBg: COLOR.yellow, stickerInk: COLOR.deep, accent: COLOR.yellow},
+  news: {tag: 'TIN NÓNG BĐS', bg: COLOR.black, ink: COLOR.white, accent: COLOR.gold, labelBg: COLOR.white, labelInk: COLOR.black, labelBorder: COLOR.white, valueBg: COLOR.white, valueInk: COLOR.black},
+  // Phân tích: NỀN SÁNG (giấy trắng xám + lưới), chữ đen, highlight vàng — theo video mẫu kinetic typography
+  analysis: {tag: 'PHÂN TÍCH NHÀ Ở', bg: COLOR.paperLight, ink: COLOR.black, accent: COLOR.highlight, labelBg: COLOR.black, labelInk: COLOR.highlight, labelBorder: COLOR.black, valueBg: COLOR.black, valueInk: COLOR.white},
+  celeb: {tag: 'NHÀ CỦA SAO', bg: COLOR.black, ink: COLOR.white, accent: COLOR.gold, labelBg: COLOR.gold, labelInk: COLOR.black, labelBorder: COLOR.gold, valueBg: COLOR.white, valueInk: COLOR.black},
 };
 
 export const FONT = '"Goldman", sans-serif';
@@ -75,13 +80,5 @@ export const fontCss = () => `
 @font-face { font-family: "Goldman"; src: url("${staticFile('bds/fonts/Goldman-700.ttf')}") format("truetype"); font-weight: 700 900; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 `;
-
-/** Chữ vàng viền đỏ thẫm (giống wordmark logo + mẫu UI) */
-export const WORDMARK_STYLE = {
-  color: COLOR.yellow,
-  WebkitTextStroke: `5px ${COLOR.outline}`,
-  paintOrder: 'stroke fill',
-  textShadow: `0 4px 0 ${COLOR.outline}`,
-} as const;
 
 export const FPS = 30;

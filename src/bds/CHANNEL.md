@@ -18,9 +18,17 @@
 | **Outro** | 2–3s | Logo + CTA theo dõi + handle + 3 nhãn series |
 
 Mọi segment luôn có: nguồn góc trên trái · logo góc trên phải · handle góc dưới phải · không viền ngoài (nền liền một màu, ảnh tràn sát mép).
-Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
+Chế độ `band`: nền đen, ảnh cạnh thẳng kẻ vàng mảnh trên/dưới.
 
 **Độ dài khuyến nghị:** tin nóng 35–50s · nhà của sao 45–60s · phân tích 45–90s.
+
+### Mở đầu & ảnh bìa (12/2026)
+
+| Phần | Field | Cách làm |
+|---|---|---|
+| **Ảnh bìa 0,2s** (mọi mạch) | `cover` | Frame đầu = thumbnail: ảnh nhà tràn màn, **số to vàng** giữa màn (`big`, vd '24,6') + chữ trắng đè (`over`, vd ['TRIỆU','USD']), dưới cùng `kicker` + **TÊN TO** (`name`) + nhãn ghim địa điểm (`place`). Giọng đọc tự lùi 0,2s |
+| **Mô hình 3D** (Nhà của sao) | `hook3d` | Thay title card, dài = `title.sec` (≥ 3,2s): ảnh tối + lưới → **đường bao vàng tự vẽ** (`outline`, % màn hình) + **nhãn số đo** (`labels`) → **bản vẽ nét vàng** (`lines`, tạo bằng `python3 scripts/bds-lineart.py <ảnh> <ảnh>-lines.png`) → ảnh thật hiện từ dưới lên, camera nghiêng 3D về thẳng → tiêu đề. Ảnh dọc, nét kiến trúc rõ (ảnh đêm rất đẹp). Canh `outline`: ghép lưới % lên ảnh đã cắt 1080×1920 theo `focus` |
+| **Kinetic** (Phân tích) | `seg.kinetic`, `seg.doodle` | Nền sáng + lưới; chữ gõ từng ký tự. Cú pháp: mỗi dòng cách `\n`, `# ` = dòng TO, `==từ==` = highlight vàng. Ảnh minh hoạ thành sticker đen trắng halftone, nét vẽ tay vàng `arrow`/`circle`/`underline` (mặc định xoay vòng). Mẫu: composition `Bds-demo-analysis-kinetic` |
 
 ## 2. Ba mạch nội dung
 
@@ -64,7 +72,7 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
 
 ### Âm thanh
 - **Nhạc nền** mặc định `public/bds/music/soft-bed.mp3` (piano + pad êm, 117 BPM, Đô trưởng, không trống — học không khí video mẫu 28News nhưng sáng tác mới bằng code, kênh sở hữu 100%): 16% (~-15 dB) dưới giọng đọc (`BRAND.musicUnderVoice`) → 32% ở màn kết → tắt dần. Bản cũ có trống: `news-bed.mp3`. Tập đặt `music: ''` để tắt, hoặc trỏ file khác.
-- **Hiệu ứng** `public/bds/sfx/`: xé giấy khi nhãn series xuất hiện · bật nhẹ mỗi thẻ số liệu · màn kết: gió (logo) → bùm (logo đáp) → bật (CTA, handle) → xé giấy (3 nhãn) → chuông chốt.
+- **Hiệu ứng** `public/bds/sfx/`: bật nhẹ khi nhãn series / mỗi thẻ số liệu xuất hiện · mở đầu 3D: gió (vẽ nét) → bật (nhãn số đo) → gió + bùm (ảnh thật hiện) · màn kết: gió (logo) → bùm (logo đáp) → bật (CTA, handle, 3 nhãn) → chuông chốt.
 - Tạo lại / chỉnh âm: `python3 scripts/gen-bds-audio.py`.
 
 ## 4. Checklist trước khi đăng
@@ -85,10 +93,10 @@ Chế độ `band`: nền giấy theo theme (không dùng nền blur nữa).
 |---|---|
 | Logo (12/2026) | **VINIVERS** — ruy băng vàng hình chữ "V" + chữ "VINIVERS" kem vân cũ. Trong video dùng bản **nền trong suốt** `public/bds/brand/logo-vinivers.png` (`BRAND.logoImg`); ảnh gốc nền đỏ (avatar kênh): `logo.png` = `logo-vinivers-ref.jpg` |
 | Font | **Goldman** 400/700 (`public/bds/fonts/`) — font của wordmark, hỗ trợ đủ dấu tiếng Việt. Không thêm font khác |
-| Màu | Đỏ `#A31215` · đỏ thẫm `#960C12` · kem `#F8F4EB` · vàng `#FDCD00` · viền chữ `#7A0A0E` |
-| Phong cách | **Giấy xé bên trong, viền ngoài phẳng**: **không còn viền ngoài** — viền và nền là một, ảnh tràn sát mép (12/2026); dải ảnh thân bài cao 1000px, ảnh tiêu đề cao 1100px; giấy tiêu đề mép xé, khung ảnh mép xé trên/dưới, nhãn dán xé nghiêng — giữ nguyên |
-| Theme theo series | Tin nóng = giấy kem + khung đỏ + nhãn đỏ · Phân tích = giấy vàng + khung đỏ + nhãn đỏ · Nhà của sao = giấy đỏ + khung kem + nhãn vàng |
+| Màu (12/2026) | **Đen · trắng · vàng**: đen `#0A0A0A` · khối `#151515` · vàng `#F2C230` · vàng sáng (nét 3D) `#FFD866` · trắng · (Phân tích) nền sáng `#F1F1EF` + highlight `#FFE033` |
+| Phong cách | **Cạnh thẳng, KHÔNG còn giấy xé** (12/2026). Nền liền, ảnh tràn sát mép, dải ảnh thân bài cao 1000px kẻ vàng mảnh. Mở đầu: ảnh tràn màn + tiêu đề trắng ở nửa dưới (dòng cuối vàng), nhãn series chữ nhật |
+| Theme theo series | Tin nóng = nền đen + nhãn trắng · Nhà của sao = nền đen + nhãn vàng + **mở đầu mô hình 3D** · Phân tích = **nền sáng + lưới, chữ đen kinetic, highlight vàng, ảnh sticker halftone + nét vẽ tay vàng** |
 
-- Logo trong video là **ảnh PNG nền trong suốt** (tách nền đỏ từ logo gốc). Logo góc màn hình = `LogoBug` (rộng 150px), màn kết = `LogoLockup` (520px) trong `parts.tsx`. Đổi logo: thay file và `BRAND.logoImg`.
+- Logo trong video là **ảnh PNG nền trong suốt** (tách nền đỏ từ logo gốc). Logo góc màn hình = `LogoBug` (rộng 150px), màn kết = `LogoLockup` (520px) trong `parts.tsx`. Trên nền sáng (Phân tích) dùng `LogoBug dark` = bản chữ VINIVERS đen `logo-vinivers-dark.png`, **không đặt ô nền**. Đổi logo: thay file và `BRAND.logoImg` / `BRAND.logoImgDark`.
 - Tiêu đề: mỗi phần tử trong `headline` = đúng 1 dòng; template tự co chữ theo dòng dài nhất. Giữ mỗi dòng ≤ 22 ký tự để chữ to đẹp, tối đa 4 dòng.
 - Đổi tên, handle, màu, nhãn series → chỉ sửa `src/bds/brand.ts`.

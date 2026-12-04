@@ -92,4 +92,35 @@ export const demoCeleb: Episode = {
   ],
 };
 
-export const DEMOS = [demoNews, demoAnalysis, demoCeleb];
+/** Mẫu bố cục PHÂN TÍCH dạng kinetic (12/2026) — số liệu là [X] giữ chỗ, ảnh mượn từ tập khác chỉ để xem bố cục */
+export const demoAnalysisKinetic: Episode = {
+  id: 'demo-analysis-kinetic',
+  series: 'analysis',
+  date: '04/12/2026',
+  source: ['Nguồn: [báo / CBRE / Savills]', 'Hình ảnh minh hoạ'],
+  title: {
+    headline: ['Lương 20 triệu', 'có nên vay', 'mua nhà?'],
+    sec: 3.5,
+    media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh minh hoạ'},
+  },
+  segments: [
+    {
+      media: {kind: 'image', src: 'bds/ep003/otm-street.jpg', credit: 'Ảnh minh hoạ', focus: '50% 10%'},
+      sec: 4.5,
+      kinetic: 'Giá chung cư Hà Nội\n# tăng ==[X]%==\ntrong quý 4',
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep003/holland-park-street.jpg', credit: 'Ảnh minh hoạ'},
+      sec: 4.5,
+      kinetic: '# Người mua ở thực\nphải ==vay bao nhiêu==\nmới đủ tiền?',
+      facts: [{label: 'LÃI VAY', value: 'KHOẢNG [X]%/NĂM'}],
+    },
+    {
+      media: {kind: 'image', src: '', hint: ''},
+      sec: 3.5,
+      kinetic: 'Thông tin tham khảo,\n# ==không phải==\n# lời khuyên đầu tư',
+    },
+  ],
+};
+
+export const DEMOS = [demoNews, demoAnalysis, demoAnalysisKinetic, demoCeleb];

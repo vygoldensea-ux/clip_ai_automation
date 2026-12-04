@@ -61,8 +61,55 @@ export type Segment = {
    */
   fit?: 'band' | 'full';
   captions?: Caption[];
+  /**
+   * Chữ động kiểu kinetic (mạch Phân tích): mỗi dòng cách nhau bằng \n.
+   *   '# ' đầu dòng = chữ TO · '==từ==' = từ có dải highlight vàng · còn lại = chữ nhỏ.
+   *   vd '# Giá chung cư\n==Hà Nội== tăng\nkhoảng 12% trong quý 4'
+   */
+  kinetic?: string;
+  /** Nét vẽ tay vàng trên ảnh (mạch Phân tích) — mặc định xoay vòng theo thứ tự segment */
+  doodle?: 'arrow' | 'circle' | 'underline' | 'none';
   facts?: Fact[];
   lowerThird?: LowerThird;
+};
+
+/**
+ * Ảnh bìa 0,2s ở frame đầu (= thumbnail khi đăng) — mẫu: ảnh nhà tràn màn, SỐ TO vàng giữa màn,
+ * chữ trắng đè lên số, dưới cùng: dòng phụ + TÊN TO + nhãn địa điểm có ghim.
+ */
+export type Cover = {
+  media: Media;
+  /** Số to giữa màn, vd '24,6' */
+  big: string;
+  /** 1–2 dòng chữ trắng đè lên số to, vd ['triệu', 'USD'] */
+  over?: string[];
+  /** Dòng nhỏ phía trên tên, vd 'Penthouse tầng 59 · Zaha Hadid' */
+  kicker: string;
+  /** Tên to, vd 'DAVID BECKHAM' */
+  name: string;
+  /** Nhãn địa điểm có ghim, vd 'Miami, Mỹ' */
+  place?: string;
+};
+
+/** Một điểm trên màn hình, đơn vị % (0–100) theo khung 1080×1920 */
+export type ScreenPt = [number, number];
+
+/**
+ * Mở đầu "mô hình 3D" (mạch Nhà của sao) — thay cho title card thường, dài = title.sec (tối thiểu 3s):
+ *  0–1,2s  ảnh tối + đường bao vàng phát sáng tự vẽ (lô đất / tầng / khối nhà) + nhãn số đo
+ *  1,2–2,2s bản vẽ nét vàng của công trình tự vẽ (ảnh nét tạo bằng scripts/bds-lineart.py)
+ *  2,2–3s  ảnh thật hiện từ dưới lên sau vạch quét vàng; camera nghiêng 3D về thẳng
+ *  sau đó  tiêu đề + nhãn series hiện ở nửa dưới.
+ */
+export type Hook3D = {
+  /** Ảnh công trình (dọc thì đẹp nhất) */
+  media: Media;
+  /** Ảnh nét vàng nền trong suốt, cùng khung với media — tạo bằng `python3 scripts/bds-lineart.py <ảnh> <ảnh-lines.png>` */
+  lines?: string;
+  /** Đường bao vàng (đa giác khép kín) theo % màn hình */
+  outline?: ScreenPt[];
+  /** Nhãn số đo, vd {text: 'TẦNG 59', at: [62, 20]} — at = vị trí % màn hình */
+  labels?: {text: string; at: ScreenPt}[];
 };
 
 export type Episode = {
@@ -84,6 +131,10 @@ export type Episode = {
     /** Media phía trên title card — mặc định lấy media của segment đầu */
     media?: Media;
   };
+  /** Ảnh bìa 0,2s ở đầu video (thumbnail) — có thì voice lùi lại 0,2s */
+  cover?: Cover;
+  /** Mở đầu mô hình 3D (thay title card thường) */
+  hook3d?: Hook3D;
   segments: Segment[];
   /** Kịch bản voice đã chốt — gửi NGUYÊN VĂN cho npm run voice:bds */
   script?: string;

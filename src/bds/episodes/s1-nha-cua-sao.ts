@@ -200,7 +200,26 @@ export const ep003: Episode = {
   title: {
     headline: ['Beckham bán penthouse', 'Zaha Hadid ở Miami,', 'chênh gần 5 triệu đô'],
     sec: 5.02, // = hết câu hook đầu tiên
-    media: {kind: 'image', src: 'bds/ep003/beckham-victoria-mls-cup.jpg', credit: 'David & Victoria Beckham · MLS Cup 2025 · Ảnh: tổng hợp', focus: '55% 35%'},
+  },
+  // Ảnh bìa 0,2s (thumbnail) — mẫu: số to vàng + tên to + nhãn địa điểm
+  cover: {
+    media: {kind: 'image', src: 'bds/ep003/otm-night.jpg', focus: '45% 50%'},
+    big: '24,6',
+    over: ['TRIỆU', 'USD'],
+    kicker: 'Penthouse Zaha Hadid · tầng 59',
+    name: 'David Beckham',
+    place: 'Miami, Mỹ',
+  },
+  // Mở đầu mô hình 3D: đường bao vàng quanh các tầng trên cùng → nét vàng của tháp → ảnh thật
+  hook3d: {
+    media: {kind: 'image', src: 'bds/ep003/otm-night.jpg', credit: 'Tòa One Thousand Museum, Miami · Rob Olivera / CC BY 2.0', focus: '45% 50%'},
+    lines: 'bds/ep003/otm-night-lines.png',
+    outline: [[39.6, 20.6], [52.4, 21.4], [54.2, 26.5], [37.9, 26.5]],
+    labels: [
+      {text: 'TẦNG 59', at: [46, 15.5]},
+      {text: 'KHOẢNG 855 M²', at: [74, 23.5]},
+      {text: '62 TẦNG', at: [22, 46]},
+    ],
   },
   // Công thức kể chuyện: hook có hành trình + con số → bối cảnh (mua 2020) → chi tiết nhanh → nối Inter Miami / tập Messi
   // → cú lật "Nhưng" (~45%: vô địch xong 2 tháng thì bán) → các căn khác → chuyện bên lề (cái hồ ở Cotswolds) → câu chốt → câu hỏi + tập sau.
@@ -251,7 +270,7 @@ export const ep003: Episode = {
   ],
   // sec = mốc kết thúc câu của voice (tăng tốc 1,10×): 5.02 10.12 16.85 19.96 20.91 23.58 28.24 30.51 33.87 37.68 39.76 42.05 46.75 51.03 52.99 56.24 59.95 62.45 66.41 68.42 72.34 (+0.6 đệm)
   segments: [
-    {media: {kind: 'image', src: 'bds/ep003/otm-night.jpg', credit: 'Tòa One Thousand Museum, Miami · Rob Olivera / CC BY 2.0', focus: '50% 40%'}, sec: 5.1},
+    {media: {kind: 'image', src: 'bds/ep003/otm-sky.jpg', credit: 'Tòa One Thousand Museum, Miami · Phillip Pessar / CC BY 2.0', focus: '50% 50%'}, sec: 5.1},
     {
       media: {kind: 'image', src: 'bds/ep003/otm-street.jpg', credit: 'One Thousand Museum · Teoamez / CC BY-SA 4.0', focus: '50% 0%'},
       sec: 6.73,

@@ -47,6 +47,15 @@ Hook có hành trình/nghịch lý + con số → bối cảnh (mua khi nào, ba
 - `source` ngắn (≤ 2 dòng, vd `['Nguồn: NY Post, báo Anh', 'Hình ảnh tổng hợp']`). Tiêu đề ≤ 22 ký tự/dòng, 2–4 dòng.
 - Kiểm tra kiểu: `npx tsc --noEmit -p .`
 
+## 5b. Thiết kế mới (12/2026): đen · trắng · vàng, không giấy xé
+- **Ảnh bìa 0,2s** `cover` cho mọi tập: số nổi bật nhất (giá, %, diện tích) + tên + địa điểm. Xem ep003.
+- **Nhà của sao** → `hook3d`: chọn ảnh dọc rõ nét kiến trúc, chạy `python3 scripts/bds-lineart.py public/bds/<ep>/<ảnh>.jpg public/bds/<ep>/<ảnh>-lines.png`
+  (nhiễu nhiều → `--keep 0.08`; thiếu nét → `--keep 0.18`). Canh `outline` bằng lưới % trên ảnh đã cắt 1080×1920 theo `focus`,
+  rồi `npx remotion still … --frame=<cover+84>` để kiểm tra đường bao nằm đúng chỗ. `title.sec` ≥ 3,2s.
+- **Phân tích** → mỗi segment có `kinetic` (`# ` dòng to, `==từ==` highlight) + ảnh minh hoạ (thành sticker halftone) + `facts` nếu cần.
+  Mẫu: `Bds-demo-analysis-kinetic` trong `src/bds/episodes/demo.ts`. Chuyên gia nói → `fit: 'full'` như cũ.
+- Kiểm tra nhanh từng khung: `npx remotion still src/index.ts Bds-<ep> out.jpg --frame=N --scale=0.5 --browser-executable=$BROWSER`.
+
 ## 6. Render & bàn giao
 - `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npm run render:bds -- <ep>` → `outputs/bds/<ep>.mp4` (−14 LUFS).
 - Trích khung: `ffmpeg -ss <giây> -i outputs/bds/<ep>.mp4 -frames:v 1 frame.jpg` → xem lại từng khung (thẻ số, credit, cắt mặt).

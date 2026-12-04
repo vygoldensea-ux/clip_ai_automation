@@ -1,9 +1,9 @@
 /**
- * BdsReel — template clip dọc 1080×1920 cho kênh Vũ Trụ Bất Động Sản.
+ * BdsReel — template clip dọc 1080×1920 cho kênh Vũ Trụ Bất Động Sản (tông ĐEN · TRẮNG · VÀNG, 12/2026).
  *
- *   [Title card]  →  [Segment 1 … N]  →  [Outro]
+ *   [Ảnh bìa 0,2s — nếu có ep.cover]  →  [Mở đầu: mô hình 3D (ep.hook3d) hoặc ảnh + tiêu đề]  →  [Segment 1 … N]  →  [Outro]
  *
- * Độ dài clip tự tính = title.sec + tổng segment.sec + outroSec.
+ * Độ dài clip tự tính = cover + title.sec + tổng segment.sec + outroSec. Giọng đọc bắt đầu sau ảnh bìa.
  * Mỗi tập chỉ cần 1 file dữ liệu trong src/bds/episodes/ — KHÔNG sửa file này khi ra tập mới.
  */
 import React from 'react';
@@ -11,115 +11,60 @@ import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame}
 import type {CalculateMetadataFunction} from 'remotion';
 
 import {BRAND, COLOR, FPS, SERIES, FONT, fontCss} from './brand';
+import {AnalysisSegment, AnalysisTitle} from './analysis';
+import {CoverCard, Hook3DCard, TitleOverlay} from './intro';
 import {
-  CreditTag,
+  BandMedia,
   Captions,
+  CreditTag,
+  DarkBg,
   DateTag,
   FactCards,
   Handle,
+  Label,
   LogoBug,
   LogoLockup,
   MediaView,
   NameCard,
-  PaperBg,
-  SeriesSticker,
   Sfx,
   SourceLabel,
-  TornMedia,
-  TornSticker,
-  clipOf,
   fadeUp,
-  tornRect,
 } from './parts';
 import type {Episode, Segment} from './types';
 
 const TITLE_SEC = 3.5;
 const OUTRO_SEC = 3.5;
+/** Ảnh bìa (thumbnail) ở đầu video */
+export const COVER_SEC = 0.2;
+/** Mở đầu 3D cần tối thiểu 3s để chạy hết nhịp dựng hình */
+const HOOK3D_MIN_SEC = 3.2;
 
-// Khung footage ở chế độ 'band' — tràn ngang 1080px, cao 1000px (không còn viền ngoài)
+// Khung footage ở chế độ 'band' — tràn ngang 1080px, cao 1000px, kẻ vàng trên/dưới
 const BAND_TOP = 380;
 const BAND_H = 1000;
 
 export const episodeFrames = (ep: Episode) => {
-  const titleSec = ep.title.sec ?? TITLE_SEC;
+  const cover = ep.cover ? Math.round(COVER_SEC * FPS) : 0;
+  const titleSec = Math.max(ep.title.sec ?? TITLE_SEC, ep.hook3d ? HOOK3D_MIN_SEC : 0);
   const title = Math.round(titleSec * FPS);
   const planned = ep.segments.reduce((a, s) => a + s.sec, 0);
   // Có voiceSec → co giãn segment để title + segments = voice + 0.6s đệm
-  const k = ep.voiceSec ? Math.max(0.3, (ep.voiceSec + 0.6 - titleSec) / planned) : 1;
+  const k = ep.voiceSec && planned ? Math.max(0.3, (ep.voiceSec + 0.6 - titleSec) / planned) : 1;
   const segs = ep.segments.map((s) => Math.round(s.sec * k * FPS));
   const outro = Math.round((ep.outroSec ?? OUTRO_SEC) * FPS);
-  return {title, segs, outro, total: title + segs.reduce((a, b) => a + b, 0) + outro};
+  return {cover, title, segs, outro, total: cover + title + segs.reduce((a, b) => a + b, 0) + outro};
 };
 
-// ─── TITLE CARD ──────────────────────────────────────────────────────────────
-
-const PANEL_TOP = 1100;
-
-/** Tự co cỡ chữ tiêu đề để dòng dài nhất vừa 900px (Goldman in hoa ≈ 0.7em/ký tự) */
-const headlineSize = (lines: string[]) => {
-  const longest = Math.max(...lines.map((l) => l.length));
-  return Math.round(Math.max(42, Math.min(60, 900 / (longest * 0.7))));
-};
+// ─── MỞ ĐẦU THƯỜNG (không có hook3d) ─────────────────────────────────────────
 
 const TitleCard: React.FC<{ep: Episode}> = ({ep}) => {
-  const frame = useCurrentFrame();
-  const t = SERIES[ep.series];
   const media = ep.title.media ?? ep.segments[0].media;
-  const panelH = 1920 - PANEL_TOP;
-  const rimPts = tornRect(0, 0, 1080, panelH + 40, {amp: 12, step: 18, seed: 'panel-o', sides: {top: true}});
-  const paperPts = tornRect(0, 8, 1080, panelH + 40, {amp: 11, step: 18, seed: 'panel-i', sides: {top: true}});
   return (
-    <AbsoluteFill>
-      <PaperBg theme={t} />
-      {/* Footage nửa trên */}
-      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: PANEL_TOP + 40, overflow: 'hidden'}}>
-        <MediaView media={media} />
-      </div>
-      <CreditTag text={media.credit} style={{right: 50, top: PANEL_TOP - 90}} />
-      <div style={{position: 'absolute', left: 70, top: 150}}>
-        <SourceLabel lines={ep.source} color={COLOR.white} shadow />
-      </div>
-      <div style={{position: 'absolute', right: 60, top: 140}}>
-        <LogoBug />
-      </div>
-
-      {/* Giấy tiêu đề nửa dưới, mép trên bị xé */}
-      <div style={{position: 'absolute', left: 0, top: PANEL_TOP - 20, width: 1080, height: panelH + 40, filter: 'drop-shadow(0 -6px 12px rgba(0,0,0,0.25))'}}>
-        <div style={{position: 'absolute', inset: 0, background: t.rim, clipPath: clipOf(rimPts)}} />
-        <div style={{position: 'absolute', inset: 0, clipPath: clipOf(paperPts)}}>
-          <PaperBg theme={t} />
-        </div>
-      </div>
-      <div style={{position: 'absolute', left: 60, top: PANEL_TOP - 70}}>
-        <SeriesSticker series={ep.series} start={3} />
-      </div>
-      <Sfx name="tear" at={3} volume={0.45} />
-      <div style={{position: 'absolute', left: 80, top: PANEL_TOP + 110, ...fadeUp(frame, 8, 10, 12)}}>
-        <DateTag date={ep.date} bg={t.ink} ink={t.paper} />
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          left: 80,
-          right: 80,
-          top: PANEL_TOP + 190,
-          fontFamily: FONT,
-          fontWeight: 900,
-          fontSize: headlineSize(ep.title.headline),
-          lineHeight: 1.25,
-          whiteSpace: 'nowrap',
-          color: t.ink,
-          textTransform: 'uppercase',
-        }}
-      >
-        {ep.title.headline.map((line, i) => (
-          <div key={line} style={fadeUp(frame, 10 + i * 5, 10, 22)}>
-            {line}
-          </div>
-        ))}
-      </div>
+    <AbsoluteFill style={{background: COLOR.black}}>
+      <MediaView media={media} />
+      <TitleOverlay ep={ep} start={3} credit={media.credit} themeAccent={SERIES[ep.series].accent} />
       {ep.title.note ? (
-        <div style={{position: 'absolute', right: 90, bottom: 240, fontFamily: FONT, fontSize: 30, fontStyle: 'italic', color: t.ink, opacity: 0.8}}>
+        <div style={{position: 'absolute', right: 90, bottom: 200, fontFamily: FONT, fontSize: 30, fontStyle: 'italic', color: COLOR.grey}}>
           {ep.title.note}
         </div>
       ) : null}
@@ -129,21 +74,20 @@ const TitleCard: React.FC<{ep: Episode}> = ({ep}) => {
 
 // ─── THÂN BÀI ────────────────────────────────────────────────────────────────
 
-const SegmentView: React.FC<{seg: Segment; ep: Episode; index: number}> = ({seg, ep, index}) => {
+const SegmentView: React.FC<{seg: Segment; ep: Episode}> = ({seg, ep}) => {
   const t = SERIES[ep.series];
   const fit = seg.fit ?? 'band';
   const isBand = fit === 'band';
   const hasCaps = Boolean(seg.captions?.length);
-  // Trên giấy: chữ màu mực. Trên footage tràn màn: chữ trắng có bóng.
-  const textColor = isBand ? t.ink : COLOR.white;
+  const textColor = t.ink;
   return (
     <AbsoluteFill>
       {isBand ? (
         <>
-          <PaperBg theme={t} />
-          <TornMedia media={seg.media} top={BAND_TOP} height={BAND_H} rim={t.rim} seed={`band-${index}`} />
+          <DarkBg theme={t} />
+          <BandMedia media={seg.media} top={BAND_TOP} height={BAND_H} />
           <div style={{position: 'absolute', left: 60, top: BAND_TOP + BAND_H - 80}}>
-            <DateTag date={ep.date} bg="rgba(0,0,0,0.45)" ink={COLOR.white} />
+            <DateTag date={ep.date} bg="rgba(0,0,0,0.55)" ink={COLOR.white} />
           </div>
           <CreditTag text={seg.media.credit} style={{right: 40, top: BAND_TOP + 26}} />
         </>
@@ -181,34 +125,35 @@ const SegmentView: React.FC<{seg: Segment; ep: Episode; index: number}> = ({seg,
 
 // ─── OUTRO ───────────────────────────────────────────────────────────────────
 
-const OUTRO_STICKER_AT = 24;
+const OUTRO_LABEL_AT = 24;
 
 const Outro: React.FC<{ep: Episode}> = ({ep}) => {
   const frame = useCurrentFrame();
   const t = SERIES[ep.series];
   const logoIn = fadeUp(frame, 0, 10, 20);
+  const rule = interpolate(frame, [6, 18], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill>
-      <PaperBg theme={t} />
-      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', fontFamily: FONT, color: t.ink, textAlign: 'center'}}>
+      <DarkBg theme={t} />
+      <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', fontFamily: FONT, color: COLOR.white, textAlign: 'center'}}>
         <div style={logoIn}>
           <LogoLockup />
         </div>
-        <div style={{marginTop: 90, fontSize: 40, fontWeight: 700, lineHeight: 1.3, padding: '0 100px', ...fadeUp(frame, 10, 10)}}>
+        <div style={{width: 520 * rule, height: 4, background: COLOR.gold, marginTop: 60}} />
+        <div style={{marginTop: 50, fontSize: 40, fontWeight: 700, lineHeight: 1.3, padding: '0 100px', ...fadeUp(frame, 10, 10)}}>
           {BRAND.cta}
         </div>
-        <div style={{marginTop: 30, fontSize: 40, fontWeight: 700, ...fadeUp(frame, 16, 10)}}>{BRAND.handle}</div>
+        <div style={{marginTop: 30, fontSize: 40, fontWeight: 700, color: COLOR.gold, ...fadeUp(frame, 16, 10)}}>{BRAND.handle}</div>
         <div style={{display: 'flex', gap: 14, marginTop: 70}}>
           {(Object.keys(SERIES) as (keyof typeof SERIES)[]).map((k, i) => (
-            <TornSticker
+            <Label
               key={k}
               text={SERIES[k].tag}
-              bg={SERIES[k].stickerBg}
-              ink={SERIES[k].stickerInk}
-              fontSize={28}
-              rotate={[-3, 2, -2][i]}
-              start={OUTRO_STICKER_AT + i * 4}
-              seed={`outro-${k}`}
+              bg={SERIES[k].labelBg}
+              ink={SERIES[k].labelInk}
+              border={SERIES[k].labelBorder}
+              fontSize={26}
+              start={OUTRO_LABEL_AT + i * 4}
             />
           ))}
         </div>
@@ -219,9 +164,9 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
       <Sfx name="pop" at={10} volume={0.5} />
       <Sfx name="pop" at={16} volume={0.5} />
       {[0, 1, 2].map((i) => (
-        <Sfx key={i} name="tear" at={OUTRO_STICKER_AT + i * 4} volume={0.5} />
+        <Sfx key={i} name="pop" at={OUTRO_LABEL_AT + i * 4} volume={0.4} />
       ))}
-      <Sfx name="ding" at={OUTRO_STICKER_AT + 14} volume={0.45} />
+      <Sfx name="ding" at={OUTRO_LABEL_AT + 14} volume={0.45} />
     </AbsoluteFill>
   );
 };
@@ -230,10 +175,10 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
 
 export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
   const f = episodeFrames(ep);
-  let cursor = f.title;
+  let cursor = f.cover + f.title;
   // Nhạc nền: thấp dưới giọng đọc → nâng lên ở màn kết → tắt dần 0.6s cuối
   const music = ep.music === '' ? '' : ep.music ?? BRAND.music;
-  const voiceEnd = ep.voiceSec ? Math.round(ep.voiceSec * FPS) : f.total - f.outro;
+  const voiceEnd = ep.voiceSec ? f.cover + Math.round(ep.voiceSec * FPS) : f.total - f.outro;
   const bed = ep.voice ? BRAND.musicUnderVoice : 0.2;
   const musicVol = (fr: number) =>
     fr < voiceEnd
@@ -243,24 +188,33 @@ export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
           extrapolateRight: 'clamp',
         });
   return (
-    <AbsoluteFill style={{background: SERIES[ep.series].paper}}>
+    <AbsoluteFill style={{background: SERIES[ep.series].bg}}>
       <style>{fontCss()}</style>
-      <Sequence durationInFrames={f.title}>
-        <TitleCard ep={ep} />
+      {ep.cover ? (
+        <Sequence durationInFrames={f.cover}>
+          <CoverCard cover={ep.cover} />
+        </Sequence>
+      ) : null}
+      <Sequence from={f.cover} durationInFrames={f.title}>
+        {ep.hook3d ? <Hook3DCard ep={ep} hook={ep.hook3d} /> : ep.series === 'analysis' ? <AnalysisTitle ep={ep} /> : <TitleCard ep={ep} />}
       </Sequence>
       {ep.segments.map((seg, i) => {
         const from = cursor;
         cursor += f.segs[i];
         return (
           <Sequence key={i} from={from} durationInFrames={f.segs[i]}>
-            <SegmentView seg={seg} ep={ep} index={i} />
+            {ep.series === 'analysis' && seg.fit !== 'full' ? <AnalysisSegment seg={seg} ep={ep} index={i} /> : <SegmentView seg={seg} ep={ep} />}
           </Sequence>
         );
       })}
       <Sequence from={cursor} durationInFrames={f.outro}>
         <Outro ep={ep} />
       </Sequence>
-      {ep.voice ? <Audio src={staticFile(ep.voice)} /> : null}
+      {ep.voice ? (
+        <Sequence from={f.cover} layout="none">
+          <Audio src={staticFile(ep.voice)} />
+        </Sequence>
+      ) : null}
       {music ? <Audio src={staticFile(music)} volume={musicVol} loop /> : null}
     </AbsoluteFill>
   );

@@ -15,7 +15,8 @@
 |---|---|---|---|
 | otm-tower-white.jpg | Chân tháp One Thousand Museum, ảnh đen trắng | Rob Olivera · CC BY 2.0 | https://commons.wikimedia.org/wiki/File:One_Thousand_Museum_(50741507697).jpg |
 | otm-night.jpg | Tháp One Thousand Museum về đêm | Rob Olivera · CC BY 2.0 | https://commons.wikimedia.org/wiki/File:The_World_Famous_One_Thousand_Museum-_1_of_2.jpg |
-| otm-sky.jpg (chưa dùng) | Thân tháp nhìn từ dưới lên, trời xanh | Phillip Pessar · CC BY 2.0 | https://commons.wikimedia.org/wiki/File:One_Thousand_Museum_Tower_Downtown_Miami_-_Tower.jpg |
+| otm-night-lines.png | Bản vẽ nét vàng tách từ otm-night.jpg (scripts/bds-lineart.py) — dùng cho mở đầu mô hình 3D | Rob Olivera · CC BY 2.0 (tác phẩm phái sinh) | như otm-night.jpg |
+| otm-sky.jpg | Thân tháp nhìn từ dưới lên, trời xanh | Phillip Pessar · CC BY 2.0 | https://commons.wikimedia.org/wiki/File:One_Thousand_Museum_Tower_Downtown_Miami_-_Tower.jpg |
 | otm-street.jpg | Tháp nhìn từ phố, 03/2020 | Teoamez · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1000_Museum_2020-03_01.jpg |
 | otm-base.jpg | Phần đế "bộ xương ngoài" của tháp, 03/2020 | Teoamez · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:1000_Museum_2020-03_05.jpg |
 | nu-stadium.jpg | Sân Nu Stadium (Miami Freedom Park) của Inter Miami, 04/2026 | Cuban Boy · CC0 | https://commons.wikimedia.org/wiki/File:Nu_Stadium_2026.jpg |
