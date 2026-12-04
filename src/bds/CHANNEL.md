@@ -3,6 +3,7 @@
 > Template: `src/bds/BdsReel.tsx` · Dữ liệu mỗi tập: `src/bds/episodes/epXXX.ts`
 > Rule của kênh crypto trong `CLAUDE.md` gốc KHÔNG áp dụng cho kênh này.
 > Cách viết hook / dẫn chuyện / nhấn nhá giọng: **`src/bds/STYLE-DAN-CHUYEN.md`**.
+> Quy trình đầy đủ cho Claude (skill): **`.claude/skills/bds-tap-moi/SKILL.md`** · Prompt mẫu cho Claude khác: **`src/bds/PROMPT-TAP-MOI.md`** · Tìm/tải ảnh Wikimedia: `scripts/fetch-commons.py`.
 
 ---
 

@@ -1,0 +1,29 @@
+# Prompt mẫu — dán vào một Claude khác để làm tập mới
+
+Claude Code (cloud hoặc máy) mở repo `vygoldensea-ux/clip_ai_automation` sẽ tự có skill **`bds-tap-moi`**
+(`.claude/skills/bds-tap-moi/SKILL.md`). Chỉ cần dán prompt dưới, sửa phần trong `<…>`:
+
+```
+Làm tập <ep004> (<Taylor Swift>) kênh Vũ Trụ BĐS, mạch "<Nhà của sao>" (series: <celeb>).
+Làm trên nhánh <claude/inspiring-knuth-ecukz1>. Dùng skill bds-tap-moi.
+
+Đọc trước: CLAUDE.md, src/bds/CHANNEL.md, src/bds/STYLE-DAN-CHUYEN.md, .claude/skills/bds-tap-moi/SKILL.md.
+Xem ep003 (Beckham) trong src/bds/episodes/s1-nha-cua-sao.ts + public/bds/ep003/CREDITS.md làm mẫu.
+
+1. Viết script theo công thức kể chuyện, khoảng 300 từ (~70s).
+2. Kiểm chứng mọi con số → refs + public/bds/<ep004>/CREDITS.md (bảng nháp → đúng/sai → đã sửa).
+3. Ảnh mình gửi kèm lưu vào public/bds/<ep004>/; thiếu thì tự tìm Wikimedia Commons (scripts/fetch-commons.py).
+   Ảnh mờ/nhỏ thì báo; ảnh không phải chính căn nhà ghi "Ảnh minh hoạ".
+4. Thêm từ nước ngoài vào PRONOUNCE (scripts/vieneu-voice.py), cho mình duyệt trước khi tạo giọng.
+   Giọng: npm run voice:vieneu -- --episode <ep004> --speed 1.1
+5. Điền voice, voiceSec, canh sec theo mốc câu.
+6. Render: BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npm run render:bds -- <ep004>
+   Gửi mình video + 4 khung hình mẫu, commit và push.
+
+Dàn ý nháp (CẦN KIỂM CHỨNG): <…>
+```
+
+## Dùng ở claude.ai (chat / Project, không có repo)
+Không chạy được Remotion/VieNeu — chỉ dùng để **viết & kiểm chứng kịch bản**. Tải 3 file sau lên Project knowledge:
+`src/bds/CHANNEL.md`, `src/bds/STYLE-DAN-CHUYEN.md`, `.claude/skills/bds-tap-moi/SKILL.md` (+ ep003 làm mẫu),
+rồi mang kịch bản về Claude Code để tạo giọng & render.
