@@ -54,7 +54,7 @@ export const CoverCard: React.FC<{cover: Cover}> = ({cover}) => {
             {cover.big}
           </div>
           {cover.over?.length ? (
-            <div style={{position: 'absolute', right: -20, top: bigSize * 0.62, textAlign: 'right', fontFamily: FONT, color: COLOR.white, textShadow: TEXT_SHADOW}}>
+            <div style={{position: 'absolute', right: 0, top: bigSize * 1.0, textAlign: 'right', fontFamily: FONT, color: COLOR.white, textShadow: TEXT_SHADOW}}>
               <div style={{fontSize: Math.round(bigSize * 0.3), fontWeight: 700, lineHeight: 1}}>{cover.over[0]}</div>
               {cover.over[1] ? <div style={{fontSize: Math.round(bigSize * 0.14), fontWeight: 700, lineHeight: 1.15}}>{cover.over[1]}</div> : null}
             </div>
@@ -179,17 +179,17 @@ export const Hook3DCard: React.FC<{ep: Episode; hook: Hook3D}> = ({ep, hook}) =>
   const photo = interpolate(frame, T.photo, [100, 0], {...clamp, easing: Easing.inOut(Easing.cubic)}); // % che từ trên xuống
   const gridOp = interpolate(frame, [0, 10, T.photo[0], T.photo[1]], [0, 0.6, 0.6, 0], clamp);
   const scanY = (photo / 100) * 1920;
-  const showScan = frame >= T.photo[0] && frame <= T.photo[1] + 2;
+  const showScan = frame >= T.photo[0] && photo > 0.5;
 
   const mediaStyle = {zoom: false} as const;
   const linesSrc = hook.lines;
   return (
-    <AbsoluteFill style={{background: COLOR.black, perspective: 1500, overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: COLOR.black, overflow: 'hidden'}}>
+      {/* 1 lớp phẳng nghiêng bằng perspective() — KHÔNG preserve-3d / drop-shadow phủ màn: render nhiều luồng bị lỗi lặp khung */}
       <AbsoluteFill
         style={{
-          transform: `rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${scale})`,
+          transform: `perspective(1500px) rotateX(${rotX}deg) rotateZ(${rotZ}deg) scale(${scale})`,
           transformOrigin: '50% 60%',
-          transformStyle: 'preserve-3d',
         }}
       >
         {/* 1. Ảnh tối kiểu bản vẽ */}
@@ -201,10 +201,8 @@ export const Hook3DCard: React.FC<{ep: Episode; hook: Hook3D}> = ({ep, hook}) =>
         {linesSrc ? (
           <AbsoluteFill
             style={{
-              opacity: linesOut,
-              WebkitMaskImage: `linear-gradient(to top, #000 ${linesIn}%, transparent ${Math.min(100, linesIn + 6)}%)`,
-              maskImage: `linear-gradient(to top, #000 ${linesIn}%, transparent ${Math.min(100, linesIn + 6)}%)`,
-              filter: `drop-shadow(0 0 6px ${COLOR.gold}) brightness(${1.1 + 0.15 * Math.sin(frame / 2)})`,
+              opacity: linesOut * (0.88 + 0.12 * Math.sin(frame / 2)),
+              clipPath: `inset(${100 - linesIn}% 0 0 0)`,
             }}
           >
             <Img

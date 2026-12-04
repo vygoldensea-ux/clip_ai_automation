@@ -3,7 +3,7 @@
 bds-lineart.py — tạo "bản vẽ nét vàng" (nền trong suốt) từ ảnh công trình, dùng cho mở đầu mô hình 3D (ep.hook3d.lines).
 
   python3 scripts/bds-lineart.py public/bds/ep003/otm-night.jpg public/bds/ep003/otm-night-lines.png
-  # tuỳ chọn: --keep 0.12 (tỉ lệ điểm ảnh giữ làm nét, mặc định 12%) · --blur 1.4 (làm mềm trước khi tách nét)
+  # tuỳ chọn: --keep 0.12 (tỉ lệ điểm ảnh giữ làm nét, mặc định 12%) · --blur 1.4 (làm mềm trước khi tách nét) · --glow 5 (quầng sáng)
 
 Ảnh ra cùng kích thước với ảnh vào → template đặt chồng khít lên ảnh thật (cùng focus / zoom).
 """
@@ -28,6 +28,7 @@ def main() -> None:
     ap.add_argument('out')
     ap.add_argument('--keep', type=float, default=0.12, help='tỉ lệ điểm ảnh giữ làm nét (0.05–0.25)')
     ap.add_argument('--blur', type=float, default=1.4)
+    ap.add_argument('--glow', type=float, default=5, help='bán kính quầng sáng vàng (0 = tắt)')
     a = ap.parse_args()
 
     im = Image.open(a.src).convert('L').filter(ImageFilter.GaussianBlur(a.blur))
@@ -39,6 +40,11 @@ def main() -> None:
     hi = np.quantile(e, 1 - a.keep * 0.25)
     alpha = np.clip((e - lo) / max(hi - lo, 1e-6), 0, 1)
     alpha_im = Image.fromarray((alpha * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(3))
+    # quầng sáng vàng nướng sẵn vào ảnh (không dùng CSS drop-shadow: render nhiều luồng dễ lỗi khung)
+    if a.glow > 0:
+        core = np.asarray(alpha_im, dtype=np.float32) / 255.0
+        halo = np.asarray(alpha_im.filter(ImageFilter.GaussianBlur(a.glow)), dtype=np.float32) / 255.0
+        alpha_im = Image.fromarray((np.clip(np.maximum(core, halo * 1.8), 0, 1) * 255).astype(np.uint8))
     rgba = Image.new('RGBA', im.size, GOLD + (0,))
     rgba.putalpha(alpha_im)
     rgba.save(a.out, optimize=True)

@@ -54,6 +54,7 @@ Hook có hành trình/nghịch lý + con số → bối cảnh (mua khi nào, ba
   rồi `npx remotion still … --frame=<cover+84>` để kiểm tra đường bao nằm đúng chỗ. `title.sec` ≥ 3,2s.
 - **Phân tích** → mỗi segment có `kinetic` (`# ` dòng to, `==từ==` highlight) + ảnh minh hoạ (thành sticker halftone) + `facts` nếu cần.
   Mẫu: `Bds-demo-analysis-kinetic` trong `src/bds/episodes/demo.ts`. Chuyên gia nói → `fit: 'full'` như cũ.
+- **Đừng** thêm CSS `drop-shadow`/`mask-image` phủ cả màn trong lớp 3D, cũng đừng dùng `preserve-3d`: ảnh tĩnh vẫn đúng nhưng khi render nhiều luồng, khung bị lặp thành nhiều ô. Quầng sáng đã có sẵn trong PNG (`--glow`). Sau khi render phải trích khung 1–3s ra xem.
 - Kiểm tra nhanh từng khung: `npx remotion still src/index.ts Bds-<ep> out.jpg --frame=N --scale=0.5 --browser-executable=$BROWSER`.
 
 ## 6. Render & bàn giao
