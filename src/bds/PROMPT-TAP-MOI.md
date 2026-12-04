@@ -8,6 +8,14 @@ Trong Claude Code mở repo này, gõ:
 Claude chạy trọn bộ edit như ep003 (kịch bản → kiểm chứng → ảnh → ảnh bìa xoá nền → mở đầu 3D → phát âm ⏸ → giọng →
 safe zone → render → kiểm tra → bàn giao ⏸). Gửi ảnh **dạng file đính kèm** (ảnh dán vào chat không xoá nền được).
 
+## Phân tích nhà ở: lệnh `/phantichnhao`
+```
+/phantichnhao pt002 Vinhomes Green Paradise Cần Giờ — <link báo / ghi chú, có thể bỏ trống>
+```
+Claude chạy trọn bộ edit như pt001 (nghiên cứu + kiểm chứng → kịch bản đặc điểm · tiện ích · môi trường sống → ảnh
+→ mở đầu zoom bản đồ vector → căn nhà 3D → phát âm ⏸ → giọng → safe zone → render → kiểm tra → bàn giao ⏸).
+Nên gửi kèm (file đính kèm): ảnh toàn cảnh dự án, ảnh căn nhà mẫu, ảnh tiện ích thật, đồ hoạ hạ tầng.
+
 ## Cách dài (mạch khác hoặc Claude không có skill)
 
 Claude Code (cloud hoặc máy) mở repo `vygoldensea-ux/clip_ai_automation` sẽ tự có skill **`bds-tap-moi`**

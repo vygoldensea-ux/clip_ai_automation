@@ -1,6 +1,6 @@
 /**
  * Mạch PHÂN TÍCH NHÀ Ở — dạng kinetic nền sáng (chữ gõ, highlight vàng, ảnh sticker halftone, nét vẽ tay).
- * Mã tập: pt001, pt002… → composition Bds-pt001. Làm tập mới: lệnh /phantich.
+ * Mã tập: pt001, pt002… → composition Bds-pt001. Làm tập mới: lệnh /phantichnhao.
  *
  * Giọng: trung lập, dễ hiểu, KHÔNG khuyên mua/bán; luôn có câu "thông tin tham khảo, không phải lời khuyên đầu tư".
  * Giá từ môi giới → nói rõ "theo các sàn môi giới"; số từ chủ đầu tư → "theo chủ đầu tư".
