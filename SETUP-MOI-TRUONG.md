@@ -25,6 +25,15 @@ Mạng cần mở (môi trường cloud giới hạn mạng): `huggingface.co` +
 (model rembg), `media.githubusercontent.com` + `raw.githubusercontent.com` (dữ liệu bản đồ, chỉ khi dựng lại bản đồ),
 `commons.wikimedia.org` + `upload.wikimedia.org` (ảnh Commons).
 
+### Kiểm tra sau khi cài (đã chạy đạt trên cloud 04/12/2026)
+```bash
+export BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome          # chỉ trên cloud
+npx remotion compositions src/index.ts --browser-executable=$BROWSER | grep Bds   # thấy Bds-ep001…ep007, Bds-pt001, demo
+npm run voice:vieneu -- --text "Xin chào, đây là kênh Vũ Trụ Bất Động Sản." --out /tmp/thu-giong.wav --speed 1.1
+npm run render:bds -- demo-celeb                                              # ~1 phút → outputs/bds/demo-celeb.mp4, ≈ -14 LUFS
+```
+Script in `Python OK · onnxruntime 1.22.1` là thư viện đúng bản. Với `--models`, nếu tải lỗi script in luôn 5 dòng lỗi cuối (thường do mạng chặn host).
+
 ## 3. Câu đầu tiên gõ cho Claude ở môi trường mới
 ```
 Đọc CLAUDE.md (phần Vũ Trụ BĐS), src/bds/CHANNEL.md và SETUP-MOI-TRUONG.md. Chạy bash scripts/setup-bds.sh.
