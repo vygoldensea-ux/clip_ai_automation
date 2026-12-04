@@ -9,7 +9,7 @@ argument-hint: <ptXXX> <Tên dự án, khu vực> [link báo / ghi chú]
 Đầu vào: `$ARGUMENTS` (vd `pt002 Vinhomes Green Paradise Cần Giờ`, `pt003 Eco Retreat Long An`).
 Thiếu mã → tập kế tiếp sau tập cuối trong `src/bds/episodes/s2-phan-tich.ts`.
 
-**Mẫu chuẩn = pt001 (Blanca City Vũng Tàu, bản 2)** trong `src/bds/episodes/s2-phan-tich.ts` + `public/bds/pt001/` (CREDITS.md = mẫu bảng kiểm chứng).
+**Mẫu chuẩn = pt001 (Blanca City Vũng Tàu, bản 3 — nhịp chậm, ít sound effect, có clip màu từ video ref)** trong `src/bds/episodes/s2-phan-tich.ts` + `public/bds/pt001/` (CREDITS.md = mẫu bảng kiểm chứng).
 Đọc lướt: phần đầu `CLAUDE.md`, `src/bds/CHANNEL.md` (Kinetic · Zoom bản đồ · Safe zone), `src/bds/STYLE-DAN-CHUYEN.md`.
 Rule "Xóm Làm Crypto" **không áp dụng**. Không dựng layout / component mới — chỉ thêm 1 object vào `s2-phan-tich.ts` và vào `SEASON_PT`.
 
@@ -70,13 +70,17 @@ hookMap: {
   `python3 scripts/bds-vnmap.py --detail "Đà Nẵng,Quảng Nam"` (tên tỉnh CŨ như geoBoundaries ADM1; sai tên → script in danh sách).
 - `site.size` = kích thước thật ảnh; `site.at` = % ảnh nơi có căn nhà. Ảnh toàn cảnh nên ngang, ≥ 1600px.
 - Nét vàng: `python3 scripts/bds-lineart.py public/bds/<pt>/<anh>.jpg public/bds/<pt>/<anh>-lines.png --glow 5`.
-- `title.sec` ≥ 6,4s = hết câu hook + ~0,65–0,85s để đọc tiêu đề; đoạn 1 rút đi phần chênh.
+- `title.sec` ≥ 7,6s (zoom bản đồ chậm, bản 3) = hết câu hook + ~0,65–0,85s để đọc tiêu đề; đoạn 1 rút đi phần chênh.
 - Soát khung: `npx remotion still src/index.ts Bds-<pt> o.jpg --frame=<7|30|44|56|78|120> --scale=0.5 --browser-executable=$BROWSER`
   (chạy lần lượt, không chạy 8 cái song song — dễ treo).
 
+### Nhịp + âm thanh (bản 3, kênh duyệt 12/2026)
+- Tập Phân tích đặt `sfx: 'light'` → chỉ còn 4 tiếng: bay vào bản đồ · nhà dựng xong · logo màn kết · chuông chốt (không whoosh mỗi đoạn, không pop thẻ số).
+- Nhịp thong thả: giọng `--speed 1.0` (KHÔNG 1.1 như Nhà của sao), chữ gõ 1,2 ký tự/khung, sticker bay vào êm, zoom bản đồ ~3,9s. Đã nằm sẵn trong template — không chỉnh thêm.
+
 ### Thân bài kinetic (12 đoạn ≈ 12 ý của kịch bản)
 - Mỗi segment 1 ý, `kinetic` 2–3 dòng: `\n` xuống dòng · `# ` dòng TO (≤ 20 ký tự) · `==chữ==` highlight vàng. Dòng nhỏ ≤ 28 ký tự.
-- Ảnh → sticker đen trắng halftone tự động. `doodle`: `arrow` / `circle` / `underline` (xoay vòng, đừng lặp 2 đoạn liền).
+- Ảnh → sticker đen trắng halftone tự động. **Clip (`kind: 'video'`) giữ MÀU** trong khung sticker — dùng cho cảnh quay / phim phối cảnh từ video ref (xem Bước 4). `doodle`: `arrow` / `circle` / `underline` (xoay vòng, đừng lặp 2 đoạn liền).
 - Đoạn "Nhưng…" và đoạn "tham khảo" để `media: {kind: 'image', src: '', hint: ''}` → chữ đứng giữa màn.
 - `facts` tối đa 1 thẻ/đoạn, nhãn ≤ 12 ký tự, giá trị ≤ 26 ký tự, viết "KHOẢNG", không `~`.
 - Gợi ý ảnh theo đoạn: toàn cảnh (dự án) · nhà mẫu (đặc điểm) · tháp (kiểu nhà) · ảnh tiện ích thật · phối cảnh (quy hoạch)
@@ -89,6 +93,20 @@ hookMap: {
 - Phối cảnh / ảnh kênh gửi không rõ gốc → "Ảnh: tổng hợp"; phối cảnh ghi thêm "(không phải ảnh thật)" ở 1 đoạn.
 - Đồ hoạ báo (bản đồ tuyến…) → credit "Đồ hoạ: <tên báo>". Ảnh có watermark sàn môi giới → không dùng.
 
+### Clip từ video ref (kênh gửi video giới thiệu / flycam)
+- Tìm điểm cắt cảnh: `ffmpeg -i ref.mp4 -vf "select='gt(scene,0.25)',showinfo" -f null - 2>&1 | grep -oE 'pts_time:[0-9.]+'`; xem nhanh bằng ảnh ghép `fps=2,scale=480:-1,tile=4x3`.
+- Chọn cảnh khớp ý từng đoạn (mẫu pt001: tháp nhìn từ biển → đoạn dự án · quảng trường trắng → "thành phố trắng" · hồ tạo sóng → công viên nước · TTTM → "theo quy hoạch" · flycam thành phố → môi trường sống). Cảnh không có trong kịch bản (vd cảng) → bỏ.
+- **Kiểm tra khung lặp trước** (phim phối cảnh hay là 24fps đóng vào file 30fps → cứ 5 khung có 1 khung lặp → làm chậm sẽ KHỰNG):
+  `ffmpeg -ss 5 -t 1 -i ref.mp4 -vf "tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - | grep -o 'YAVG=[0-9.]*'`
+  → cứ cách 4 số lại có số ≈ 0 = 24fps đóng 30fps → thêm `decimate=cycle=5,setpts=N/(24*TB)` để lấy lại đúng 24 khung thật.
+- Cắt lùi vào trong 2 khung so với điểm cắt; bỏ tiếng; 1280×720. **Sau khi có giọng + `sec`**, làm chậm từ khung thật, nội suy ra 30fps (khớp video, không lặp khung):
+  `ffmpeg -ss <đầu> -to <cuối> -i ref.mp4 -an -vf "decimate=cycle=5,setpts=N/(24*TB),scale=1280:720" -r 24 cut24.mp4`
+  `ffmpeg -i cut24.mp4 -an -vf "setpts=<(sec_đoạn+0,5)/độ_dài_cut24>*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none" -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p public/bds/<pt>/ref-<tên>.mp4`
+  Soát lại bằng lệnh tblend ở trên: không còn số ≈ 0 (pt001: trước 22–47 khung đứng/clip → sau 0).
+  (cảnh ngắn hơn ~1/3 đoạn thì chậm quá → dùng cho đoạn ngắn hoặc bỏ).
+- `media: {kind: 'video', src: 'bds/<pt>/ref-<tên>.mp4', credit: 'Phim phối cảnh … (không phải ảnh thật) · Video: tổng hợp'}`; ghi bảng clip vào CREDITS.md.
+- Công trình ĐÃ vận hành mà chỉ có phim phối cảnh → vẫn ghi "phối cảnh" trong credit.
+
 ## Bước 5 · Phát âm ⏸ ĐIỂM DỪNG 1
 - Tên nước ngoài → `PRONOUNCE` trong `scripts/vieneu-voice.py` (cụm dài đặt trước từ đơn).
   Đã có: Blanca City, Sun Group, Sun World, Beacon, Casa, studio…
@@ -96,7 +114,7 @@ hookMap: {
 - **Gửi kênh: kịch bản + bảng phát âm mới + video mở đầu + danh sách ảnh nên gửi thêm** (ảnh tiện ích thật, đồ hoạ hạ tầng, phối cảnh). Dừng chờ duyệt.
 
 ## Bước 6 · Giọng + canh thời gian
-- `npm run voice:vieneu -- --episode <pt> --speed 1.1` → điền `voice: 'bds/<pt>/voice.wav'`, `voiceSec`.
+- `npm run voice:vieneu -- --episode <pt> --speed 1.0` (Phân tích đọc tốc độ gốc — nhịp chậm, bản 3) → điền `voice: 'bds/<pt>/voice.wav'`, `voiceSec`.
 - Script in "Mốc kết thúc câu (giây)" — 1 mốc mỗi câu (. ? !). Mỗi segment = khoảng giữa 2 mốc của nhóm câu thuộc ý đó;
   ghi dãy mốc (chia nhóm bằng `|`) vào comment trên `segments`. Tổng `title.sec` + các `sec` ≈ `voiceSec`.
 - Chữ gõ ~1,7 ký tự/khung → đoạn < 3s phải ngắn chữ.
@@ -122,5 +140,6 @@ python3 scripts/bds-check.py <pt> --title-sec <title.sec>
 - [ ] Có cú lật "nhiều tiện ích còn trên bản vẽ" + câu "thông tin tham khảo, không phải lời khuyên đầu tư" (voice + màn chữ)
 - [ ] `hookMap` ghim đúng toạ độ dự án; bản đồ có Hoàng Sa, Trường Sa
 - [ ] Mọi ảnh có `credit`; ảnh minh hoạ / phối cảnh ghi rõ; nguồn dữ liệu bản đồ có trong CREDITS
-- [ ] Phát âm đã duyệt; giọng `--speed 1.1`; `voiceSec` khớp file
+- [ ] Phát âm đã duyệt; giọng `--speed 1.0`; `voiceSec` khớp file; `sfx: 'light'`
+- [ ] Clip ref đủ dài cho đoạn (không đứng hình cuối đoạn), credit "phối cảnh" đúng
 - [ ] Safe zone sạch; chữ gõ xong ở mọi đoạn

@@ -54,7 +54,7 @@ export const parseKinetic = (src: string): KLine[] =>
     return {big, pieces, len: pieces.reduce((a, p) => a + p.text.length, 0)};
   });
 
-const CPS = 1.7; // ký tự / frame khi gõ
+const CPS = 1.2; // ký tự / frame khi gõ (12/2026: chậm lại từ 1.7 theo kênh — nhịp thong thả hơn)
 
 /** Khối chữ kinetic — trả về cả frame kết thúc để canh các phần khác */
 export const KineticText: React.FC<{src: string; left: number; top: number; width: number; start?: number; bigSize?: number}> = ({
@@ -173,10 +173,13 @@ export const StickerMedia: React.FC<{media: Media; left: number; top: number; wi
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const p = spring({frame: frame - start, fps, config: {damping: 16, stiffness: 120}});
-  const blur = interpolate(frame, [start, start + 8], [14, 0], clamp);
-  const float = Math.sin((frame - start) / 22) * 6;
-  const draw = interpolate(frame, [start + 12, start + 26], [0, 1], {...clamp, easing: Easing.out(Easing.quad)});
+  // bay vào êm, không nảy (12/2026: nhịp chậm hơn)
+  const p = spring({frame: frame - start, fps, config: {damping: 22, stiffness: 60}});
+  const blur = interpolate(frame, [start, start + 12], [10, 0], clamp);
+  const float = Math.sin((frame - start) / 30) * 5;
+  const draw = interpolate(frame, [start + 18, start + 40], [0, 1], {...clamp, easing: Easing.out(Easing.quad)});
+  // clip video (cảnh quay / phim phối cảnh) giữ MÀU; ảnh tĩnh → đen trắng halftone
+  const color = media.kind === 'video';
   return (
     <div
       style={{
@@ -185,15 +188,15 @@ export const StickerMedia: React.FC<{media: Media; left: number; top: number; wi
         top,
         width,
         height,
-        transform: `translate(${(1 - p) * 420}px, ${float}px) rotate(${tilt + (1 - p) * 8}deg) scale(${0.85 + 0.15 * p})`,
-        opacity: interpolate(frame, [start, start + 4], [0, 1], clamp),
+        transform: `translate(${(1 - p) * 260}px, ${float}px) rotate(${tilt + (1 - p) * 5}deg) scale(${0.9 + 0.1 * p})`,
+        opacity: interpolate(frame, [start, start + 8], [0, 1], clamp),
         filter: `blur(${blur}px) drop-shadow(-4px 0 0 rgba(0,200,255,0.45)) drop-shadow(4px 0 0 rgba(255,225,0,0.6)) drop-shadow(0 18px 26px rgba(0,0,0,0.28))`,
       }}
     >
       <div style={{position: 'absolute', inset: 0, background: '#FFFFFF', padding: 14}}>
         <div style={{position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#ddd'}}>
-          <MediaView media={media} zoom={false} style={{filter: 'grayscale(1) contrast(1.35) brightness(1.05)'}} />
-          {media.src ? <Halftone id={`ht-${id}`} /> : null}
+          <MediaView media={media} zoom={false} style={color ? undefined : {filter: 'grayscale(1) contrast(1.35) brightness(1.05)'}} />
+          {media.src && !color ? <Halftone id={`ht-${id}`} /> : null}
         </div>
       </div>
       {doodle !== 'none' && media.src ? <Doodle kind={doodle} w={width} h={height} draw={draw} /> : null}
