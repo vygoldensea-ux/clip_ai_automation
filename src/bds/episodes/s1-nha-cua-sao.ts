@@ -20,11 +20,33 @@ export const ep001: Episode = {
   id: 'ep001',
   series: 'celeb',
   date: '01/12/2026',
-  source: ['Nguồn: idealista, báo chí Bồ Đào Nha', 'Hình ảnh tổng hợp'],
+  source: ['Nguồn: idealista, báo chí', 'Bồ Đào Nha · Ảnh tổng hợp'],
   title: {
     headline: ['Xây xong biệt thự', '35 triệu euro,', 'Ronaldo lại muốn bán?'],
-    sec: 4.0, // = hết câu hook đầu tiên
+    sec: 6.59, // = hết 2 câu hook (giọng 1,3×) — mở đầu 3D cần ≥ 3,2s, tiêu đề hiện từ ~3,1s
     media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 45%'},
+  },
+  // Ảnh bìa 0,2s (thumbnail) — bộ edit ep003: số to vàng + ngôi sao xoá nền + tên to
+  cover: {
+    media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', focus: '50% 50%'},
+    big: '1.000',
+    over: ['TỶ', 'ĐỒNG'],
+    kicker: 'Biệt thự khoảng 35 triệu euro',
+    name: 'Cristiano Ronaldo',
+    place: 'Cascais, Bồ Đào Nha',
+    cutout: 'bds/ep001/ronaldo-cutout.png',
+    cutoutH: 780,
+  },
+  // Mở đầu mô hình 3D: ảnh phối cảnh ngang → ảnh dọc (scripts/bds-vertical.py) → nét vàng (bds-lineart.py --keep 0.08)
+  hook3d: {
+    media: {kind: 'image', src: 'bds/ep001/villa-render-vertical.jpg', credit: 'Phối cảnh thiết kế biệt thự · Nguồn: tổng hợp'},
+    lines: 'bds/ep001/villa-render-vertical-lines.png',
+    outline: [[10, 49], [97, 45], [98, 57], [14, 61]],
+    labels: [
+      {text: 'CASCAIS', at: [30, 26]},
+      {text: 'GARA KHOẢNG 30 XE', at: [52, 68]},
+      {text: 'CÁCH BIỂN KHOẢNG 200 M', at: [55, 75]},
+    ],
   },
   // Kịch bản kể chuyện (công thức Rick's Clips): nghịch lý mở đầu → bối cảnh → đội vốn → cú lật → chốt bỏ ngỏ.
   // [chậm]/[nhanh]/[thường] và // là dấu nhấn nhá cho scripts/vieneu-voice.py (không đọc thành tiếng).
@@ -48,42 +70,42 @@ export const ep001: Episode = {
   ],
   // Ảnh căn biệt thự: flycam (villa-aerial) + 2 ảnh phối cảnh thiết kế (render) — nguồn tổng hợp.
   // Ảnh Ronaldo: Wikimedia Commons (bắt buộc ghi tác giả). Chi tiết: public/bds/ep001/CREDITS.md
-  // sec = thời lượng từng đoạn, canh theo mốc kết thúc câu của voice; voiceSec tự co giãn khi đổi giọng
+  // sec = khoảng giữa 2 mốc kết thúc câu của voice (VieNeu --speed 1.3, 40.5s):
+  // 3.12 6.59 | 11.24 | 12.52 13.26 14.13 14.92 | 17.48 | 18.7 21.97 | 24.43 27.21 | 29.97 31.45 | 34.85 | 36.58 38.12 40.58
   segments: [
-    {media: {kind: 'image', src: 'bds/ep001/villa-render-couple.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '0% 50%'}, sec: 4.5},
     {
       media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '50% 60%', zoom: 1.25},
-      sec: 6.0,
+      sec: 4.65,
       facts: [{label: 'VỊ TRÍ', value: 'CASCAIS · BỒ ĐÀO NHA'}, {label: 'CÁCH BIỂN', value: 'KHOẢNG 200 M'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep001/villa-render-couple.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '85% 60%'},
-      sec: 5.1,
+      sec: 3.68,
       facts: [{label: 'GARA', value: 'KHOẢNG 30 XE'}, {label: 'TIỆN ÍCH', value: '2 HỒ BƠI · RẠP PHIM'}],
     },
-    {media: {kind: 'image', src: 'bds/ep001/ronaldo-3.jpg', credit: 'Cristiano Ronaldo · Mehrdad Esfahani / SNN', focus: '80% 35%'}, sec: 3.2},
+    {media: {kind: 'image', src: 'bds/ep001/ronaldo-portrait-2.jpg', credit: 'Cristiano Ronaldo, 2023 · Mehdi Marizad / CC BY 4.0', focus: '50% 30%'}, sec: 2.56},
     {
       media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '35% 50%'},
-      sec: 5.6,
+      sec: 4.49,
       facts: [{label: 'CHI PHÍ', value: 'KHOẢNG 35 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 1.000 TỶ ĐỒNG'}],
     },
     // "nhìn vào từ xung quanh" → soi vào toà nhà hàng xóm góc trên phải ảnh flycam
-    {media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '100% 0%', zoom: 1.9}, sec: 6.7},
+    {media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '100% 0%', zoom: 1.9}, sec: 5.24},
     {
       // "mua lại các khu đất bên cạnh" → soi vào khu đất / bãi xe phía sau
       media: {kind: 'image', src: 'bds/ep001/villa-aerial.jpg', credit: 'Biệt thự của Ronaldo ở Cascais · Ảnh: tổng hợp', focus: '30% 0%', zoom: 1.6},
-      sec: 5.4,
+      sec: 4.24,
       facts: [{label: 'NGUỒN', value: 'IDEALISTA · 01/2026'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep001/villa-render-front.jpg', credit: 'Ảnh phối cảnh thiết kế · Nguồn: tổng hợp', focus: '85% 50%'},
-      sec: 4.6,
+      sec: 3.4,
       facts: [{label: 'TÌNH TRẠNG', value: 'ĐƯỢC CHO LÀ RAO BÁN'}],
     },
-    {media: {kind: 'image', src: 'bds/ep001/ronaldo-3.jpg', credit: 'Cristiano Ronaldo · Mehrdad Esfahani / SNN', focus: '60% 35%'}, sec: 7.8},
+    {media: {kind: 'image', src: 'bds/ep001/ronaldo-portrait.jpg', credit: 'Cristiano Ronaldo, 2023 · Mehrdad Esfahani / SNN (Commons)', focus: '50% 25%'}, sec: 5.73},
   ],
-  voice: 'bds/ep001/voice.wav', // VieNeu-TTS clone giọng dẫn tin — python3 scripts/vieneu-voice.py --episode ep001
-  voiceSec: 52.3,
+  voice: 'bds/ep001/voice.wav', // VieNeu giọng bds-news-voice — npm run voice:vieneu -- --episode ep001 --speed 1.3 (kênh chọn nhịp nhanh hơn)
+  voiceSec: 40.5,
 };
 
 // ─── TẬP 2 · MESSI ──────────────────────────────────────────────────────────
@@ -92,11 +114,32 @@ export const ep002: Episode = {
   id: 'ep002',
   series: 'celeb',
   date: '03/12/2026',
-  source: ['Nguồn: Ara, Periódico de Ibiza, AFP, CBS', 'Hình ảnh tổng hợp'],
+  source: ['Nguồn: Ara, Periódico de Ibiza,', 'AFP, CBS · Ảnh tổng hợp'],
   title: {
     headline: ['Messi chi hơn 300 tỷ', 'mua biệt thự Ibiza', 'rồi gặp rắc rối gì?'],
-    sec: 2.91, // = hết câu "Một chức vô địch World Cup"
+    sec: 6.0, // = hết 3 câu hook (giọng 1,3×) — mở đầu 3D cần ≥ 3,2s, tiêu đề hiện từ ~3,1s
     media: {kind: 'image', src: 'bds/ep002/messi-inter-miami.jpg', credit: 'Lionel Messi · Ảnh: tổng hợp', focus: '55% 30%'},
+  },
+  // Ảnh bìa 0,2s (thumbnail) — bộ edit ep003: số to vàng + ngôi sao xoá nền + tên to
+  cover: {
+    media: {kind: 'image', src: 'bds/ep002/ibiza-messi-villa-aerial.jpg', focus: '40% 35%'},
+    big: '300',
+    over: ['TỶ', 'ĐỒNG'],
+    kicker: 'Biệt thự Cala Tarida · Ibiza',
+    name: 'Lionel Messi',
+    place: 'Ibiza, Tây Ban Nha',
+    cutout: 'bds/ep002/messi-cutout.png',
+    cutoutH: 780,
+  },
+  // Mở đầu mô hình 3D: flycam biệt thự → ảnh dọc (scripts/bds-vertical.py) → nét vàng (bds-lineart.py --keep 0.08)
+  hook3d: {
+    media: {kind: 'image', src: 'bds/ep002/ibiza-villa-vertical.jpg', credit: 'Biệt thự của Messi ở Ibiza (theo báo chí) · Ảnh: tổng hợp'},
+    lines: 'bds/ep002/ibiza-villa-vertical-lines.png',
+    outline: [[4, 25], [96, 29], [97, 57], [1, 52]],
+    labels: [
+      {text: 'NHÀ CHÍNH KHOẢNG 568 M²', at: [40, 19]},
+      {text: 'HỒ BƠI KHOẢNG 92 M²', at: [66, 63]},
+    ],
   },
   // Công thức kể chuyện: hook nghịch lý có số → mức cược → bối cảnh → cú lật "Nhưng" (~45%) → leo thang → câu chốt → liệt kê nhanh → câu hỏi + tập sau.
   script:
@@ -135,59 +178,55 @@ export const ep002: Episode = {
     'https://ballondor.com/winners',
     'https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final',
   ],
-  // sec = mốc kết thúc câu của voice (đã tăng tốc 1,10× bằng atempo): 2.91 7.18 13.9 19.36 23.54 25.75 33.85 41.96 45.84 52.72 56.38 59.66 66.94 (+0.6 đệm)
+  // sec = khoảng giữa 2 mốc kết thúc câu của voice (VieNeu --speed 1.3, 56.0s):
+  // 0.84 2.37 5.97 | 12.02 | 16.8 (chia đôi) | 18.12 20.05 | 21.99 | 28.49 | 32.55 35.28 | 36.75 38.58 | 39.79 44.45 | 47.35 | 50.21 | 53.03 56.08
   segments: [
     {
-      media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Copa América 2024 · Ảnh: tổng hợp', focus: '50% 30%'},
-      sec: 4.27,
-      facts: [{label: 'GIÁ MUA', value: 'KHOẢNG 11 TRIỆU EURO'}, {label: 'QUY ĐỔI', value: 'HƠN 300 TỶ ĐỒNG'}],
-    },
-    {
       media: {kind: 'image', src: 'bds/ep002/ibiza-iss.jpg', credit: 'Đảo Ibiza nhìn từ trạm ISS · Ảnh: NASA (public domain)', focus: '50% 50%'},
-      sec: 6.72,
-      facts: [{label: 'MUA', value: 'NĂM 2022'}, {label: 'VỊ TRÍ', value: 'CALA TARIDA · IBIZA'}],
+      sec: 6.02,
+      facts: [{label: 'GIÁ MUA', value: 'KHOẢNG 11 TRIỆU EURO'}, {label: 'VỊ TRÍ', value: 'CALA TARIDA · IBIZA'}],
     },
     // "nơi giới siêu giàu tìm đến" → Villa Solstice (biệt thự cho thuê ở Ibiza, KHÔNG phải nhà Messi) → bắt buộc ghi "minh hoạ"
-    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-solstice.jpg', credit: 'Villa Solstice, Ibiza · Ảnh minh hoạ', focus: '40% 40%'}, sec: 2.73},
-    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-solstice.jpg', credit: 'Villa Solstice, Ibiza · Ảnh minh hoạ', focus: '85% 85%', zoom: 1.7}, sec: 2.73},
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-solstice.jpg', credit: 'Villa Solstice, Ibiza · Ảnh minh hoạ', focus: '40% 40%'}, sec: 2.39},
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-villa-solstice.jpg', credit: 'Villa Solstice, Ibiza · Ảnh minh hoạ', focus: '85% 85%', zoom: 1.7}, sec: 2.39},
     {
       media: {kind: 'image', src: 'bds/ep002/ibiza-messi-villa-aerial.jpg', credit: 'Biệt thự của Messi ở Ibiza (theo báo chí) · Ảnh: tổng hợp', focus: '50% 35%'},
-      sec: 4.18,
+      sec: 3.25,
       facts: [{label: 'NHÀ CHÍNH', value: 'KHOẢNG 568 M²'}],
     },
-    {media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '50% 15%', zoom: 1.5}, sec: 2.21},
+    {media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '50% 15%', zoom: 1.5}, sec: 1.94},
     {
       media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Biệt thự của Messi ở Ibiza · Ảnh: Futuro Vegetal / báo chí', focus: '0% 30%', zoom: 1.3},
-      sec: 8.1,
+      sec: 6.5,
       facts: [{label: 'GIẤY PHÉP CUỐI', value: 'BỊ TỪ CHỐI (2022)'}, {label: 'LÝ DO', value: 'XÂY THÊM TRONG GARA'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep002/ibiza-vandalised.jpg', credit: 'Ảnh: Futuro Vegetal / báo chí · 08/2024', focus: '50% 60%'},
-      sec: 8.11,
+      sec: 6.79,
       facts: [{label: 'BIẾN CỐ', value: '08/2024 · BỊ PHUN SƠN'}],
     },
-    {media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Ảnh: tổng hợp', focus: '50% 60%'}, sec: 3.88},
+    {media: {kind: 'image', src: 'bds/ep002/messi-portrait-021.jpg', credit: 'Lionel Messi, 2025 · Bryan Berlin / CC BY-SA 4.0', focus: '35% 22%'}, sec: 3.3},
     {
       media: {kind: 'image', src: 'bds/ep002/fort-lauderdale-aerial.jpg', credit: 'Dinh thự ở Fort Lauderdale, Florida · Ảnh: tổng hợp', focus: '35% 60%'},
-      sec: 6.88,
+      sec: 5.87,
       facts: [{label: 'FLORIDA · MỸ', value: 'KHOẢNG 10,75 TRIỆU USD'}, {label: 'MUA', value: '09/2023 · 8 PHÒNG NGỦ'}],
     },
     // TODO: đổi sang ảnh thang máy chở xe / căn hộ Porsche Design Tower khi có file (porsche-tower-*.jpg)
     {
       media: {kind: 'image', src: 'bds/ep002/messi-inter-miami.jpg', credit: 'Lionel Messi · Inter Miami · Ảnh: tổng hợp', focus: '60% 30%'},
-      sec: 3.66,
+      sec: 2.9,
       facts: [{label: 'MIAMI · MỸ', value: 'PORSCHE DESIGN TOWER'}],
     },
     // Có ảnh nhà Castelldefels (castelldefels-house.jpg) thì có thể đổi
     {
       media: {kind: 'image', src: 'bds/ep002/messi-barca-shirt.jpg', credit: 'Messi thời khoác áo Barca · Ảnh: tổng hợp', focus: '50% 30%'},
-      sec: 3.28,
+      sec: 2.86,
       facts: [{label: 'BARCELONA', value: 'CASTELLDEFELS'}],
     },
-    {media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Ảnh: tổng hợp', focus: '50% 40%'}, sec: 7.88},
+    {media: {kind: 'image', src: 'bds/ep002/messi-family-copa.jpg', credit: 'Messi và gia đình · Ảnh: tổng hợp', focus: '50% 40%'}, sec: 5.87},
   ],
-  voice: 'bds/ep002/voice.wav', // bản kênh chọn: VieNeu giọng bds-news-voice (ref-5s), rồi tăng tốc cả file 1,10× (ffmpeg atempo)
-  voiceSec: 66.9,
+  voice: 'bds/ep002/voice.wav', // VieNeu giọng bds-news-voice — npm run voice:vieneu -- --episode ep002 --speed 1.3 (kênh chọn nhịp nhanh hơn)
+  voiceSec: 56.0,
 };
 
 // ─── TẬP 3 · BECKHAM ────────────────────────────────────────────────────────

@@ -52,6 +52,8 @@ hook3d: {
 ```
 - Xoá nền: `python3 scripts/bds-cutout.py <ảnh-sao> public/bds/<ep>/<sao>-cutout.png --bottom 0.6`
   (lần đầu `pip install rembg`, tải model ~970 MB). Mở `-check.jpg` xem mép tóc/áo → xoá file `-check.jpg`, không commit.
+- Chỉ có ảnh NGANG (phối cảnh, flycam) → dựng ảnh dọc trước: `python3 scripts/bds-vertical.py <ảnh> public/bds/<ep>/<ten>-vertical.jpg --crop 0.06,0.8 --y 0.42`
+  (căn nhà nét ở giữa, trên/dưới mờ tối; mẫu ep001, ep002), rồi tạo nét vàng từ ảnh dọc đó với `--keep 0.08`.
 - Nét vàng 3D: `python3 scripts/bds-lineart.py public/bds/<ep>/<anh-nha>.jpg public/bds/<ep>/<anh-nha>-lines.png`
   (nhiễu → `--keep 0.08`; thiếu nét → `--keep 0.18`).
 - Canh `outline`: `npx remotion still src/index.ts Bds-<ep> o.jpg --frame=90 --scale=0.5 --browser-executable=$BROWSER` → đường bao nằm đúng chỗ.

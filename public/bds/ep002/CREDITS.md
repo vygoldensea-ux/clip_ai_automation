@@ -9,6 +9,11 @@
 | ibiza-villa-solstice.jpg | Villa Solstice — biệt thự cho thuê ven vách đá, Ibiza (1920px) | Do kênh cung cấp | KHÔNG phải nhà Messi → ghi "Ảnh minh hoạ" |
 | ibiza-messi-villa-aerial.jpg | Flycam biệt thự trắng, hồ bơi dài, sân cỏ có khung thành | Do kênh cung cấp, tổng hợp báo chí | Kiến trúc (tường trắng, tường rào đá) khớp ảnh vụ phun sơn; ảnh gốc 399px đã phóng to → hơi mềm |
 | messi-barca-shirt.jpg | Messi giơ áo số 10 Barca | Do kênh cung cấp, tổng hợp | Dùng cho đoạn Castelldefels (không phải ảnh căn nhà) |
+| messi-portrait-021.jpg | Messi áo khởi động Inter Miami, 09/07/2025 — xoá nền cho ảnh bìa + đoạn "riêng tư / yên bình" | Wikimedia Commons — Bryan Berlin, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lionel_Messi_NE_Revolution_Inter_Miami_7.9.25-021.jpg |
+| messi-cutout.png | Messi đã xoá nền (cắt sát người rồi scripts/bds-cutout.py --bottom 0.6) — ảnh bìa | Bryan Berlin, CC BY-SA 4.0 (tác phẩm phái sinh) | |
+| messi-portrait-026.jpg (chưa dùng) | Messi sút bóng, cùng trận | Wikimedia Commons — Bryan Berlin, CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lionel_Messi_NE_Revolution_Inter_Miami_7.9.25-026.jpg |
+| ibiza-villa-vertical.jpg | Ảnh dọc dựng từ ibiza-messi-villa-aerial.jpg (scripts/bds-vertical.py) — mở đầu 3D | như ảnh gốc | |
+| ibiza-villa-vertical-lines.png | Nét vàng tách từ ảnh dọc trên (bds-lineart.py --keep 0.08 --glow 5) | như trên | |
 | ibiza-iss.jpg | Đảo Ibiza chụp từ Trạm Vũ trụ Quốc tế (ISS035-E-007431) | NASA, public domain — https://commons.wikimedia.org/wiki/File:Ibiza_ISS035-E-007431.jpg | |
 
 ## Ảnh kênh đã gửi nhưng CHƯA có file trong repo
@@ -21,7 +26,7 @@ Gửi lại dưới dạng file (hoặc đặt vào thư mục này) rồi đổ
 | porsche-tower-interior.jpg | Phòng khách view biển (Sunny Isles) | cùng segment trên |
 | castelldefels-house.jpg | Nhà trắng ở Castelldefels | "Và ngôi nhà ở Castelldefels…" (đang dùng ảnh Messi giơ áo Barca) |
 
-`voice.wav` = giọng tạo bằng VieNeu-TTS (clone giọng dẫn tin từ `voice-presets/bds-news-voice/`), có watermark AI mặc định của VieNeu.
+`voice.wav` = giọng tạo bằng VieNeu-TTS (clone giọng dẫn tin từ `voice-presets/bds-news-voice/`, `--speed 1.3` theo kênh — 12/2026), có watermark AI mặc định của VieNeu.
 
 ## Kiểm chứng kịch bản (02/12/2026)
 
