@@ -48,6 +48,11 @@ Vùng tô vàng nhạt = TP.HCM sau sáp nhập 07/2025 (TP.HCM + Bình Dương 
 | Thời hạn sở hữu | ⚠️ Trang bán hàng: căn hộ Blanca 50 năm; Beacon + Casa lâu dài (có trang ghi Casa Villa 50 năm) | "theo thông tin bán hàng…" + khuyên kiểm tra |
 | Mốc bàn giao | ❌ Lệch: trang ghi Q4/2026, trang ghi từ 2027; Beacon 04/2026 còn làm móng (CafeLand) | **không nêu mốc** → "hỏi mốc ghi trong hợp đồng" |
 | Chiết khấu, "sổ hồng ngay", lợi nhuận cam kết | ❌ Quảng cáo môi giới | **bỏ** |
+| (bản 2) "Thành phố trắng", kiến trúc | ✅ Kiến trúc giao thoa Pháp, Bồ Đào Nha, Việt Nam, cảm hứng văn hoá hàng hải (VOV); Casa phong cách Iberia, Aedas phối hợp (SGGP) — đều là mô tả của chủ đầu tư | "theo chủ đầu tư…" |
+| (bản 2) 3 kiểu nhà, "hơn 200 mẫu" Casa | ✅ Tháp Blanca, tòa Beacon, thấp tầng Casa; hơn 200 mẫu nhà phố, biệt thự (SGGP, Tuổi Trẻ — bài doanh nghiệp) | giữ |
+| (bản 2) Công viên nước | ✅ Khoảng 15 ha (có trang ghi 19 ha), 20 trò chơi lớn, gần 100 làn trượt, hồ tạo sóng khoảng 6.000 m², mở 12/02/2026 (Người Quan Sát, Sun Group) | "khoảng 15 ha", "khoảng 6.000 m²", "gần 100 làn trượt" |
+| (bản 2) Tiện ích theo quy hoạch | ⚠️ TTTM mặt biển khoảng 5 ha (VOV); khách sạn, trường liên cấp, trung tâm y tế, công viên, phố đi bộ — **chỉ theo chủ đầu tư, chưa xây** | nói "theo quy hoạch" + cú lật "nhiều tiện ích vẫn còn trên bản vẽ" |
+| (bản 2) "Bãi biển riêng gần 1 km" | ❌ Chỉ thấy ở trang môi giới / quảng cáo | **bỏ** |
 | Vị trí ghim bản đồ | ✅ Đường 3/2, sát biển Bãi Sau (khoảng 107,125°E, 10,365°N) | giữ |
 
 Ngày đăng dự kiến 06/12/2026 — kiểm tra lại khi đăng.
