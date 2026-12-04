@@ -1,5 +1,15 @@
 # Prompt mẫu — dán vào một Claude khác để làm tập mới
 
+## Cách nhanh nhất: lệnh `/nhacuasao`
+Trong Claude Code mở repo này, gõ:
+```
+/nhacuasao ep004 Taylor Swift — <dàn ý nháp / link báo, có thể bỏ trống>
+```
+Claude chạy trọn bộ edit như ep003 (kịch bản → kiểm chứng → ảnh → ảnh bìa xoá nền → mở đầu 3D → phát âm ⏸ → giọng →
+safe zone → render → kiểm tra → bàn giao ⏸). Gửi ảnh **dạng file đính kèm** (ảnh dán vào chat không xoá nền được).
+
+## Cách dài (mạch khác hoặc Claude không có skill)
+
 Claude Code (cloud hoặc máy) mở repo `vygoldensea-ux/clip_ai_automation` sẽ tự có skill **`bds-tap-moi`**
 (`.claude/skills/bds-tap-moi/SKILL.md`). Chỉ cần dán prompt dưới, sửa phần trong `<…>`:
 

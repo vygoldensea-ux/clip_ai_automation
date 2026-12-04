@@ -5,6 +5,8 @@ description: Làm một tập video mới cho kênh Vũ Trụ Bất Động Sả
 
 # Làm 1 tập kênh Vũ Trụ BĐS — quy trình đã chạy thật (ep001–ep003)
 
+> Mạch **Nhà của sao** → dùng lệnh `/nhacuasao` (skill `nhacuasao`, trọn bộ edit ep003). File này là quy trình chung cho mọi mạch.
+
 Đọc trước: `CLAUDE.md` (phần đầu), `src/bds/CHANNEL.md`, `src/bds/STYLE-DAN-CHUYEN.md`.
 Tập mẫu: `ep002` (Messi) và `ep003` (Beckham) trong `src/bds/episodes/s1-nha-cua-sao.ts`, kèm `public/bds/ep00X/CREDITS.md`.
 Rule kênh crypto "Xóm Làm Crypto" trong `CLAUDE.md` **không áp dụng** cho kênh này.
@@ -61,7 +63,7 @@ Hook có hành trình/nghịch lý + con số → bối cảnh (mua khi nào, ba
 ## 5c. Safe zone TikTok
 - Chữ/số/logo/nhãn chỉ nằm trong x 60–940, y 250–1470 (`SAFE` trong `brand.ts`). Template đã canh sẵn: KHÔNG đặt toạ độ tay ngoài vùng này.
 - Dữ liệu tập cũng phải vừa: tiêu đề ≤ 22 ký tự/dòng, giá trị thẻ số ≤ 26 ký tự, `hook3d.labels` đặt trong x 10–85%, y 15–75%.
-- Sau render: `python3 scripts/bds-safezone.py <khung...> -o outputs/bds/<ep>-safezone.jpg` → không chữ nào được rơi vào vùng đỏ.
+- Sau render: `python3 scripts/bds-check.py <ep> --title-sec <title.sec>` → `<ep>-frames.png` + `<ep>-safezone.jpg`; không chữ nào được rơi vào vùng đỏ.
 
 ## 6. Render & bàn giao
 - `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome npm run render:bds -- <ep>` → `outputs/bds/<ep>.mp4` (−14 LUFS).

@@ -22,6 +22,8 @@ Chế độ `band`: nền đen, ảnh cạnh thẳng kẻ vàng mảnh trên/dư
 
 **Độ dài khuyến nghị:** tin nóng 35–50s · nhà của sao 45–60s · phân tích 45–90s.
 
+> **Lệnh nhanh:** `/nhacuasao <epXXX> <tên sao>` làm trọn 1 tập Nhà của sao theo bộ edit ep003 (`.claude/skills/nhacuasao/SKILL.md`). Kiểm tra sau render: `python3 scripts/bds-check.py <ep> --title-sec <s>`.
+
 ### Safe zone TikTok (12/2026) — BẮT BUỘC
 
 Khung 1080×1920: giao diện TikTok che **250px trên** (Following/For You), **450px dưới** (tên kênh, caption, nhạc, menu),
