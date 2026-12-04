@@ -74,7 +74,7 @@ export const Root: React.FC = () => {
           key={ep.id}
           id={`Vin-${ep.id}`}
           component={VinReel}
-          defaultProps={{ep}}
+          defaultProps={{ep, showSafe: false}}
           calculateMetadata={calcVinMetadata}
           durationInFrames={300}
           fps={30}

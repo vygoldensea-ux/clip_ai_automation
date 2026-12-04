@@ -8,11 +8,15 @@
 | Phần | Nội dung |
 |---|---|
 | Nền | Lưới ô vuông **trôi liên tục**, trên đen → dưới đỏ phát sáng (bản gốc là đen → xanh) |
-| Góc | Nhãn kênh có khung góc `⌜ Vũ Trụ Nhà Vin · @handle ⌟` trên trái · **logo VINIVERS tách nền góc trên phải** · handle góc dưới phải |
+| Góc | Nhãn kênh có khung góc `⌜ Vũ Trụ Nhà Vin · @handle ⌟` trên trái · **logo VINIVERS tách nền góc trên phải** (cả hai ở mép trên vùng an toàn) |
 | Thẻ CHỦ ĐỀ | Ghim phía trên suốt clip, giọng đọc ngay câu đầu |
 | Thẻ trả lời | Thay lần lượt bên dưới, mỗi thẻ 5–8s, giọng đọc **nguyên văn** thẻ, có số `1/5` |
 | Thẻ hỏi | "Còn … thì sao?" → kéo bình luận (giống câu kết của mẫu) |
 | Outro | Logo bật giữa màn + nhãn CTA + handle (~3s) |
+
+**Vùng an toàn (đăng TikTok là chính):** mọi chữ / thẻ / logo nằm trong khung x 100–900, y 250–1450 (`SAFE` trong `VinReel.tsx`):
+trên 250px bị thanh trạng thái + tab che · dưới 470px là tên kênh + chú thích · phải 180px là cột nút tim/bình luận + phần bị cắt khi máy màn dài phóng kín · trái 100px bị cắt.
+Thẻ tự thu nhỏ (1 tỉ lệ cho cả tập) để thẻ chủ đề + thẻ cao nhất vẫn lọt khung. Kiểm tra: `npx remotion still src/index.ts Vin-<id> out.png --frame=N --props='{"showSafe":true}'` → hiện khung nét đứt.
 
 Mọi thẻ chữ / ảnh đều có **viền giấy xé** (kem + sợi giấy trắng); nhãn MẸO là nhãn dán xé nghiêng.
 Từ khoá bọc `**…**` → tô vạch vàng, chữ đỏ.

@@ -47,9 +47,63 @@ export const vinTimeline = (ep: VinEpisode) => {
   return {segs, outroFrom: t, outro, total: t + outro, hasVoice};
 };
 
-export const calcVinMetadata: CalculateMetadataFunction<{ep: VinEpisode}> = ({props}) => ({
-  durationInFrames: vinTimeline(props.ep).total,
-});
+// ─── VÙNG AN TOÀN (TikTok là chính) ─────────────────────────────────────────
+// Trên 250px: thanh trạng thái + tab For You · Dưới 470px: tên kênh, chú thích, nhạc.
+// Phải 180px: cột nút tim/bình luận/chia sẻ + phần bị cắt khi máy màn dài (19,5:9) phóng video kín màn.
+// Trái 100px: phần bị cắt hai bên. → MỌI chữ / thẻ / logo nằm trong khung này.
+export const SAFE = {top: 250, bottom: 1450, left: 100, right: 900} as const;
+const SAFE_W = SAFE.right - SAFE.left;
+const STACK_TOP = 400; // dưới hàng nhãn kênh + logo
+const STACK_GAP = 40;
+
+type Dims = Record<string, [number, number]>;
+export type VinProps = {ep: VinEpisode; dims?: Dims; showSafe?: boolean};
+
+const shotSrc = (epId: string, f: string) => staticFile(`vin/${epId}/${f}`);
+
+/** đo kích thước ảnh chụp màn hình trước khi render để tính tỉ lệ thu nhỏ vừa vùng an toàn */
+const loadDims = (src: string) =>
+  new Promise<[number, number]>((res) => {
+    const i = new Image();
+    i.onload = () => res([i.naturalWidth, i.naturalHeight]);
+    i.onerror = () => res([4, 3]);
+    i.src = src;
+  });
+
+export const calcVinMetadata: CalculateMetadataFunction<VinProps> = async ({props}) => {
+  const ep = props.ep;
+  const files = [ep.topic, ...ep.cards, ep.ask].map((c) => c.shot).filter(Boolean) as string[];
+  const dims: Dims = {};
+  if (typeof Image !== 'undefined') {
+    for (const f of files) dims[f] = await loadDims(shotSrc(ep.id, f));
+  }
+  return {durationInFrames: vinTimeline(ep).total, props: {...props, dims}};
+};
+
+// cỡ chữ thẻ chữ (đã thu theo vùng an toàn rộng 800px)
+const textSize = (card: VinCard, topic?: boolean) => {
+  const len = card.text.replace(/\*\*/g, '').length + (card.image ? 120 : 0);
+  return topic ? 46 : len > 200 ? 38 : 42;
+};
+
+/** chiều cao ước tính 1 thẻ (px, chưa thu nhỏ) */
+const cardHeight = (card: VinCard, dims: Dims, topic?: boolean) => {
+  if (card.shot) {
+    const [w, h] = dims[card.shot] ?? [4, 3];
+    return ((SAFE_W - 40) * h) / w + 44;
+  }
+  const size = textSize(card, topic);
+  const cpl = (SAFE_W - 96) / (size * 0.53);
+  const lines = Math.ceil((card.text.replace(/\*\*/g, '').length * 1.08) / cpl);
+  return 88 + 86 + 22 + lines * size * 1.36 + (card.image ? 466 : 0);
+};
+
+/** 1 tỉ lệ cố định cho cả tập: thẻ chủ đề + thẻ cao nhất vẫn lọt vùng an toàn */
+const fitScale = (ep: VinEpisode, dims: Dims) => {
+  const topicH = cardHeight(ep.topic, dims, true);
+  const maxReply = Math.max(...[...ep.cards, ep.ask].map((c) => cardHeight(c, dims)));
+  return Math.min(1, (SAFE.bottom - STACK_TOP) / (topicH + STACK_GAP + maxReply));
+};
 
 // ─── GIẤY XÉ (co giãn theo nội dung, không cần đo kích thước) ───────────────
 
@@ -119,7 +173,7 @@ const GridBg: React.FC = () => {
 // ─── KHUNG CỐ ĐỊNH ───────────────────────────────────────────────────────────
 
 const Logo: React.FC = () => (
-  <Img src={staticFile(VIN.logo)} style={{position: 'absolute', top: 44, right: 46, width: 168, filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.6))'}} />
+  <Img src={staticFile(VIN.logo)} style={{position: 'absolute', top: SAFE.top + 2, right: 1080 - SAFE.right, width: 118, filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.6))'}} />
 );
 
 const Bracket: React.FC<{flip?: boolean}> = ({flip}) => (
@@ -137,19 +191,12 @@ const Bracket: React.FC<{flip?: boolean}> = ({flip}) => (
 
 /** nhãn kênh giữa trên, khung góc như mẫu */
 const ChannelTag: React.FC = () => (
-  <div style={{position: 'absolute', top: 92, left: 60, display: 'flex', gap: 14, alignItems: 'center'}}>
+  <div style={{position: 'absolute', top: SAFE.top + 30, left: SAFE.left, display: 'flex', gap: 12, alignItems: 'center'}}>
     <Bracket />
-    <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 40, color: C.cream, textShadow: '0 3px 0 rgba(0,0,0,0.6)'}}>
+    <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 31, color: C.cream, textShadow: '0 3px 0 rgba(0,0,0,0.6)'}}>
       Vũ Trụ Nhà Vin <span style={{color: C.yellow}}>· {VIN.handle}</span>
     </div>
     <Bracket flip />
-  </div>
-);
-
-const Handle: React.FC = () => (
-  <div style={{position: 'absolute', right: 56, bottom: 120, display: 'flex', alignItems: 'center', gap: 12}}>
-    <Img src={staticFile(VIN.logo)} style={{width: 58}} />
-    <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 30, color: C.cream, textShadow: '0 2px 0 rgba(0,0,0,0.7)'}}>{VIN.handle}</div>
   </div>
 );
 
@@ -189,7 +236,7 @@ const Avatar: React.FC = () => (
 const ShotCard: React.FC<{card: VinCard; seed: string; epId: string; topic?: boolean}> = ({card, seed, epId, topic}) => (
   <div style={{position: 'relative'}}>
     <TornPaper seed={seed} paper="#FFFFFF" rim={C.cream} pad="22px 20px">
-      <Img src={staticFile(`vin/${epId}/${card.shot}`)} style={{display: 'block', width: '100%'}} />
+      <Img src={shotSrc(epId, card.shot!)} style={{display: 'block', width: '100%'}} />
     </TornPaper>
     {card.tag ? (
       <div style={{position: 'absolute', top: -26, right: 26}}>
@@ -201,17 +248,16 @@ const ShotCard: React.FC<{card: VinCard; seed: string; epId: string; topic?: boo
 
 const PostCard: React.FC<{card: VinCard; date: string; seed: string; topic?: boolean; epId: string; index?: string}> = ({card, date, seed, topic, epId, index}) => {
   if (card.shot) return <ShotCard card={card} seed={seed} epId={epId} topic={topic} />;
-  const len = card.text.length + (card.image ? 120 : 0);
-  const size = topic ? 52 : len > 200 ? 44 : 48;
+  const size = textSize(card, topic);
   return (
-    <TornPaper seed={seed} paper={C.cream} rim="#FFFFFF" pad={topic ? '44px 52px 46px' : '42px 52px 48px'}>
+    <TornPaper seed={seed} paper={C.cream} rim="#FFFFFF" pad="42px 48px 46px">
       <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
         <Avatar />
         <div style={{flex: 1, minWidth: 0}}>
-          <div style={{fontFamily: BODY, fontWeight: 800, fontSize: 34, color: C.ink}}>
+          <div style={{fontFamily: BODY, fontWeight: 800, fontSize: 31, color: C.ink}}>
             Vũ Trụ Nhà Vin <span style={{color: C.redHi}}>●</span>
           </div>
-          <div style={{fontFamily: BODY, fontWeight: 500, fontSize: 26, color: C.inkSoft}}>
+          <div style={{fontFamily: BODY, fontWeight: 500, fontSize: 24, color: C.inkSoft}}>
             {VIN.handle} · {date}
           </div>
         </div>
@@ -261,16 +307,16 @@ const Outro: React.FC = () => {
   const {fps} = useVideoConfig();
   const s = spring({frame: frame - 2, fps, config: {damping: 11, stiffness: 140}});
   return (
-    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-      <AbsoluteFill style={{background: `radial-gradient(50% 30% at 50% 45%, rgba(253,212,0,${0.22 * s}), transparent 70%)`}} />
-      <Img src={staticFile(VIN.logo)} style={{width: 520, marginTop: -160, transform: `scale(${0.4 + 0.6 * s}) rotate(${(1 - s) * -12}deg)`, filter: 'drop-shadow(0 18px 30px rgba(0,0,0,0.7))'}} />
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', paddingLeft: SAFE.left, paddingRight: 1080 - SAFE.right, paddingTop: SAFE.top, paddingBottom: 1920 - SAFE.bottom}}>
+      <AbsoluteFill style={{background: `radial-gradient(50% 30% at 46% 45%, rgba(253,212,0,${0.22 * s}), transparent 70%)`}} />
+      <Img src={staticFile(VIN.logo)} style={{width: 440, marginTop: -40, transform: `scale(${0.4 + 0.6 * s}) rotate(${(1 - s) * -12}deg)`, filter: 'drop-shadow(0 18px 30px rgba(0,0,0,0.7))'}} />
       <Pop at={16}>
-        <div style={{marginTop: 70}}>
-          <Sticker text={VIN.cta} bg={C.yellow} ink={C.red} size={44} seed="outro-cta" rot={-2} />
+        <div style={{marginTop: 56}}>
+          <Sticker text={VIN.cta} bg={C.yellow} ink={C.red} size={36} seed="outro-cta" rot={-2} />
         </div>
       </Pop>
       <Pop at={24}>
-        <div style={{marginTop: 34, fontFamily: HEAD, fontWeight: 700, fontSize: 48, color: C.cream, textShadow: '0 3px 0 rgba(0,0,0,0.6)'}}>{VIN.handle}</div>
+        <div style={{marginTop: 34, fontFamily: HEAD, fontWeight: 700, fontSize: 44, color: C.cream, textShadow: '0 3px 0 rgba(0,0,0,0.6)'}}>{VIN.handle}</div>
       </Pop>
     </AbsoluteFill>
   );
@@ -278,9 +324,10 @@ const Outro: React.FC = () => {
 
 // ─── REEL ────────────────────────────────────────────────────────────────────
 
-export const VinReel: React.FC<{ep: VinEpisode}> = ({ep}) => {
+export const VinReel: React.FC<VinProps> = ({ep, dims = {}, showSafe}) => {
   const frame = useCurrentFrame();
   const tl = vinTimeline(ep);
+  const k = fitScale(ep, dims);
   const replies = [...ep.cards, ep.ask];
   const n = ep.cards.length;
   const inOutro = frame >= tl.outroFrom;
@@ -298,7 +345,13 @@ export const VinReel: React.FC<{ep: VinEpisode}> = ({ep}) => {
 
       {/* ── thân bài: thẻ chủ đề ghim + thẻ trả lời ── */}
       {!inOutro || exit < 1 ? (
-        <div style={{position: 'absolute', top: 250, left: 40, right: 40, display: 'flex', flexDirection: 'column', gap: 44, opacity: 1 - exit, transform: `translateY(${-exit * 80}px)`}}>
+        <div
+          style={{
+            position: 'absolute', top: STACK_TOP, left: SAFE.left, width: SAFE_W,
+            display: 'flex', flexDirection: 'column', gap: STACK_GAP,
+            opacity: 1 - exit, transformOrigin: '50% 0', transform: `translateY(${-exit * 80}px) scale(${k})`,
+          }}
+        >
           <Pop at={2}>
             <PostCard card={ep.topic} date={ep.date} seed={`${ep.id}-topic`} topic epId={ep.id} />
           </Pop>
@@ -320,9 +373,12 @@ export const VinReel: React.FC<{ep: VinEpisode}> = ({ep}) => {
         </Sequence>
       ) : null}
 
-      <Logo />
+      {!inOutro ? <Logo /> : null}
       {!inOutro ? <ChannelTag /> : null}
-      {!inOutro ? <Handle /> : null}
+
+      {showSafe ? (
+        <div style={{position: 'absolute', left: SAFE.left, top: SAFE.top, width: SAFE_W, height: SAFE.bottom - SAFE.top, outline: '4px dashed #22D3EE'}} />
+      ) : null}
 
       {/* ── âm thanh ── */}
       {ep.music === '' ? null : <Audio src={staticFile(ep.music ?? VIN.music)} volume={musicVol} loop />}
