@@ -8,13 +8,15 @@
 | casa-villa-lines.png | Bản vẽ nét vàng tách từ casa-villa.jpg (scripts/bds-lineart.py --glow) | tác phẩm phái sinh của ảnh trên | mở đầu 3D |
 | casa-render.jpg | Phối cảnh phân khu Casa (không phải ảnh thật) | Do kênh cung cấp, tổng hợp | đoạn "giá", "mốc bàn giao" |
 | blanca-aerial.jpg | Phối cảnh toàn cảnh Blanca City | Do kênh cung cấp, tổng hợp | ảnh bìa, cảnh zoom dự án, đoạn 1–2 |
+| sun-world-aqua.jpg | Công viên nước Sun World Vũng Tàu Aqua Adventure, ảnh flycam thực tế | Do kênh cung cấp, tổng hợp | đoạn "Sun World mở cửa 2/2026" |
+| cao-toc-bien-hoa-vung-tau.jpg | Đồ hoạ hướng tuyến cao tốc Biên Hòa – Vũng Tàu (nút giao Long Thành → Hội Bài – Châu Pha → QL51 / QL56) | Do kênh cung cấp — đồ hoạ báo **Dân Trí** (có logo) | credit "Đồ hoạ: Dân Trí"; khung sticker cắt mất góc logo → credit ghi rõ nguồn |
 | vietnam-map.jpg | Bản đồ Việt Nam dạng ảnh | Do kênh cung cấp | **không dùng nữa** — thay bằng bản đồ vector bên dưới |
 
 ## Ảnh Wikimedia Commons (bản 1280px)
 
 | File | Nội dung | Tác giả · giấy phép | Trang gốc |
 |---|---|---|---|
-| bai-sau-1.jpg | Biển Bãi Sau, Vũng Tàu (2013) → "Ảnh minh hoạ" | Balou46 · CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:VN-vungtau-bai-sau-1.jpg |
+| bai-sau-1.jpg (chưa dùng — thay bằng đồ hoạ cao tốc) | Biển Bãi Sau, Vũng Tàu (2013) → "Ảnh minh hoạ" | Balou46 · CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:VN-vungtau-bai-sau-1.jpg |
 | bai-sau-2.jpg | Biển Bãi Sau, Vũng Tàu (2013) → "Ảnh minh hoạ" | Balou46 · CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:VN-vungtau-bai-sau-2.jpg |
 | vung-tau-beach-vertical.jpg | Biển Vũng Tàu ngày lễ (2016) → "Ảnh minh hoạ" | Nh.Nguyen · CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vung_Tau_Beach_On_Holiday.jpg |
 

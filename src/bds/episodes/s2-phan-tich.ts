@@ -94,7 +94,7 @@ export const pt001: Episode = {
     'https://cafeland.vn/du-an/phan-khu-can-ho-beacon-tower-blanca-city-tai-tphcm-5376.html',
   ],
   // sec = khoảng giữa 2 mốc kết thúc câu của voice (VieNeu --speed 1.1, 65.8s):
-  // 2.03 6.73 | 11.1 13.95 | 16.05 19.03 20.6 | 22.12 25.14 27.92 | 28.79 32.45 34.47 | 37.94 | 38.51 41.5 44.62 | 45.17 48.07 49.71 | 50.2 51.97 54.76 | 56.21 58.95 | 61.97 64.45 65.88
+  // 2.03 6.73 | 11.1 13.95 | 16.05 | 19.03 20.6 | 22.12 25.14 27.92 | 28.79 32.45 34.47 | 37.94 | 38.51 41.5 44.62 | 45.17 48.07 49.71 | 50.2 51.97 54.76 | 56.21 58.95 | 61.97 64.45 65.88
   segments: [
     {
       media: {kind: 'image', src: 'bds/pt001/blanca-aerial.jpg', credit: 'Phối cảnh Blanca City · Ảnh: tổng hợp'},
@@ -103,13 +103,20 @@ export const pt001: Episode = {
       facts: [{label: 'VỐN', value: 'KHOẢNG 37.000 TỶ'}],
     },
     {
+      media: {kind: 'image', src: 'bds/pt001/sun-world-aqua.jpg', credit: 'Công viên nước Sun World Vũng Tàu · Ảnh: tổng hợp', focus: '45% 50%'},
+      sec: 2.1,
+      kinetic: 'Công viên nước\n# ==Sun World==\nmở cửa 2/2026',
+      doodle: 'circle',
+    },
+    {
       media: {kind: 'image', src: 'bds/pt001/blanca-aerial.jpg', credit: 'Phối cảnh Blanca City · Ảnh: tổng hợp', focus: '50% 15%'},
-      sec: 6.65,
+      sec: 4.55,
       kinetic: '# 6 tòa tháp\ncao ==34–40 tầng==\nkhoảng 13.000 cư dân',
     },
     {
-      media: {kind: 'image', src: 'bds/pt001/bai-sau-1.jpg', credit: 'Bãi Sau, Vũng Tàu · Balou46, CC BY-SA 3.0 · Ảnh minh hoạ'},
+      media: {kind: 'image', src: 'bds/pt001/cao-toc-bien-hoa-vung-tau.jpg', credit: 'Hướng tuyến cao tốc Biên Hòa – Vũng Tàu · Đồ hoạ: Dân Trí', focus: '50% 45%'},
       sec: 7.3,
+      doodle: 'arrow',
       kinetic: 'Cao tốc Biên Hòa – Vũng Tàu\n# ==thông xe== 5/2026\nVũng Tàu nay thuộc TP.HCM',
     },
     {
