@@ -48,4 +48,4 @@ Từ khoá bọc `**…**` → tô vạch vàng, chữ đỏ.
 2. Giọng: `npm run voice:vieneu -- --channel vin --episode <id>` (viết tắt `npm run voice:vin -- --episode <id>`) → `public/vin/<id>/line-XX.wav` + tự ghi độ dài vào `src/vin/voice-durations.ts`.
    Tạo lại 1 thẻ đọc chưa rõ: thêm `--only N` (0 = chủ đề), có thể hạ `--temperature 0.6`.
 3. Preview: `npm run preview` → `Vin-<id>`.
-4. Render: `npm run render:vin -- <id>` → `outputs/vin/<id>.mp4` (-10.5 LUFS = to hơn chuẩn -14 khoảng 50%; đổi bằng `LUFS=-14`). Trên cloud thêm `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+4. Render: `npm run render:vin -- <id>` → `outputs/vin/<id>.mp4` (-7 LUFS = to hơn chuẩn -14 khoảng 2 lần +50%; bản trước dùng `LUFS=-10.5`). Trên cloud thêm `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
