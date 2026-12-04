@@ -1,5 +1,5 @@
 #!/bin/bash
-# render-vin.sh — render 1 tập kênh Vũ Trụ Nhà Vin + chuẩn hoá -14 LUFS (TikTok/Reels/Shorts)
+# render-vin.sh — render 1 tập kênh Vũ Trụ Nhà Vin + chuẩn hoá âm lượng (mặc định -7 LUFS, xem dưới)
 #   bash scripts/render-vin.sh ep01
 # Trên máy cloud thêm: BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
 set -e
