@@ -22,7 +22,8 @@
 | nu-stadium.jpg | Sân Nu Stadium (Miami Freedom Park) của Inter Miami, 04/2026 | Cuban Boy · CC0 | https://commons.wikimedia.org/wiki/File:Nu_Stadium_2026.jpg |
 | nu-stadium-gate.jpg (chưa dùng) | Cổng nam Nu Stadium, 04/2026 | Cuban Boy · CC0 | https://commons.wikimedia.org/wiki/File:Nu_Stadium_exterior_South_Gate_(whole_stadium).jpg |
 | beckham-2012.jpg (chưa dùng) | Beckham áo LA Galaxy, 2012 | U.S. Air Force (Staff Sgt.) · public domain | https://commons.wikimedia.org/wiki/File:David_Beckham_120630-F-NA343-022.jpg |
-| beckham-unicef.jpg | Beckham áo UNICEF, 2021 (ảnh cắt từ video) | Soccer Aid for Unicef · CC BY 3.0 | https://commons.wikimedia.org/wiki/File:David_Beckham_UNICEF_(cropped).jpg |
+| beckham-unicef.jpg | Beckham áo UNICEF, 2021 (ảnh cắt từ video) — dùng xoá nền cho ảnh bìa | Soccer Aid for Unicef · CC BY 3.0 | https://commons.wikimedia.org/wiki/File:David_Beckham_UNICEF_(cropped).jpg |
+| beckham-unicef-cutout.png | Beckham đã xoá nền (scripts/bds-cutout.py) từ beckham-unicef.jpg — đứng giữa ảnh bìa | Soccer Aid for Unicef · CC BY 3.0 (tác phẩm phái sinh) | như beckham-unicef.jpg |
 | miami-skyline-bay.jpg | Skyline Miami (khu Brickell) nhìn từ vịnh Biscayne, 2025 — KHÔNG có tòa One Thousand Museum → "Ảnh minh hoạ" | Wilfredo Rodríguez · CC0 | https://commons.wikimedia.org/wiki/File:Miami_skyline_across_Biscayne_Bay_01.jpg |
 | holland-park-street.jpg | Nhà số 17 phố Holland Park, London — KHÔNG phải nhà Beckham → "Ảnh minh hoạ" | David Anstiss · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:No.17_Holland_Park,_Holland_Park_-_geograph.org.uk_-_2737274.jpg |
 | great-tew-cottages.jpg | Nhà đá mái tranh ở làng Great Tew, Cotswolds — KHÔNG phải trang trại Beckham → "Ảnh minh hoạ" | Derek Harper · CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Cottages,_Great_Tew_-_geograph.org.uk_-_7416064.jpg |

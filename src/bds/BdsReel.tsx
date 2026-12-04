@@ -151,7 +151,8 @@ const Outro: React.FC<{ep: Episode}> = ({ep}) => {
               text={SERIES[k].tag}
               bg={SERIES[k].labelBg}
               ink={SERIES[k].labelInk}
-              border={SERIES[k].labelBorder}
+              // màn kết nền đen: nhãn nền đen (Phân tích) thêm viền trắng cho nổi
+              border={SERIES[k].labelBg === COLOR.black ? COLOR.white : SERIES[k].labelBorder}
               fontSize={26}
               start={OUTRO_LABEL_AT + i * 4}
             />

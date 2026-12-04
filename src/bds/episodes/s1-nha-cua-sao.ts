@@ -209,6 +209,7 @@ export const ep003: Episode = {
     kicker: 'Penthouse Zaha Hadid · tầng 59',
     name: 'David Beckham',
     place: 'Miami, Mỹ',
+    cutout: 'bds/ep003/beckham-unicef-cutout.png',
   },
   // Mở đầu mô hình 3D: đường bao vàng quanh các tầng trên cùng → nét vàng của tháp → ảnh thật
   hook3d: {
