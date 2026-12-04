@@ -13,10 +13,12 @@ export const pt001: Episode = {
   id: 'pt001',
   series: 'analysis',
   date: '06/12/2026',
-  source: ['Nguồn: The Investor, Tiền Phong,', 'SGGP, sàn môi giới · Ảnh minh hoạ'],
+  source: ['Nguồn: The Investor, SGGP', 'Tiền Phong · sàn môi giới'],
+  voice: 'bds/pt001/voice.wav', // VieNeu clone giọng bds-news-voice — npm run voice:vieneu -- --episode pt001 --speed 1.1
+  voiceSec: 65.8,
   title: {
     headline: ['Blanca City', '37.000 tỷ bên biển:', 'người mua cần biết gì?'],
-    sec: 6.6, // = hết câu hook (canh lại theo mốc giọng) — mở đầu zoom bản đồ cần ≥ 6,4s
+    sec: 7.6, // hết câu hook 6.73s + ~0,85s để đọc tiêu đề (đoạn 1 rút tương ứng) — mở đầu zoom bản đồ cần ≥ 6,4s
     media: {kind: 'image', src: 'bds/pt001/casa-villa.jpg', credit: 'Nhà mẫu phân khu Casa · Ảnh: tổng hợp', focus: '33% 50%'},
   },
   // Mở đầu: bản đồ VN → ghim Vũng Tàu → phối cảnh Blanca City nở ra từ ghim, zoom vào khu thấp tầng → căn villa dựng 3D từ đất
@@ -91,56 +93,63 @@ export const pt001: Episode = {
     // Bàn giao: trang ghi Q4/2026, trang ghi từ 2027; Beacon 04/2026 còn làm móng (CafeLand) → không nêu mốc, khuyên đọc hợp đồng
     'https://cafeland.vn/du-an/phan-khu-can-ho-beacon-tower-blanca-city-tai-tphcm-5376.html',
   ],
-  // sec = thời lượng từng đoạn, canh theo mốc kết thúc câu của voice (điền sau khi tạo giọng)
+  // sec = khoảng giữa 2 mốc kết thúc câu của voice (VieNeu --speed 1.1, 65.8s):
+  // 2.03 6.73 | 11.1 13.95 | 16.05 19.03 20.6 | 22.12 25.14 27.92 | 28.79 32.45 34.47 | 37.94 | 38.51 41.5 44.62 | 45.17 48.07 49.71 | 50.2 51.97 54.76 | 56.21 58.95 | 61.97 64.45 65.88
   segments: [
     {
       media: {kind: 'image', src: 'bds/pt001/blanca-aerial.jpg', credit: 'Phối cảnh Blanca City · Ảnh: tổng hợp'},
-      sec: 7.5,
+      sec: 6.35,
       kinetic: 'Blanca City · Sun Group\n# ==96 ha== sát biển\nkhởi công 5/2025',
       facts: [{label: 'VỐN', value: 'KHOẢNG 37.000 TỶ'}],
     },
     {
       media: {kind: 'image', src: 'bds/pt001/blanca-aerial.jpg', credit: 'Phối cảnh Blanca City · Ảnh: tổng hợp', focus: '50% 15%'},
-      sec: 7.0,
+      sec: 6.65,
       kinetic: '# 6 tòa tháp\ncao ==34–40 tầng==\nkhoảng 13.000 cư dân',
     },
     {
-      media: {kind: 'image', src: 'bds/pt001/bai-sau-1.jpg', credit: 'Biển Bãi Sau, Vũng Tàu · Ảnh minh hoạ'},
-      sec: 7.5,
+      media: {kind: 'image', src: 'bds/pt001/bai-sau-1.jpg', credit: 'Bãi Sau, Vũng Tàu · Balou46, CC BY-SA 3.0 · Ảnh minh hoạ'},
+      sec: 7.3,
       kinetic: 'Cao tốc Biên Hòa – Vũng Tàu\n# ==thông xe== 5/2026\nVũng Tàu nay thuộc TP.HCM',
     },
     {
       media: {kind: 'image', src: 'bds/pt001/casa-render.jpg', credit: 'Phối cảnh phân khu Casa · Ảnh: tổng hợp'},
-      sec: 7.0,
+      sec: 6.55,
       kinetic: '# Giá bao nhiêu?\nstudio từ ==khoảng 3 tỷ==\n2 phòng ngủ: 6–7 tỷ',
       facts: [{label: 'MÔI GIỚI', value: 'KHOẢNG 94 TRIỆU/M²'}],
     },
     {
       media: {kind: 'image', src: '', hint: ''},
-      sec: 3.0,
+      sec: 3.45,
       kinetic: '# Nhưng…\ncó ==3 điều==\ncần xem kỹ',
     },
     {
       media: {kind: 'image', src: 'bds/pt001/casa-villa.jpg', credit: 'Nhà mẫu phân khu Casa · Ảnh: tổng hợp'},
-      sec: 7.0,
+      sec: 6.7,
       kinetic: '# 1 · Thời hạn sở hữu\nBlanca: ==50 năm==\nBeacon, Casa: lâu dài',
       doodle: 'circle',
     },
     {
       media: {kind: 'image', src: 'bds/pt001/casa-render.jpg', credit: 'Phối cảnh (không phải ảnh thật) · Ảnh: tổng hợp', focus: '70% 50%'},
-      sec: 6.0,
+      sec: 5.1,
       kinetic: '# 2 · Mốc bàn giao\nđọc ==trong hợp đồng==\nkhông phải tờ rơi',
       doodle: 'underline',
     },
     {
-      media: {kind: 'image', src: 'bds/pt001/bai-sau-2.jpg', credit: 'Ảnh minh hoạ'},
-      sec: 6.0,
+      media: {kind: 'image', src: 'bds/pt001/bai-sau-2.jpg', credit: 'Bãi Sau, Vũng Tàu · Balou46, CC BY-SA 3.0 · Ảnh minh hoạ'},
+      sec: 5.05,
       kinetic: '# 3 · Cho thuê\ncạnh tranh với\n==chính hàng xóm==',
       doodle: 'arrow',
     },
     {
+      media: {kind: 'image', src: 'bds/pt001/vung-tau-beach-vertical.jpg', credit: 'Biển Vũng Tàu · Nh.Nguyen, CC BY-SA 4.0 · Ảnh minh hoạ'},
+      sec: 4.2,
+      kinetic: 'Biển thì đẹp quanh năm\n# Hợp đồng\n==đọc thật kỹ==',
+      doodle: 'underline',
+    },
+    {
       media: {kind: 'image', src: '', hint: ''},
-      sec: 9.0,
+      sec: 6.95,
       kinetic: 'Thông tin tham khảo,\n# ==không phải==\n# lời khuyên đầu tư',
     },
   ],

@@ -43,6 +43,23 @@ Hook (hành trình / nghịch lý + con số) → dự án là gì (chủ đầu
 - `cover` (ảnh bìa 0,2s): `big` = con số đinh (vốn, giá/m², %), `name` = tên dự án/chủ đề, `place` = địa điểm. Không cần `cutout`.
 - `source` 2 dòng ngắn, ghi cả "sàn môi giới" nếu dùng giá môi giới.
 
+### Mở đầu zoom bản đồ (`hookMap`) — bộ edit pt001
+Bản đồ VECTOR Việt Nam (luôn có Hoàng Sa, Trường Sa) → ghim thành phố → ảnh toàn cảnh dự án nở ra từ ghim → căn nhà dựng 3D → tiêu đề.
+```ts
+hookMap: {
+  map: {vector: true, startAt: [108.6, 15.6], at: [107.125, 10.365], spanKm: [1700, 6], label: 'VŨNG TÀU', sub: 'NAY THUỘC TP.HCM'},
+  site: {media: {kind: 'image', src: 'bds/<pt>/<anh-toan-canh>.jpg'}, size: [w, h], at: [69, 36], zoom: [0.3, 5], label: 'TÊN DỰ ÁN', sub: 'KHOẢNG 96 HA'},
+  build: {media: {...ảnh căn nhà}, lines: 'bds/<pt>/<anh>-lines.png', outline: [[x,y]×4], labels: [{text: 'PHÂN KHU …', at: [50, 18]}]},
+},
+```
+- `at` = [kinh độ, vĩ độ] dự án (tra Google Maps). `spanKm` cuối ≈ 6 (thấy bờ biển / đường phố quanh dự án).
+- Dự án ngoài vùng chi tiết mặc định (TP.HCM mới, Đồng Nai, Long An, Tiền Giang, Bến Tre) → dựng lại dữ liệu cho zoom sâu nét bờ:
+  `python3 scripts/bds-vnmap.py --detail "Đà Nẵng,Quảng Nam"` (tên tỉnh cũ như geoBoundaries ADM1; thiếu tên → script in danh sách hợp lệ).
+- `site.size` = kích thước thật của ảnh; `site.at` = % ảnh nơi có căn nhà sẽ dựng 3D.
+- `title.sec` ≥ 6,4s (mở đầu dài) — thường = hết câu hook + ~0,8s để đọc tiêu đề, rút đoạn 1 tương ứng.
+- Kiểm tra: `npx remotion still src/index.ts Bds-<pt> o.jpg --frame=<6|20|36|50|70|90> --scale=0.5 --browser-executable=$BROWSER`.
+- Dữ liệu bản đồ ghi vào CREDITS: geoBoundaries (PD), OCHA ROAP / Government of Viet Nam (CC BY 3.0 IGO), Natural Earth (PD).
+
 ## Bước 4 · Ảnh
 - Ảnh kênh gửi (phối cảnh, ảnh thực tế công trường, bảng giá…) → `public/bds/<pt>/`; **gửi dạng file đính kèm**.
 - Thiếu → Wikimedia Commons `python3 scripts/fetch-commons.py search/get` (ảnh khu vực, đường, biển, chung cư → "Ảnh minh hoạ").
@@ -76,5 +93,6 @@ Mở `<pt>-frames.png` + `<pt>-safezone.jpg`: không chữ trong vùng đỏ, ch
 - [ ] Mọi số có nguồn; giá môi giới nói rõ "theo các sàn môi giới"; không chiết khấu / cam kết lợi nhuận
 - [ ] Có câu "thông tin tham khảo, không phải lời khuyên đầu tư" (voice + màn chữ)
 - [ ] Mọi ảnh có `credit`; ảnh minh hoạ ghi rõ
+- [ ] `hookMap` (bản đồ vector → dự án → 3D), ghim đúng toạ độ dự án
 - [ ] Phát âm đã duyệt; giọng `--speed 1.1`; `voiceSec` khớp file
 - [ ] `bds-check.py` sạch: không chữ trong vùng đỏ

@@ -39,6 +39,7 @@ Kiểm tra: `python3 scripts/bds-safezone.py khung1.png khung2.png -o outputs/bd
 |---|---|---|
 | **Ảnh bìa 0,2s** (mọi mạch) | `cover` | Frame đầu = thumbnail: ảnh nhà tràn màn, **số to vàng** giữa màn (`big`, vd '24,6') + chữ trắng đè (`over`, vd ['TRIỆU','USD']), dưới cùng `kicker` + **TÊN TO** (`name`) + nhãn ghim địa điểm (`place`). Giọng đọc tự lùi 0,2s |
 | **Mô hình 3D** (Nhà của sao) | `hook3d` | Thay title card, dài = `title.sec` (≥ 3,2s): ảnh tối + lưới → **đường bao vàng tự vẽ** (`outline`, % màn hình) + **nhãn số đo** (`labels`) → **bản vẽ nét vàng** (`lines`, tạo bằng `python3 scripts/bds-lineart.py <ảnh> <ảnh>-lines.png`) → ảnh thật hiện từ dưới lên, camera nghiêng 3D về thẳng → tiêu đề. Ảnh dọc, nét kiến trúc rõ (ảnh đêm rất đẹp). Canh `outline`: ghép lưới % lên ảnh đã cắt 1080×1920 theo `focus` |
+| **Zoom bản đồ** (Phân tích dự án) | `hookMap` | Thay title card (≥ 6,4s): **bản đồ vector Việt Nam** (luôn có Hoàng Sa, Trường Sa; vùng TP.HCM mới tô vàng) bay vào toạ độ dự án + ghim/nhãn → ảnh toàn cảnh dự án nở ra từ ghim rồi phủ màn → căn nhà dựng 3D như `hook3d` → tiêu đề. Dữ liệu: `scripts/bds-vnmap.py` → `src/bds/maps/vn-map.ts` (zoom sâu tỉnh khác: `--detail "Tên tỉnh"`). Mẫu: pt001 |
 | **Kinetic** (Phân tích) | `seg.kinetic`, `seg.doodle` | Nền sáng + lưới; chữ gõ từng ký tự. Cú pháp: mỗi dòng cách `\n`, `# ` = dòng TO, `==từ==` = highlight vàng. Ảnh minh hoạ thành sticker đen trắng halftone, nét vẽ tay vàng `arrow`/`circle`/`underline` (mặc định xoay vòng). Mẫu: composition `Bds-demo-analysis-kinetic` |
 
 ## 2. Ba mạch nội dung
