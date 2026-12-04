@@ -89,6 +89,13 @@ export type Cover = {
   name: string;
   /** Nhãn địa điểm có ghim, vd 'Miami, Mỹ' */
   place?: string;
+  /**
+   * Ảnh ngôi sao ĐÃ XOÁ NỀN (PNG trong suốt, tạo bằng scripts/bds-cutout.py), đứng giữa thumbnail,
+   * phần dưới mờ vào tên. Số to + chữ luôn nằm trên ảnh người. vd 'bds/ep003/beckham-cutout.png'
+   */
+  cutout?: string;
+  /** Chiều cao ảnh người (px, mặc định 1080) */
+  cutoutH?: number;
 };
 
 /** Một điểm trên màn hình, đơn vị % (0–100) theo khung 1080×1920 */

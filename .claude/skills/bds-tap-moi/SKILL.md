@@ -49,6 +49,7 @@ Hook có hành trình/nghịch lý + con số → bối cảnh (mua khi nào, ba
 
 ## 5b. Thiết kế mới (12/2026): đen · trắng · vàng, không giấy xé
 - **Ảnh bìa 0,2s** `cover` cho mọi tập: số nổi bật nhất (giá, %, diện tích) + tên + địa điểm. Xem ep003.
+- Ảnh bìa có **ngôi sao xoá nền đứng giữa**: `python3 scripts/bds-cutout.py <ảnh> public/bds/<ep>/<ten>-cutout.png --bottom 0.6` (pip install rembg; xem `-check.jpg` trên nền xám, KHÔNG commit file check) → `cover.cutout`. Ảnh chân dung nền tối, nét, ≥ 1500px là đẹp nhất.
 - **Nhà của sao** → `hook3d`: chọn ảnh dọc rõ nét kiến trúc, chạy `python3 scripts/bds-lineart.py public/bds/<ep>/<ảnh>.jpg public/bds/<ep>/<ảnh>-lines.png`
   (nhiễu nhiều → `--keep 0.08`; thiếu nét → `--keep 0.18`). Canh `outline` bằng lưới % trên ảnh đã cắt 1080×1920 theo `focus`,
   rồi `npx remotion still … --frame=<cover+84>` để kiểm tra đường bao nằm đúng chỗ. `title.sec` ≥ 3,2s.

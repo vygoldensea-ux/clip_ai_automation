@@ -37,6 +37,36 @@ export const CoverCard: React.FC<{cover: Cover}> = ({cover}) => {
       <AbsoluteFill
         style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.78) 86%, rgba(0,0,0,0.9) 100%)'}}
       />
+      {/* Ngôi sao đã xoá nền: đứng giữa, quầng vàng phía sau, chân mờ vào tên */}
+      {cover.cutout ? (
+        <>
+          <AbsoluteFill style={{background: 'rgba(0,0,0,0.35)'}} />
+          <div
+            style={{
+              position: 'absolute',
+              left: 90,
+              right: 90,
+              bottom: 380,
+              height: (cover.cutoutH ?? 1080) * 0.75,
+              background: `radial-gradient(ellipse at 50% 55%, ${COLOR.gold}55 0%, ${COLOR.gold}18 40%, transparent 70%)`,
+            }}
+          />
+          <div style={{position: 'absolute', left: 0, right: 0, bottom: 300, display: 'flex', justifyContent: 'center'}}>
+            <Img
+              src={staticFile(cover.cutout)}
+              style={{
+                height: cover.cutoutH ?? 1080,
+                width: 'auto',
+                maxWidth: 1080,
+                objectFit: 'contain',
+                objectPosition: '50% 100%',
+                WebkitMaskImage: 'linear-gradient(to bottom, #000 78%, transparent 100%)',
+                maskImage: 'linear-gradient(to bottom, #000 78%, transparent 100%)',
+              }}
+            />
+          </div>
+        </>
+      ) : null}
       {/* SỐ TO + chữ đè */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 170, display: 'flex', justifyContent: 'center'}}>
         <div style={{position: 'relative'}}>
