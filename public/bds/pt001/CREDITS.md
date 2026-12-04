@@ -14,7 +14,7 @@
 
 ## Clip từ video ref kênh gửi (bản 3, 12/2026)
 
-Cắt từ video ngang 18s kênh gửi (`7c1d92cc-1204_1.mp4`, 1920×1080, không rõ gốc — có vẻ phim giới thiệu dự án). Đã bỏ tiếng, thu 1280×720, làm chậm (nội suy khung) cho khớp độ dài đoạn.
+Cắt từ video ngang 18s kênh gửi (`7c1d92cc-1204_1.mp4`, 1920×1080, không rõ gốc — có vẻ phim giới thiệu dự án). Ref là phim 24fps đóng vào file 30fps (cứ 5 khung lặp 1) → bỏ khung lặp lấy lại 24fps thật (`decimate`), rồi làm chậm + nội suy ra 30fps cho khớp độ dài đoạn (hết khựng). Đã bỏ tiếng, thu 1280×720.
 Phim phối cảnh → credit ghi "(không phải ảnh thật)"; cảnh flycam → "Video: tổng hợp".
 
 | File | Cảnh trong ref | Nội dung | Dùng ở đoạn |

@@ -96,8 +96,13 @@ hookMap: {
 ### Clip từ video ref (kênh gửi video giới thiệu / flycam)
 - Tìm điểm cắt cảnh: `ffmpeg -i ref.mp4 -vf "select='gt(scene,0.25)',showinfo" -f null - 2>&1 | grep -oE 'pts_time:[0-9.]+'`; xem nhanh bằng ảnh ghép `fps=2,scale=480:-1,tile=4x3`.
 - Chọn cảnh khớp ý từng đoạn (mẫu pt001: tháp nhìn từ biển → đoạn dự án · quảng trường trắng → "thành phố trắng" · hồ tạo sóng → công viên nước · TTTM → "theo quy hoạch" · flycam thành phố → môi trường sống). Cảnh không có trong kịch bản (vd cảng) → bỏ.
-- Cắt lùi vào trong 2 khung so với điểm cắt; bỏ tiếng; 1280×720. **Sau khi có giọng + `sec`**, làm chậm cho đủ độ dài đoạn (cộng 0,5s dư):
-  `ffmpeg -i raw.mp4 -an -vf "setpts=<sec_đoạn/độ_dài_cảnh>*PTS,minterpolate=fps=30:mi_mode=mci,scale=1280:720" -c:v libx264 -crf 20 -pix_fmt yuv420p public/bds/<pt>/ref-<tên>.mp4`
+- **Kiểm tra khung lặp trước** (phim phối cảnh hay là 24fps đóng vào file 30fps → cứ 5 khung có 1 khung lặp → làm chậm sẽ KHỰNG):
+  `ffmpeg -ss 5 -t 1 -i ref.mp4 -vf "tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-" -f null - | grep -o 'YAVG=[0-9.]*'`
+  → cứ cách 4 số lại có số ≈ 0 = 24fps đóng 30fps → thêm `decimate=cycle=5,setpts=N/(24*TB)` để lấy lại đúng 24 khung thật.
+- Cắt lùi vào trong 2 khung so với điểm cắt; bỏ tiếng; 1280×720. **Sau khi có giọng + `sec`**, làm chậm từ khung thật, nội suy ra 30fps (khớp video, không lặp khung):
+  `ffmpeg -ss <đầu> -to <cuối> -i ref.mp4 -an -vf "decimate=cycle=5,setpts=N/(24*TB),scale=1280:720" -r 24 cut24.mp4`
+  `ffmpeg -i cut24.mp4 -an -vf "setpts=<(sec_đoạn+0,5)/độ_dài_cut24>*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none" -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p public/bds/<pt>/ref-<tên>.mp4`
+  Soát lại bằng lệnh tblend ở trên: không còn số ≈ 0 (pt001: trước 22–47 khung đứng/clip → sau 0).
   (cảnh ngắn hơn ~1/3 đoạn thì chậm quá → dùng cho đoạn ngắn hoặc bỏ).
 - `media: {kind: 'video', src: 'bds/<pt>/ref-<tên>.mp4', credit: 'Phim phối cảnh … (không phải ảnh thật) · Video: tổng hợp'}`; ghi bảng clip vào CREDITS.md.
 - Công trình ĐÃ vận hành mà chỉ có phim phối cảnh → vẫn ghi "phối cảnh" trong credit.
