@@ -16,11 +16,37 @@ export const pt001: Episode = {
   source: ['Nguồn: The Investor, Tiền Phong,', 'SGGP, sàn môi giới · Ảnh minh hoạ'],
   title: {
     headline: ['Blanca City', '37.000 tỷ bên biển:', 'người mua cần biết gì?'],
-    sec: 6.0, // = hết câu hook (canh lại theo mốc giọng)
-    media: {kind: 'image', src: 'bds/pt001/vung-tau-beach-vertical.jpg', credit: 'Biển Bãi Sau, Vũng Tàu · Ảnh minh hoạ', focus: '50% 40%'},
+    sec: 6.6, // = hết câu hook (canh lại theo mốc giọng) — mở đầu zoom bản đồ cần ≥ 6,4s
+    media: {kind: 'image', src: 'bds/pt001/casa-villa.jpg', credit: 'Nhà mẫu phân khu Casa · Ảnh: tổng hợp', focus: '33% 50%'},
+  },
+  // Mở đầu: bản đồ VN → ghim Vũng Tàu → phối cảnh Blanca City nở ra từ ghim, zoom vào khu thấp tầng → căn villa dựng 3D từ đất
+  hookMap: {
+    // bản đồ vector (scripts/bds-vnmap.py): cả nước + Hoàng Sa, Trường Sa → Vũng Tàu → khu Blanca City (đường 3/2, Bãi Sau)
+    map: {
+      vector: true,
+      startAt: [108.6, 15.6],
+      at: [107.125, 10.365],
+      spanKm: [1700, 6],
+      label: 'VŨNG TÀU',
+      sub: 'NAY THUỘC TP.HCM',
+    },
+    site: {
+      media: {kind: 'image', src: 'bds/pt001/blanca-aerial.jpg'},
+      size: [1700, 956],
+      at: [69, 36],
+      zoom: [0.3, 5],
+      label: 'BLANCA CITY',
+      sub: 'KHOẢNG 96 HA',
+    },
+    build: {
+      media: {kind: 'image', src: 'bds/pt001/casa-villa.jpg', credit: 'Nhà mẫu phân khu Casa · Ảnh: tổng hợp', focus: '33% 50%'},
+      lines: 'bds/pt001/casa-villa-lines.png',
+      outline: [[6, 70], [62, 70], [70, 76], [2, 78]],
+      labels: [{text: 'PHÂN KHU CASA', at: [50, 18]}],
+    },
   },
   cover: {
-    media: {kind: 'image', src: 'bds/pt001/bai-sau-1.jpg', focus: '50% 50%'},
+    media: {kind: 'image', src: 'bds/pt001/blanca-aerial.jpg', focus: '50% 50%'},
     big: '37.000',
     over: ['TỶ', 'ĐỒNG'],
     kicker: 'Đô thị biển khoảng 96 ha · Sun Group',
@@ -68,23 +94,23 @@ export const pt001: Episode = {
   // sec = thời lượng từng đoạn, canh theo mốc kết thúc câu của voice (điền sau khi tạo giọng)
   segments: [
     {
-      media: {kind: 'image', src: 'bds/pt001/bai-sau-1.jpg', credit: 'Biển Bãi Sau, Vũng Tàu · Ảnh minh hoạ'},
+      media: {kind: 'image', src: 'bds/pt001/blanca-aerial.jpg', credit: 'Phối cảnh Blanca City · Ảnh: tổng hợp'},
       sec: 7.5,
       kinetic: 'Blanca City · Sun Group\n# ==96 ha== sát biển\nkhởi công 5/2025',
       facts: [{label: 'VỐN', value: 'KHOẢNG 37.000 TỶ'}],
     },
     {
-      media: {kind: 'image', src: 'bds/pt001/towers.jpg', credit: 'Ảnh minh hoạ'},
+      media: {kind: 'image', src: 'bds/pt001/blanca-aerial.jpg', credit: 'Phối cảnh Blanca City · Ảnh: tổng hợp', focus: '50% 15%'},
       sec: 7.0,
       kinetic: '# 6 tòa tháp\ncao ==34–40 tầng==\nkhoảng 13.000 cư dân',
     },
     {
-      media: {kind: 'image', src: 'bds/pt001/expressway.jpg', credit: 'Ảnh minh hoạ'},
+      media: {kind: 'image', src: 'bds/pt001/bai-sau-1.jpg', credit: 'Biển Bãi Sau, Vũng Tàu · Ảnh minh hoạ'},
       sec: 7.5,
       kinetic: 'Cao tốc Biên Hòa – Vũng Tàu\n# ==thông xe== 5/2026\nVũng Tàu nay thuộc TP.HCM',
     },
     {
-      media: {kind: 'image', src: 'bds/pt001/apartment.jpg', credit: 'Ảnh minh hoạ'},
+      media: {kind: 'image', src: 'bds/pt001/casa-render.jpg', credit: 'Phối cảnh phân khu Casa · Ảnh: tổng hợp'},
       sec: 7.0,
       kinetic: '# Giá bao nhiêu?\nstudio từ ==khoảng 3 tỷ==\n2 phòng ngủ: 6–7 tỷ',
       facts: [{label: 'MÔI GIỚI', value: 'KHOẢNG 94 TRIỆU/M²'}],
@@ -95,13 +121,13 @@ export const pt001: Episode = {
       kinetic: '# Nhưng…\ncó ==3 điều==\ncần xem kỹ',
     },
     {
-      media: {kind: 'image', src: 'bds/pt001/towers.jpg', credit: 'Ảnh minh hoạ', focus: '50% 20%'},
+      media: {kind: 'image', src: 'bds/pt001/casa-villa.jpg', credit: 'Nhà mẫu phân khu Casa · Ảnh: tổng hợp'},
       sec: 7.0,
       kinetic: '# 1 · Thời hạn sở hữu\nBlanca: ==50 năm==\nBeacon, Casa: lâu dài',
       doodle: 'circle',
     },
     {
-      media: {kind: 'image', src: 'bds/pt001/contract.jpg', credit: 'Ảnh minh hoạ'},
+      media: {kind: 'image', src: 'bds/pt001/casa-render.jpg', credit: 'Phối cảnh (không phải ảnh thật) · Ảnh: tổng hợp', focus: '70% 50%'},
       sec: 6.0,
       kinetic: '# 2 · Mốc bàn giao\nđọc ==trong hợp đồng==\nkhông phải tờ rơi',
       doodle: 'underline',

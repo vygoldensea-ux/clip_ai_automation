@@ -6,11 +6,12 @@
  * Dữ liệu: `ep.cover`, `ep.hook3d` (xem types.ts). Không sửa file này khi ra tập mới.
  */
 import React from 'react';
-import {AbsoluteFill, Img, interpolate, Easing, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, interpolate, Easing, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 
 import {COLOR, FONT, SAFE, SAFE_W, SAFE_Y, SERIES} from './brand';
 import {CreditTag, DateTag, LogoBug, MediaView, SeriesLabel, Sfx, SourceLabel, TEXT_SHADOW, clamp, fadeUp} from './parts';
-import type {Cover, Episode, Hook3D, ScreenPt} from './types';
+import {VectorMap, project, toScreen} from './map';
+import type {Cover, Episode, Hook3D, HookMap, MapStage, ScreenPt, ZoomStage} from './types';
 
 /** Cỡ chữ để 1 dòng vừa `width` px (Goldman in hoa ≈ 0.68em/ký tự) */
 export const fitSize = (text: string, width: number, max: number, min = 30, em = 0.68) =>
@@ -319,7 +320,7 @@ export const TitleOverlay: React.FC<{ep: Episode; start: number; credit?: string
         <LogoBug size={0.8} />
       </div>
       <div style={{position: 'absolute', left: SAFE.left, top: labelTop}}>
-        <SeriesLabel series={ep.series} start={start} />
+        <SeriesLabel series={ep.series} start={start} onDark />
       </div>
       <Sfx name="pop" at={start} volume={0.4} />
       <div style={{position: 'absolute', left: SAFE.left, top: dateTop, ...fadeUp(frame, start + 4, 8, 10)}}>
@@ -349,5 +350,211 @@ export const TitleOverlay: React.FC<{ep: Episode; start: number; credit?: string
         <CreditTag text={credit} style={{left: SAFE.left, top: labelTop - 44, maxWidth: 860}} />
       </div>
     </>
+  );
+};
+
+// ─── MỞ ĐẦU ZOOM BẢN ĐỒ (Phân tích / dự án) ──────────────────────────────────
+// bản đồ → ghim thành phố → ảnh toàn cảnh dự án nở ra từ ghim, zoom vào 1 căn → căn nhà dựng 3D từ đất (Hook3DCard) → tiêu đề
+
+/** Mốc khung hình của 3 cảnh */
+const M = {map: [0, 50], site: [40, 90], build: 82} as const;
+/** Thời lượng tối thiểu của mở đầu zoom bản đồ (giây) = cảnh dựng 3D bắt đầu + đủ cho tiêu đề */
+export const HOOKMAP_MIN_SEC = (M.build + 110) / 30;
+
+/** Độ phóng log-tuyến tính của 1 cảnh tại `frame` (dùng chung để bản đồ phía sau zoom khớp ảnh dự án) */
+const zoomAt = (frame: number, range: readonly [number, number], zoom: [number, number]) => {
+  const p = interpolate(frame, range as unknown as number[], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  return Math.exp(Math.log(zoom[0]) + (Math.log(zoom[1]) - Math.log(zoom[0])) * p);
+};
+
+/** Bản đồ vector: camera bay từ cả nước vào điểm `at` (điểm đích trôi dần về giữa màn), rồi zoom tiếp khớp ảnh dự án */
+const VectorZoom: React.FC<{stage: MapStage; site: ZoomStage; fade: [number, number, number, number]}> = ({stage, site, fade}) => {
+  const frame = useCurrentFrame();
+  const [s0, s1] = stage.spanKm;
+  const p = interpolate(frame, M.map as unknown as number[], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  let span = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * p);
+  // sau cảnh bản đồ: zoom tiếp đúng nhịp ảnh dự án phía trước → không lộ nền đen
+  if (frame > M.map[1]) span = s1 * (zoomAt(M.map[1], M.site, site.zoom) / zoomAt(Math.min(frame, 80), M.site, site.zoom));
+  const a = project(stage.at);
+  const b = project(stage.startAt);
+  // lệch tâm co theo (span/s0)^1.7 → điểm đích tiến dần về giữa màn khi zoom (đường bay mượt, không giật)
+  const k = Math.pow(span / s0, 1.7);
+  const view = {c: [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k] as [number, number], span};
+  return (
+    <AbsoluteFill style={{opacity: interpolate(frame, fade, [0, 1, 1, 0], clamp)}}>
+      <VectorMap view={view} />
+    </AbsoluteFill>
+  );
+};
+
+/** Vị trí màn hình của điểm đích bản đồ vector tại `frame` (cho ghim + nhãn đi theo) */
+const vectorPinAt = (stage: MapStage, frame: number): [number, number] => {
+  const [s0, s1] = stage.spanKm;
+  const p = interpolate(frame, M.map as unknown as number[], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const span = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * p);
+  const a = project(stage.at);
+  const b = project(stage.startAt);
+  const k = Math.pow(span / s0, 1.7);
+  return toScreen({c: [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], span}, stage.at);
+};
+
+const ZoomLayer: React.FC<{stage: ZoomStage; range: readonly [number, number]; fade: [number, number, number, number]; anchorMove?: boolean}> = ({
+  stage,
+  range,
+  fade,
+  anchorMove,
+}) => {
+  const frame = useCurrentFrame();
+  const [w, h] = stage.size;
+  const contain = Math.min(1080 / w, 1920 / h);
+  const p = interpolate(frame, range as unknown as number[], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  // zoom theo thang log cho cảm giác "lao vào" đều
+  const s = contain * Math.exp(Math.log(stage.zoom[0]) + (Math.log(stage.zoom[1]) - Math.log(stage.zoom[0])) * p);
+  const from = stage.startAt ?? stage.at;
+  const ap = anchorMove ? interpolate(p, [0, 0.7], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)}) : 1;
+  const ax = ((from[0] + (stage.at[0] - from[0]) * ap) / 100) * w;
+  const ay = ((from[1] + (stage.at[1] - from[1]) * ap) / 100) * h;
+  const op = interpolate(frame, fade, [0, 1, 1, 0], clamp);
+  return (
+    <AbsoluteFill style={{opacity: op, overflow: 'hidden'}}>
+      <Img
+        src={staticFile(stage.media.src)}
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          width: w,
+          height: h,
+          maxWidth: 'none',
+          transformOrigin: '0 0',
+          transform: `translate(${540 - ax * s}px, ${960 - ay * s}px) scale(${s})`,
+          boxShadow: stage.zoom[0] < 1 ? '0 0 0 3px rgba(242,194,48,0.9), 0 30px 80px rgba(0,0,0,0.6)' : undefined,
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+/** Ghim vàng + nhãn ở giữa màn (điểm zoom luôn được kéo về giữa) */
+const ZoomPin: React.FC<{label?: string; sub?: string; pin?: boolean; start: number; end: number; at?: [number, number]}> = ({
+  label,
+  sub,
+  pin,
+  start,
+  end,
+  at = [540, 960],
+}) => {
+  const [px, py] = at;
+  // nhãn đi theo ghim nhưng không ra khỏi safe zone
+  const labelTop = Math.min((pin ? py + 50 : 1120), SAFE_Y - (sub ? 150 : 90));
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const p = spring({frame: frame - start, fps, config: {damping: 13, stiffness: 170}});
+  const out = interpolate(frame, [end - 6, end], [1, 0], clamp);
+  const pulse = (frame - start) / 18;
+  return (
+    <AbsoluteFill style={{opacity: out}}>
+      {pin ? (
+        <>
+          <div
+            style={{
+              position: 'absolute',
+              left: px - 60,
+              top: py - 60,
+              width: 120,
+              height: 120,
+              borderRadius: '50%',
+              border: `4px solid ${COLOR.goldGlow}`,
+              opacity: p * (1 - (pulse % 1)),
+              transform: `scale(${0.4 + (pulse % 1) * 1.2})`,
+            }}
+          />
+          <div
+            style={{
+              position: 'absolute',
+              left: px - 16,
+              top: py - 16,
+              width: 32,
+              height: 32,
+              borderRadius: '50%',
+              background: COLOR.gold,
+              border: `5px solid ${COLOR.white}`,
+              boxShadow: `0 0 24px ${COLOR.gold}`,
+              transform: `scale(${p})`,
+            }}
+          />
+        </>
+      ) : null}
+      {label ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: SAFE.left,
+            right: SAFE.right,
+            top: labelTop,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 10,
+            opacity: p,
+            transform: `translateY(${(1 - p) * 30}px)`,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: FONT,
+              fontWeight: 700,
+              fontSize: 54,
+              color: COLOR.goldGlow,
+              background: 'rgba(10,10,10,0.78)',
+              border: `3px solid ${COLOR.gold}`,
+              padding: '8px 26px',
+              letterSpacing: 2,
+              whiteSpace: 'nowrap',
+              boxShadow: `0 0 26px ${COLOR.gold}88`,
+            }}
+          >
+            {label}
+          </div>
+          {sub ? (
+            <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 34, color: COLOR.black, background: COLOR.gold, padding: '6px 18px', whiteSpace: 'nowrap'}}>{sub}</div>
+          ) : null}
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+export const HookMapCard: React.FC<{ep: Episode; hook: HookMap}> = ({ep, hook}) => {
+  const frame = useCurrentFrame();
+  const buildIn = interpolate(frame, [M.build, M.build + 8], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{background: COLOR.black}}>
+      {/* 1. Bản đồ → zoom vào thành phố */}
+      {'vector' in hook.map ? (
+        <>
+          <VectorZoom stage={hook.map} site={hook.site} fade={[-1, 0, 78, 80]} />
+          <ZoomPin label={hook.map.label} sub={hook.map.sub} pin={hook.map.pin ?? true} start={M.map[0] + 14} end={M.site[0] + 8} at={vectorPinAt(hook.map, frame)} />
+        </>
+      ) : (
+        <>
+          <ZoomLayer stage={hook.map} range={M.map} fade={[-1, 0, M.site[0] + 4, M.site[0] + 14]} anchorMove />
+          <ZoomPin label={hook.map.label} sub={hook.map.sub} pin={hook.map.pin ?? true} start={M.map[0] + 16} end={M.site[0] + 8} />
+        </>
+      )}
+      {/* 2. Ảnh toàn cảnh dự án nở ra từ ghim → zoom vào 1 căn */}
+      <ZoomLayer stage={hook.site} range={M.site} fade={[M.site[0], M.site[0] + 8, M.build, M.build + 8]} />
+      <ZoomPin label={hook.site.label} sub={hook.site.sub} pin={hook.site.pin ?? false} start={M.site[0] + 14} end={M.build + 2} />
+      {/* 3. Căn nhà dựng 3D từ đất + tiêu đề */}
+      <Sequence from={M.build} layout="none">
+        <AbsoluteFill style={{opacity: buildIn}}>
+          <Hook3DCard ep={ep} hook={hook.build} />
+        </AbsoluteFill>
+      </Sequence>
+      <Sfx name="whoosh" at={M.map[0] + 2} volume={0.4} />
+      <Sfx name="pop" at={M.map[0] + 16} volume={0.4} />
+      <Sfx name="whoosh" at={M.site[0]} volume={0.45} />
+      <Sfx name="pop" at={M.site[0] + 14} volume={0.4} />
+    </AbsoluteFill>
   );
 };

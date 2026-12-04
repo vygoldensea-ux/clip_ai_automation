@@ -12,7 +12,7 @@ import type {CalculateMetadataFunction} from 'remotion';
 
 import {BRAND, COLOR, FPS, SAFE, SAFE_Y, SERIES, FONT, fontCss} from './brand';
 import {AnalysisSegment, AnalysisTitle} from './analysis';
-import {CoverCard, Hook3DCard, TitleOverlay} from './intro';
+import {CoverCard, Hook3DCard, HookMapCard, HOOKMAP_MIN_SEC, TitleOverlay} from './intro';
 import {
   BandMedia,
   Captions,
@@ -47,7 +47,7 @@ const BELOW = BAND_TOP + BAND_H + 24; // 1244 — chỗ cho phụ đề / thẻ 
 
 export const episodeFrames = (ep: Episode) => {
   const cover = ep.cover ? Math.round(COVER_SEC * FPS) : 0;
-  const titleSec = Math.max(ep.title.sec ?? TITLE_SEC, ep.hook3d ? HOOK3D_MIN_SEC : 0);
+  const titleSec = Math.max(ep.title.sec ?? TITLE_SEC, ep.hookMap ? HOOKMAP_MIN_SEC : ep.hook3d ? HOOK3D_MIN_SEC : 0);
   const title = Math.round(titleSec * FPS);
   const planned = ep.segments.reduce((a, s) => a + s.sec, 0);
   // Có voiceSec → co giãn segment để title + segments = voice + 0.6s đệm
@@ -200,7 +200,7 @@ export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
         </Sequence>
       ) : null}
       <Sequence from={f.cover} durationInFrames={f.title}>
-        {ep.hook3d ? <Hook3DCard ep={ep} hook={ep.hook3d} /> : ep.series === 'analysis' ? <AnalysisTitle ep={ep} /> : <TitleCard ep={ep} />}
+        {ep.hookMap ? <HookMapCard ep={ep} hook={ep.hookMap} /> : ep.hook3d ? <Hook3DCard ep={ep} hook={ep.hook3d} /> : ep.series === 'analysis' ? <AnalysisTitle ep={ep} /> : <TitleCard ep={ep} />}
       </Sequence>
       {ep.segments.map((seg, i) => {
         const from = cursor;

@@ -119,6 +119,53 @@ export type Hook3D = {
   labels?: {text: string; at: ScreenPt}[];
 };
 
+/** 1 cảnh zoom trong mở đầu bản đồ (hookMap) */
+export type ZoomStage = {
+  /** Ảnh (bản đồ, ảnh toàn cảnh dự án…) */
+  media: Media;
+  /** Kích thước gốc của ảnh [rộng, cao] px — để tính zoom chính xác */
+  size: [number, number];
+  /** Điểm zoom tới, % theo ẢNH (không phải màn hình), vd Vũng Tàu trên bản đồ VN [51.2, 82.3] */
+  at: ScreenPt;
+  /** Điểm nhìn lúc bắt đầu (% ảnh) — bỏ trống = bằng `at` */
+  startAt?: ScreenPt;
+  /** Độ phóng lúc đầu / lúc cuối, so với kiểu "vừa khung" (contain) — vd 2.8 → 10 */
+  zoom: [number, number];
+  /** Nhãn vàng hiện ở điểm zoom, vd 'VŨNG TÀU' */
+  label?: string;
+  /** Dòng phụ dưới nhãn, vd 'KHOẢNG 96 HA' */
+  sub?: string;
+  /** Có ghim (chấm vàng nhấp nháy) tại điểm zoom */
+  pin?: boolean;
+};
+
+/** Cảnh bản đồ VECTOR Việt Nam (sắc nét ở mọi mức zoom) — dữ liệu `python3 scripts/bds-vnmap.py` */
+export type MapStage = {
+  vector: true;
+  /** Tâm khung lúc đầu [kinh độ, vĩ độ] — vd cả nước + Hoàng Sa, Trường Sa: [108.6, 15.6] */
+  startAt: [number, number];
+  /** Điểm zoom tới [kinh độ, vĩ độ] — vd Blanca City [107.125, 10.365] */
+  at: [number, number];
+  /** Bề ngang khung nhìn (km) lúc đầu / cuối — vd [1700, 6] */
+  spanKm: [number, number];
+  label?: string;
+  sub?: string;
+  pin?: boolean;
+};
+
+/**
+ * Mở đầu "zoom bản đồ" (Phân tích / dự án): bản đồ → zoom vào thành phố (ghim + nhãn)
+ * → ảnh toàn cảnh dự án hiện ra từ chỗ ghim, zoom vào 1 căn → căn nhà dựng 3D từ mặt đất (dùng lại Hook3D) → tiêu đề.
+ * Cần title.sec ≥ 6s.
+ */
+export type HookMap = {
+  /** Bản đồ: vector (khuyên dùng, không vỡ nét) hoặc ảnh */
+  map: MapStage | ZoomStage;
+  site: ZoomStage;
+  /** Căn nhà dựng 3D từ đất lên: đường bao móng → nét vàng mọc lên → ảnh thật (như hook3d) */
+  build: Hook3D;
+};
+
 export type Episode = {
   /** Mã tập, dùng cho tên file render — ví dụ 'ep001' */
   id: string;
@@ -142,6 +189,8 @@ export type Episode = {
   cover?: Cover;
   /** Mở đầu mô hình 3D (thay title card thường) */
   hook3d?: Hook3D;
+  /** Mở đầu zoom bản đồ → dự án → căn nhà dựng 3D (thay title card) */
+  hookMap?: HookMap;
   segments: Segment[];
   /** Kịch bản voice đã chốt — gửi NGUYÊN VĂN cho npm run voice:bds */
   script?: string;

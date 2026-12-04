@@ -74,9 +74,11 @@ export const Label: React.FC<{
   );
 };
 
-export const SeriesLabel: React.FC<{series: Series; start?: number; fontSize?: number}> = ({series, start, fontSize}) => {
+export const SeriesLabel: React.FC<{series: Series; start?: number; fontSize?: number; onDark?: boolean}> = ({series, start, fontSize, onDark}) => {
   const t = SERIES[series];
-  return <Label text={t.tag} bg={t.labelBg} ink={t.labelInk} border={t.labelBorder} start={start} fontSize={fontSize} />;
+  // nhãn nền đen (Phân tích) đặt trên nền tối → viền trắng cho nổi
+  const border = onDark && t.labelBg === COLOR.black ? COLOR.white : t.labelBorder;
+  return <Label text={t.tag} bg={t.labelBg} ink={t.labelInk} border={border} start={start} fontSize={fontSize} />;
 };
 
 // ─── MEDIA ───────────────────────────────────────────────────────────────────
