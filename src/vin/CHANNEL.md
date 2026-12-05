@@ -49,6 +49,7 @@ Từ khoá bọc `**…**` → tô vạch vàng, chữ đỏ.
    - Chữ trên thẻ ≤ ~200 ký tự; chữ đọc khác chữ hiện (số, tiếng Anh, viết tắt) → ghi `say`.
    - Ảnh chụp từ điện thoại (độ phân giải cao) cho chữ nét nhất; ảnh nhiều bình luận → cắt mỗi bình luận 1 file.
    - **Ảnh chụp màn hình bài đăng / bình luận** (kiểu mẫu): `shot: 'shot-01.png'` → hiện NGUYÊN ẢNH trong giấy xé trắng; `text` chép lại nội dung, `say` bản đọc trơn (t → tôi, ko → không, c.an → công an…). Xem `ep02-o-mot-minh.ts`.
+   - **Che avatar + tên người bình luận** (từ tập 4): sau khi cắt, chạy `python3 scripts/vin-anon.py public/vin/<id>/shot-XX.jpg …` cho mọi bình luận của người khác (avatar khảm mờ, tên phủ thanh xám). Giữ nguyên bình luận của chính trang Vũ Trụ Nhà Vin và bài đăng gốc. Chỉ chạy 1 lần trên ảnh cắt gốc. Không đọc tên người bình luận trong `say`.
    - Ảnh minh hoạ trong thẻ: `image: 'img-01.jpg'` (đặt ở `public/vin/<id>/`) + `credit`.
    - Số liệu phải có nguồn (`refs`); không bịa bài đăng / lời của người thật — thẻ đứng tên kênh.
 2. Giọng: `npm run voice:vieneu -- --channel vin --episode <id>` (viết tắt `npm run voice:vin -- --episode <id>`) → `public/vin/<id>/line-XX.wav` + tự ghi độ dài vào `src/vin/voice-durations.ts`.
