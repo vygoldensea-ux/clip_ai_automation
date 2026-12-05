@@ -12,7 +12,7 @@ Mở bằng ngôi sao lớn nhất (Ronaldo) → đối thủ (Messi) → góc �
 | 1 | Thứ Ba 01/12/2026 | Cristiano Ronaldo | Nghịch lý: xây xong nhà 35 triệu euro rồi lại muốn bán (kể chuyện kiểu Rick's Clips) | "Ronaldo vừa xây xong… nhưng vài tuần sau, anh muốn bán nó" |
 | 2 | Thứ Năm 03/12/2026 | Lionel Messi | Đối trọng với tập 1 — kéo khán giả xem tiếp | "Nếu Ronaldo chọn Bồ Đào Nha, thì Messi lại chọn nước Mỹ" |
 | 3 | Thứ Bảy 05/12/2026 | David & Victoria Beckham | Góc đầu tư: mua – bán – chênh lệch | "Không chỉ đá bóng giỏi, Beckham còn rất biết đầu tư" |
-| 4 | Thứ Hai 07/12/2026 | Taylor Swift | Tương tác cao: câu đố bài hát ở cuối | "Taylor Swift trả toàn bộ bằng tiền mặt" |
+| 4 | Thứ Hai 07/12/2026 | Taylor Swift | Câu đố bài hát + "thuế Taylor Swift" | "Trả tiền mặt 17,75 triệu đô" |
 | 5 | Thứ Tư 09/12/2026 | Beyoncé & Jay-Z | Kỷ lục giá — tập đỉnh của mùa | "Giao dịch nhà ở đắt nhất lịch sử California" |
 | 6 | Thứ Sáu 11/12/2026 | Mark Zuckerberg | Tò mò / bí ẩn: "hầm trú ẩn" | "Khu nghỉ 270 triệu USD có gì?" |
 | 7 | Chủ Nhật 13/12/2026 | Elon Musk | Twist kết mùa — ngược hẳn 6 tập trước | "Tỷ phú bán sạch biệt thự để ở nhà 50.000 USD?" |
@@ -128,31 +128,18 @@ Mở bằng ngôi sao lớn nhất (Ronaldo) → đối thủ (Messi) → góc �
 
 ---
 
-## Tập 4 · Taylor Swift
+## Tập 4 · Taylor Swift — ✅ ĐÃ LÀM (05/12/2026, bộ edit ep003, giọng 1,3×, 70s)
 
-**Tiêu đề trên màn hình:** Taylor Swift / trả tiền mặt / mua nhà 17,75 triệu USD
+**Tiêu đề trên màn hình:** Taylor Swift mua nhà / hơn 460 tỷ tiền mặt, / "Thuế Taylor Swift"?
 
-**Lời voice (gửi nguyên văn):**
+**Góc khai thác (đã đổi):** trả tiền mặt → chủ cũ Harkness + câu đố bài hát → cú lật "Nhưng": "thuế Taylor Swift" của Rhode Island (từ 07/2026).
+Lời voice, nguồn, thời gian: `src/bds/episodes/s1-nha-cua-sao.ts` (ep004) · ảnh + bảng kiểm chứng: `public/bds/ep004/CREDITS.md`.
 
-> Năm hai nghìn không trăm mười ba, Taylor Swift mua một căn biệt thự ở Watch Hill, bang Rhode Island, với giá mười bảy phẩy bảy lăm triệu đô la Mỹ, hơn bốn trăm bốn mươi tỷ đồng, và theo báo chí Mỹ, cô trả toàn bộ bằng tiền mặt. Căn nhà có tên High Watch, hay còn gọi là Holiday House, nằm ở điểm cao nhất của Watch Hill, trên khu đất khoảng hai héc ta với hơn hai trăm mét bờ biển. Biệt thự ba tầng, bảy phòng ngủ, có hồ bơi lớn và nhìn thẳng ra ngọn hải đăng Watch Hill. Đây từng được xem là căn nhà riêng đắt nhất bang Rhode Island. Taylor Swift thường tổ chức tiệc ngày Quốc khánh Mỹ ở đây cùng hội bạn nổi tiếng, và cô còn viết hẳn một bài hát lấy cảm hứng từ lịch sử căn nhà. Bạn có biết đó là bài nào không? Bình luận đáp án nhé.
+**Caption đăng bài:** Taylor Swift trả tiền mặt 17,75 triệu đô mua biệt thự trên đồi ở Rhode Island 🌊 Giờ cả bang có hẳn một sắc thuế được báo Mỹ gọi là "thuế Taylor Swift" 😳 Đố bạn: bài hát Taylor viết về bà chủ cũ của căn nhà tên là gì? 👇
 
-**Shot list & thẻ số liệu**
+**Hashtag:** #taylorswift #swifties #nhacuasao #batdongsan #vutrubds #biethu
 
-| # | Giây | Cảnh cần tìm | Thẻ số liệu |
-|---|---|---|---|
-| 1 | 4s | Taylor Swift trên sân khấu (clip) | — |
-| 2 | 9s | Biệt thự High Watch nhìn từ biển (ảnh) | MUA: 2013 · 17,75 TRIỆU USD · THANH TOÁN: TIỀN MẶT |
-| 3 | 8s | Biệt thự trên đỉnh đồi Watch Hill (ảnh) | KHU ĐẤT: KHOẢNG 2,1 HA · BỜ BIỂN: HƠN 200 M |
-| 4 | 6s | Hải đăng Watch Hill / hồ bơi (ảnh) | QUY MÔ: 3 TẦNG · 7 PHÒNG NGỦ |
-| 5 | 4s | Toàn cảnh Watch Hill (ảnh) | — |
-| 6 | 8s | Tiệc 4/7 của Taylor Swift (ảnh) | — |
-| 7 | 4s | Taylor Swift / cảnh kết (clip) | — |
-
-**Caption đăng bài:** Taylor Swift trả tiền mặt 17,75 triệu USD mua biệt thự ven biển 🌊 Đoán xem bài hát nào lấy cảm hứng từ căn nhà này?
-
-**Hashtag:** #taylorswift #swifties #nhacuasao #biethu #vutrubds
-
-**⚠️ Kiểm chứng:** Đáp án câu đố: "The Last Great American Dynasty" (album folklore, 2020) — ghim bình luận sau 24h. Năm xây dựng các báo lệch → không nêu. "Đắt nhất bang" là theo Wikipedia, dùng "từng được xem là".
+**⚠️ Kiểm chứng:** Đáp án câu đố: "The Last Great American Dynasty" (album folklore, 2020) — ghim bình luận sau 24h. Bản nháp cũ sai quy đổi (440 → hơn 460 tỷ) và có số phòng ngủ lệch nguồn → đã bỏ. Khoản thuế khoảng 136.000 USD/năm là ước tính của báo.
 
 **Nguồn:**
 - https://en.wikipedia.org/wiki/High_Watch

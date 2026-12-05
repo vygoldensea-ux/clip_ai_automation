@@ -379,7 +379,7 @@ export const ep004: Episode = {
   source: ['Nguồn: Boston Globe, NHPR,', 'báo Mỹ · Ảnh tổng hợp'],
   title: {
     headline: ['Taylor Swift mua nhà', 'hơn 460 tỷ tiền mặt,', '“Thuế Taylor Swift”?'],
-    sec: 6.0, // TẠM — điền mốc hết 2 câu hook sau khi tạo giọng (≥ 3,2s cho 3D)
+    sec: 6.08, // = hết 3 câu hook (giọng 1,3×) — mở đầu 3D cần ≥ 3,2s
   },
   // Ảnh bìa 0,2s — số to vàng + ngôi sao xoá nền + tên to (bộ edit ep003)
   cover: {
@@ -445,68 +445,70 @@ export const ep004: Episode = {
     'https://www.yahoo.com/lifestyle/taylor-swift-reportedly-spending-1-175616089.html',
     'https://www.golocalprov.com/business/exclusive-photo-of-construction-on-taylor-swifts-watch-hill-estate',
   ],
-  // sec TẠM theo câu — canh lại theo "Mốc kết thúc câu" sau khi tạo giọng
+  // sec = khoảng giữa 2 mốc kết thúc câu của voice (VieNeu --speed 1.3, 65.7s):
+  // 1.48 2.61 6.08 | 10.79 | 14.09 16.52 | 18.11 19.17 | 21.68 | 24.05 26.02 | 27.73 31.62 | 35.2 | 36.98 39.85 | 42.32 | 46.49 48.01 | 52.47 | 55.33 | 57.3 59.34 | 61.82 65.75 (+0.6 đệm)
   segments: [
     {
       media: {kind: 'image', src: 'bds/ep004/holiday-house.jpg', credit: 'Biệt thự High Watch (căn trắng trên đồi) · JJBers / CC BY 2.0', focus: '25% 45%'},
-      sec: 6,
+      sec: 4.71,
       facts: [{label: 'MUA', value: '2013 · 17,75 TRIỆU USD'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep004/holiday-house.jpg', credit: 'Biệt thự High Watch · JJBers / CC BY 2.0', focus: '20% 45%', zoom: 1.6},
-      sec: 6,
+      sec: 5.73,
       facts: [{label: 'THANH TOÁN', value: 'TIỀN MẶT (THEO BÁO MỸ)'}, {label: 'QUY ĐỔI', value: 'HƠN 460 TỶ ĐỒNG'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep004/napatree.jpg', credit: 'Bờ biển Napatree Point, Watch Hill · Ảnh minh hoạ · Jemrija / CC BY 4.0', focus: '50% 50%'},
-      sec: 4,
+      sec: 2.65,
       facts: [{label: 'KHU ĐẤT', value: 'KHOẢNG 2 HA · ĐỈNH ĐỒI'}, {label: 'BỜ BIỂN', value: 'HƠN 200 M'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep004/high-watch-vertical.jpg', credit: 'Biệt thự High Watch · JJBers / CC BY 2.0', focus: '40% 33%', zoom: 1.3},
-      sec: 4,
+      sec: 2.51,
       facts: [{label: 'NHÀ', value: 'HƠN 1.000 M²'}, {label: 'XÂY', value: 'KHOẢNG NĂM 1930'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep004/watch-hill-lighthouse.jpg', credit: 'Hải đăng Watch Hill · Ảnh minh hoạ · Timothy Burling / CC BY 2.0', focus: '60% 50%'},
-      sec: 5,
-      facts: [{label: 'TAYLOR GIỮ NHÀ', value: 'HƠN 13 NĂM'}],
+      sec: 4.34,
+      facts: [{label: 'ĐÃ GIỮ NHÀ', value: 'HƠN 13 NĂM'}],
     },
-    {media: {kind: 'image', src: 'bds/ep004/watch-hill-postcard.jpg', credit: 'Watch Hill, bưu thiếp khoảng 1930–1945 · Ảnh minh hoạ · Public domain', focus: '50% 50%'}, sec: 2.5},
     {
-      media: {kind: 'image', src: 'bds/ep004/watch-hill-postcard.jpg', credit: 'Watch Hill, bưu thiếp khoảng 1930–1945 · Ảnh minh hoạ · Public domain', focus: '70% 40%', zoom: 1.5},
-      sec: 4.5,
+      media: {kind: 'image', src: 'bds/ep004/watch-hill-postcard.jpg', credit: 'Watch Hill, bưu thiếp khoảng 1930–1945 · Ảnh minh hoạ · Public domain', focus: '60% 45%', zoom: 1.2},
+      sec: 5.6,
       facts: [{label: 'CHỦ CŨ', value: 'GIA ĐÌNH HARKNESS'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep004/harkness-ballet-1965.jpg', credit: 'Bà Rebekah Harkness và George Skibine, 1965 · Roger Pic / BnF', focus: '30% 35%'},
-      sec: 5,
+      sec: 3.58,
       facts: [{label: 'BÀ CHỦ CŨ', value: 'REBEKAH HARKNESS'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep004/swift-folklore.jpg', credit: 'Taylor Swift hát phần folklore · Ronald Woan / CC BY-SA 2.0', focus: '55% 40%'},
-      sec: 6,
+      sec: 4.65,
       facts: [{label: 'HỒ SÂM PANH', value: 'CHƯA KIỂM CHỨNG'}],
     },
-    {media: {kind: 'image', src: 'bds/ep004/ri-state-house.jpg', credit: 'Toà nhà Quốc hội bang Rhode Island · Frank Schulenburg / CC BY-SA 4.0', focus: '50% 40%'}, sec: 3},
+    {media: {kind: 'image', src: 'bds/ep004/ri-state-house.jpg', credit: 'Toà nhà Quốc hội bang Rhode Island · Frank Schulenburg / CC BY-SA 4.0', focus: '50% 40%'}, sec: 2.47},
     {
       media: {kind: 'image', src: 'bds/ep004/ri-state-house.jpg', credit: 'Toà nhà Quốc hội bang Rhode Island · Frank Schulenburg / CC BY-SA 4.0', focus: '50% 25%', zoom: 1.4},
-      sec: 7,
+      sec: 5.69,
       facts: [{label: 'TỪ 07/2026', value: 'NHÀ TRÊN 1 TRIỆU USD'}, {label: 'ÁP DỤNG', value: 'CHỦ Ở CHƯA TỚI NỬA NĂM'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep004/holiday-house.jpg', credit: 'Biệt thự High Watch · JJBers / CC BY 2.0', focus: '30% 50%', zoom: 1.2},
-      sec: 7,
-      facts: [{label: 'ƯỚC TÍNH', value: 'KHOẢNG 136.000 USD/NĂM'}, {label: 'TIỀN THUẾ VÀO', value: 'QUỸ NHÀ Ở GIÁ RẺ'}],
+      sec: 4.46,
+      facts: [{label: 'ƯỚC TÍNH', value: 'KHOẢNG 136.000 USD/NĂM'}, {label: 'TIỀN THUẾ', value: 'VÀO QUỸ NHÀ Ở GIÁ RẺ'}],
     },
     {
       media: {kind: 'image', src: 'bds/ep004/watch-hill-village.jpg', credit: 'Watch Hill, Rhode Island · Ảnh minh hoạ · Juliancolton / Public domain', focus: '50% 50%'},
-      sec: 5,
+      sec: 2.86,
       facts: [{label: 'VỤ KIỆN', value: '08/2026 · HƠN 40 CHỦ NHÀ'}],
     },
-    {media: {kind: 'image', src: 'bds/ep004/watch-hill-cove-fog.jpg', credit: 'Vịnh Watch Hill lúc bình minh · Ảnh minh hoạ · Juliancolton / CC BY-SA 4.0', focus: '50% 50%'}, sec: 5},
-    {media: {kind: 'image', src: 'bds/ep004/swift-eras-589.jpg', credit: 'Taylor Swift, Eras Tour 2023 · Paolo V / CC BY 2.0', focus: '50% 25%'}, sec: 6},
+    {media: {kind: 'image', src: 'bds/ep004/watch-hill-cove-fog.jpg', credit: 'Vịnh Watch Hill lúc bình minh · Ảnh minh hoạ · Juliancolton / CC BY-SA 4.0', focus: '50% 50%'}, sec: 4.01},
+    {media: {kind: 'image', src: 'bds/ep004/swift-eras-589.jpg', credit: 'Taylor Swift, Eras Tour 2023 · Paolo V / CC BY 2.0', focus: '68% 30%'}, sec: 7.01},
   ],
+  voice: 'bds/ep004/voice.wav', // VieNeu giọng bds-news-voice — npm run voice:vieneu -- --episode ep004 --speed 1.3
+  voiceSec: 65.7,
 };
 
 // ─── TẬP 5 · BEYONCÉ & JAY-Z ────────────────────────────────────────────────
