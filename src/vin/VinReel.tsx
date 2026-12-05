@@ -418,8 +418,7 @@ const FACE: Record<VinReactKind, React.ReactNode> = {
 
 /** tiếng mặc định theo kiểu mặt (đổi bằng react.sfx — chỉ khi thật cần) */
 const REACT_SFX: Record<VinReactKind, keyof typeof SFX> = {
-  // ít loại tiếng thôi (kênh yêu cầu): vui → pháo giấy, ngượng / nghi → dế kêu, khóc → khóc
-  cuoi: 'confetti', khoc: 'crying', soc: 'confetti', liec: 'cricket', tim: 'confetti', tien: 'confetti', gat: 'confetti', nghi: 'cricket',
+  cuoi: 'cheering', khoc: 'crying', soc: 'shocked', liec: 'quack', tim: 'cheering', tien: 'cheering', gat: 'boing', nghi: 'quack',
 };
 
 /** mặt cảm xúc + nhãn chữ xé, bật lò xo rồi lắc lư */
