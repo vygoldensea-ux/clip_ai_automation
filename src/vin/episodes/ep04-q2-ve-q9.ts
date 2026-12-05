@@ -3,7 +3,7 @@ import type {VinEpisode} from '../types';
 /**
  * Tập 4 — Từ Q2 chuyển về Q9 (Vinhomes Grand Park): lên đời hay hụt hẫng? — bản HÀI.
  * Ảnh do kênh cung cấp (16.jpg, 17.jpg, 18.png), giữ nguyên ảnh, mỗi bình luận 1 file.
- * 18.png gốc nhỏ (526px) → đã phóng ×2 + làm nét nhẹ; có bản gốc nét hơn thì thay shot-00 / shot-01.
+ * Ảnh câu hỏi = 19.png (bản kênh gửi lại, che tên người đăng); meme = 18.png. Ảnh gốc nhỏ (~500px) → phóng ×2 + làm nét nhẹ.
  * Miếng hài học từ clip mẫu: sticker mặt cảm xúc bật ra đúng lúc "chốt" câu + tiếng boing / kèn buồn,
  * bình luận nối nhau xếp chồng (keep). Thứ tự bình luận sắp theo nhịp: hỏi → cà khịa → than → khen → chốt.
  */
