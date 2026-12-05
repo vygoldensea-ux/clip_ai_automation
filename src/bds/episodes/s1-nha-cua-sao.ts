@@ -371,32 +371,141 @@ export const ep003: Episode = {
 };
 
 // ─── TẬP 4 · TAYLOR SWIFT ───────────────────────────────────────────────────
+// Ảnh: public/bds/ep004/CREDITS.md (Wikimedia Commons, ghi tác giả + giấy phép). Kiểm chứng số liệu: refs + bảng cuối CREDITS.
 export const ep004: Episode = {
   id: 'ep004',
   series: 'celeb',
   date: '07/12/2026',
-  source: ['Nguồn: Providence Journal, báo chí Mỹ', 'Hình ảnh tổng hợp'],
-  title: {headline: ['Taylor Swift', 'trả tiền mặt', 'mua nhà 17,75 triệu USD']},
+  source: ['Nguồn: Boston Globe, NHPR,', 'báo Mỹ · Ảnh tổng hợp'],
+  title: {
+    headline: ['Taylor Swift mua nhà', 'hơn 460 tỷ tiền mặt,', '“Thuế Taylor Swift”?'],
+    sec: 6.0, // TẠM — điền mốc hết 2 câu hook sau khi tạo giọng (≥ 3,2s cho 3D)
+  },
+  // Ảnh bìa 0,2s — số to vàng + ngôi sao xoá nền + tên to (bộ edit ep003)
+  cover: {
+    media: {kind: 'image', src: 'bds/ep004/holiday-house.jpg', focus: '12% 45%'},
+    big: '17,75',
+    over: ['TRIỆU', 'USD'],
+    kicker: 'High Watch · trả tiền mặt',
+    name: 'Taylor Swift',
+    place: 'Rhode Island, Mỹ',
+    cutout: 'bds/ep004/swift-cutout.png',
+  },
+  // Mở đầu mô hình 3D: ảnh thật (căn trắng trên đồi) → ảnh dọc (bds-vertical.py) → nét vàng (bds-lineart.py --keep 0.08)
+  hook3d: {
+    media: {kind: 'image', src: 'bds/ep004/high-watch-vertical.jpg', credit: 'Biệt thự High Watch (căn trắng trên đồi) · JJBers / CC BY 2.0'},
+    lines: 'bds/ep004/high-watch-vertical-lines.png',
+    outline: [[17, 30.5], [61, 29], [61, 39.5], [17, 40]],
+    labels: [
+      {text: 'KHOẢNG 2 HA · ĐỈNH ĐỒI', at: [40, 23]},
+      {text: 'XÂY KHOẢNG 1930', at: [26, 47]},
+      {text: 'HƠN 200 M BỜ BIỂN', at: [62, 64]},
+    ],
+  },
+  // Công thức: hook số + nghịch lý → bối cảnh (2013, tiền mặt) → chi tiết nhanh → nối tập Beckham → chủ cũ Harkness + bài hát (đố)
+  // → cú lật "Nhưng" (~55%: "thuế Taylor Swift" 2026) → vụ kiện → câu chốt 2 vế → câu đố + tập sau.
   script:
-    'Năm hai nghìn không trăm mười ba, Taylor Swift mua một căn biệt thự ở Watch Hill, bang Rhode Island, với giá mười bảy phẩy bảy lăm triệu đô la Mỹ, hơn bốn trăm bốn mươi tỷ đồng, và theo báo chí Mỹ, cô trả toàn bộ bằng tiền mặt. ' +
-    'Căn nhà có tên High Watch, hay còn gọi là Holiday House, nằm ở điểm cao nhất của Watch Hill, trên khu đất khoảng hai héc ta với hơn hai trăm mét bờ biển. ' +
-    'Biệt thự ba tầng, bảy phòng ngủ, có hồ bơi lớn và nhìn thẳng ra ngọn hải đăng Watch Hill. ' +
-    'Đây từng được xem là căn nhà riêng đắt nhất bang Rhode Island. ' +
-    'Taylor Swift thường tổ chức tiệc ngày Quốc khánh Mỹ ở đây cùng hội bạn nổi tiếng, và cô còn viết hẳn một bài hát lấy cảm hứng từ lịch sử căn nhà. ' +
-    'Bạn có biết đó là bài nào không? Bình luận đáp án nhé.',
+    '[chậm] Mười bảy phẩy bảy lăm triệu đô. Trả bằng tiền mặt. ' +
+    '// Và căn nhà của Taylor Swift… từng khiến cả thị trấn bàn tán. ' +
+    '[thường] Năm hai nghìn không trăm mười ba, Taylor Swift mua biệt thự High Watch ở Watch Hill, bang Rhode Island, bờ đông nước Mỹ. ' +
+    'Theo báo Mỹ, cô trả toàn bộ bằng tiền mặt, hơn bốn trăm sáu mươi tỷ đồng. ' +
+    'Đây được xem là căn nhà riêng đắt nhất bang Rhode Island. ' +
+    '[nhanh] Khu đất khoảng hai héc ta trên đỉnh đồi. Hơn hai trăm mét bờ biển. Nhà rộng hơn một nghìn mét vuông, xây từ khoảng năm một nghìn chín trăm ba mươi. ' +
+    '[thường] Tập trước, Beckham bán penthouse chênh gần năm triệu đô. Còn Taylor giữ căn này đã hơn mười ba năm. ' +
+    'Căn nhà có một chủ cũ rất đặc biệt. ' +
+    'Giữa thế kỷ trước, nhà Harkness, gia đình thừa kế dầu mỏ Standard Oil, mua lại căn nhà. ' +
+    'Bà Rebekah Harkness mở tiệc xa hoa, mời cả đoàn ba lê về tập suốt mùa hè. ' +
+    'Taylor Swift viết hẳn một bài hát về bà. Còn chuyện hồ bơi đổ đầy sâm panh, đến nay vẫn chỉ là lời đồn. ' +
+    '[chậm] Nhưng năm nay, căn nhà lại lên báo… vì thuế. ' +
+    '[thường] Từ tháng bảy, Rhode Island đánh thuế mới với nhà trên một triệu đô, nếu chủ ở chưa tới nửa năm. Báo Mỹ gọi luôn là thuế Taylor Swift. ' +
+    'Theo ước tính, căn của cô có thể phải đóng khoảng một trăm ba mươi sáu nghìn đô mỗi năm, hơn ba tỷ rưỡi đồng. ' +
+    '[nhanh] Hơn bốn mươi chủ nhà đã kiện luật này, và Taylor không có tên trong vụ kiện. ' +
+    '[chậm] Mua nhà, trả tiền mặt một lần là xong. // Còn thuế… năm nào cũng tới. ' +
+    '[thường] Đố bạn: bài hát Taylor viết về bà chủ cũ tên là gì? // Comment đáp án, và follow để xem tập sau: biệt thự Malibu của Beyoncé và Jay-Z!',
   refs: [
+    // High Watch (tên gốc Holiday House): xây 1929–1930 cho nhà Snowden; Swift mua 04/2013 khoảng 17,75 triệu USD, báo Mỹ ghi trả tiền mặt (chuyển khoản một lần, không vay);
+    // khu đất khoảng 5 mẫu Anh (~2 ha), hơn 700 ft (~210 m) bờ biển, nhà khoảng 11.000–12.700 sqft (~1.000+ m²); được xem là nhà riêng đắt nhất Rhode Island.
+    // Số phòng ngủ các báo lệch (7 / 8) → KHÔNG nêu.
     'https://en.wikipedia.org/wiki/High_Watch',
     'https://www.hellomagazine.com/homes/514523/inside-taylor-swift-13million-rhode-sland-house-house',
-    'https://www.redfin.com/blog/what-it-costs-to-live-in-taylor-swifts-neighborhood/',
+    'https://www.marieclaire.com/celebrity/a21700/taylor-swift-rhode-island-neighbors/',
+    // Nhà Harkness: William Hale Harkness (thừa kế Standard Oil) mua (1948 hay 1954 tuỳ nguồn → nói "giữa thế kỷ trước"); vợ Rebekah Harkness;
+    // đoàn Joffrey Ballet tập mùa hè ở đây 1962. Bài "The Last Great American Dynasty" (album folklore, 2020) kể về bà.
+    // Hồ bơi đổ sâm panh, nhuộm xanh con vật của hàng xóm: CHƯA kiểm chứng được — NHPR 01/12/2026 → nói "lời đồn".
+    'https://www.nhpr.org/2026-12-01/taylor-swift-sang-about-a-notorious-rhode-island-heiress-we-explore-the-facts-and-the-folklore',
+    'https://newenglandhistoricalsociety.com/rebekah-harkness-the-scorned-socialite-of-watch-hill-r-i/',
+    // "Thuế Taylor Swift" (Non-Owner Occupied Property Tax): hiệu lực 01/07/2026; 2,50 USD / 500 USD giá trị định giá vượt 1 triệu USD,
+    // với nhà chủ không ở ≥ 183 ngày/năm; tiền vào quỹ nhà ở giá rẻ. Ước tính khoảng 136.000 USD/năm cho nhà Swift (định giá khoảng 28 triệu USD).
+    'https://www.bostonglobe.com/2026/08/12/real-estate/rhode-island-taylor-swift-tax-vacation-homes/',
+    'https://www.csmonitor.com/Business/2026/0910/taylor-swift-wealth-tax-rhode-island',
+    'https://www.wpri.com/target-12/taylor-swift-tax-goes-into-effect-in-rhode-island-heres-how-many-could-pay/amp/',
+    // Vụ kiện Adams v. Rhode Island: nộp 19/08/2026, hơn 40 chủ nhà; Swift không tham gia
+    'https://news.bloomberglaw.com/daily-tax-report/taylor-swift-tax-draws-first-suit-from-rhode-island-homeowners',
+    // (không đưa vào voice) sửa nhà: giấy phép khoảng 1,7 triệu USD đầu 2025, xây thêm khoảng 400 sqft
+    'https://www.yahoo.com/lifestyle/taylor-swift-reportedly-spending-1-175616089.html',
+    'https://www.golocalprov.com/business/exclusive-photo-of-construction-on-taylor-swifts-watch-hill-estate',
   ],
+  // sec TẠM theo câu — canh lại theo "Mốc kết thúc câu" sau khi tạo giọng
   segments: [
-    {media: vid('Taylor Swift trên sân khấu'), sec: 4},
-    {media: img('Biệt thự High Watch nhìn từ biển'), sec: 9, facts: [{label: 'MUA', value: '2013 · 17,75 TRIỆU USD'}, {label: 'THANH TOÁN', value: 'TIỀN MẶT'}]},
-    {media: img('Biệt thự trên đỉnh đồi Watch Hill'), sec: 8, facts: [{label: 'KHU ĐẤT', value: 'KHOẢNG 2,1 HA'}, {label: 'BỜ BIỂN', value: 'HƠN 200 M'}]},
-    {media: img('Hải đăng Watch Hill / hồ bơi'), sec: 6, facts: [{label: 'QUY MÔ', value: '3 TẦNG · 7 PHÒNG NGỦ'}]},
-    {media: img('Toàn cảnh Watch Hill'), sec: 4},
-    {media: img('Tiệc 4/7 của Taylor Swift'), sec: 8},
-    {media: vid('Taylor Swift / cảnh kết'), sec: 4},
+    {
+      media: {kind: 'image', src: 'bds/ep004/holiday-house.jpg', credit: 'Biệt thự High Watch (căn trắng trên đồi) · JJBers / CC BY 2.0', focus: '25% 45%'},
+      sec: 6,
+      facts: [{label: 'MUA', value: '2013 · 17,75 TRIỆU USD'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep004/holiday-house.jpg', credit: 'Biệt thự High Watch · JJBers / CC BY 2.0', focus: '20% 45%', zoom: 1.6},
+      sec: 6,
+      facts: [{label: 'THANH TOÁN', value: 'TIỀN MẶT (THEO BÁO MỸ)'}, {label: 'QUY ĐỔI', value: 'HƠN 460 TỶ ĐỒNG'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep004/napatree.jpg', credit: 'Bờ biển Napatree Point, Watch Hill · Ảnh minh hoạ · Jemrija / CC BY 4.0', focus: '50% 50%'},
+      sec: 4,
+      facts: [{label: 'KHU ĐẤT', value: 'KHOẢNG 2 HA · ĐỈNH ĐỒI'}, {label: 'BỜ BIỂN', value: 'HƠN 200 M'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep004/high-watch-vertical.jpg', credit: 'Biệt thự High Watch · JJBers / CC BY 2.0', focus: '40% 33%', zoom: 1.3},
+      sec: 4,
+      facts: [{label: 'NHÀ', value: 'HƠN 1.000 M²'}, {label: 'XÂY', value: 'KHOẢNG NĂM 1930'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep004/watch-hill-lighthouse.jpg', credit: 'Hải đăng Watch Hill · Ảnh minh hoạ · Timothy Burling / CC BY 2.0', focus: '60% 50%'},
+      sec: 5,
+      facts: [{label: 'TAYLOR GIỮ NHÀ', value: 'HƠN 13 NĂM'}],
+    },
+    {media: {kind: 'image', src: 'bds/ep004/watch-hill-postcard.jpg', credit: 'Watch Hill, bưu thiếp khoảng 1930–1945 · Ảnh minh hoạ · Public domain', focus: '50% 50%'}, sec: 2.5},
+    {
+      media: {kind: 'image', src: 'bds/ep004/watch-hill-postcard.jpg', credit: 'Watch Hill, bưu thiếp khoảng 1930–1945 · Ảnh minh hoạ · Public domain', focus: '70% 40%', zoom: 1.5},
+      sec: 4.5,
+      facts: [{label: 'CHỦ CŨ', value: 'GIA ĐÌNH HARKNESS'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep004/harkness-ballet-1965.jpg', credit: 'Bà Rebekah Harkness và George Skibine, 1965 · Roger Pic / BnF', focus: '30% 35%'},
+      sec: 5,
+      facts: [{label: 'BÀ CHỦ CŨ', value: 'REBEKAH HARKNESS'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep004/swift-folklore.jpg', credit: 'Taylor Swift hát phần folklore · Ronald Woan / CC BY-SA 2.0', focus: '55% 40%'},
+      sec: 6,
+      facts: [{label: 'HỒ SÂM PANH', value: 'CHƯA KIỂM CHỨNG'}],
+    },
+    {media: {kind: 'image', src: 'bds/ep004/ri-state-house.jpg', credit: 'Toà nhà Quốc hội bang Rhode Island · Frank Schulenburg / CC BY-SA 4.0', focus: '50% 40%'}, sec: 3},
+    {
+      media: {kind: 'image', src: 'bds/ep004/ri-state-house.jpg', credit: 'Toà nhà Quốc hội bang Rhode Island · Frank Schulenburg / CC BY-SA 4.0', focus: '50% 25%', zoom: 1.4},
+      sec: 7,
+      facts: [{label: 'TỪ 07/2026', value: 'NHÀ TRÊN 1 TRIỆU USD'}, {label: 'ÁP DỤNG', value: 'CHỦ Ở CHƯA TỚI NỬA NĂM'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep004/holiday-house.jpg', credit: 'Biệt thự High Watch · JJBers / CC BY 2.0', focus: '30% 50%', zoom: 1.2},
+      sec: 7,
+      facts: [{label: 'ƯỚC TÍNH', value: 'KHOẢNG 136.000 USD/NĂM'}, {label: 'TIỀN THUẾ VÀO', value: 'QUỸ NHÀ Ở GIÁ RẺ'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/ep004/watch-hill-village.jpg', credit: 'Watch Hill, Rhode Island · Ảnh minh hoạ · Juliancolton / Public domain', focus: '50% 50%'},
+      sec: 5,
+      facts: [{label: 'VỤ KIỆN', value: '08/2026 · HƠN 40 CHỦ NHÀ'}],
+    },
+    {media: {kind: 'image', src: 'bds/ep004/watch-hill-cove-fog.jpg', credit: 'Vịnh Watch Hill lúc bình minh · Ảnh minh hoạ · Juliancolton / CC BY-SA 4.0', focus: '50% 50%'}, sec: 5},
+    {media: {kind: 'image', src: 'bds/ep004/swift-eras-589.jpg', credit: 'Taylor Swift, Eras Tour 2023 · Paolo V / CC BY 2.0', focus: '50% 25%'}, sec: 6},
   ],
 };
 

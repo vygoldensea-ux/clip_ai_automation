@@ -72,6 +72,17 @@ PRONOUNCE = {
     'Beacon': 'bi cần',
     'Casa': 'ca xa',
     'studio': 'xì tu đi ô',
+    # ep004 · Taylor Swift (chờ kênh duyệt) — cụm dài đặt trước từ đơn
+    'High Watch': 'hai quát',
+    'Watch Hill': 'quát hiu',
+    'Rhode Island': 'rốt ai lần',
+    'Standard Oil': 'xtan đợt oi',
+    'Rebekah': 'rê bê ca',
+    'Harkness': 'hác nết',
+    'Taylor': 'tay lơ',
+    'Malibu': 'ma li bu',
+    'Beyoncé': 'bi on xê',
+    'Jay-Z': 'giây di',
 }
 
 
