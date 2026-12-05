@@ -22,6 +22,9 @@ export type VinCard = {
   keep?: boolean;
 };
 
+/** tên hiệu ứng trong SFX (src/vin/brand.ts) */
+export type VinSfx = 'whoosh' | 'impact' | 'pop' | 'tear' | 'ding' | 'boing' | 'wahwah' | 'quack' | 'crying' | 'cheering' | 'shocked' | 'aww' | 'violin' | 'scream' | 'reveal' | 'run';
+
 export type VinReactKind = 'cuoi' | 'khoc' | 'soc' | 'liec' | 'tim' | 'tien' | 'gat' | 'nghi';
 export type VinReact = {
   /** cuoi = cười chảy nước mắt · khoc = khóc tu tu · soc = há hốc · liec = liếc ngang
@@ -31,6 +34,9 @@ export type VinReact = {
   text?: string;
   /** giây tính từ đầu thẻ — mặc định: ngay lúc giọng đọc xong câu */
   at?: number;
+  /** đổi tiếng hiệu ứng (mặc định theo kiểu mặt: khoc → crying, soc → shocked, cuoi/tim/tien → cheering, liec/nghi → quack, gat → boing) */
+  sfx?: VinSfx;
+  volume?: number;
 };
 
 export type VinEpisode = {

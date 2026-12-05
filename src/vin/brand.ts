@@ -50,4 +50,14 @@ export const SFX = {
   ding: 'bds/sfx/ding.wav',
   boing: 'vin/sfx/boing.wav', // scripts/vin-sfx.py
   wahwah: 'vin/sfx/wahwah.wav',
+  // do kênh cung cấp, đã cắt đoạn chính + chuẩn hoá -18 LUFS (xem src/vin/CHANNEL.md)
+  quack: 'vin/sfx/quack.wav', // vịt kêu — liếc / nghi ngờ
+  crying: 'vin/sfx/crying.wav', // khóc tu tu
+  cheering: 'vin/sfx/cheering.wav', // trẻ con hò reo
+  shocked: 'vin/sfx/shocked.wav', // sốc
+  aww: 'vin/sfx/aww.wav', // "aww" tiếc nuối
+  violin: 'vin/sfx/violin.wav', // violin buồn
+  scream: 'vin/sfx/scream.wav', // hét
+  reveal: 'vin/sfx/reveal.wav', // vút lên lộ diện (đỉnh ~1,1s sau khi bắt đầu)
+  run: 'vin/sfx/run.wav', // chạy bịch bịch
 } as const;

@@ -312,8 +312,8 @@ const Pop: React.FC<{at: number; children: React.ReactNode; from?: 'down' | 'up'
   );
 };
 
-const SfxAt: React.FC<{name: keyof typeof SFX; at: number; volume?: number}> = ({name, at, volume = 0.5}) => (
-  <Sequence from={Math.max(0, at)} durationInFrames={2 * FPS} layout="none">
+const SfxAt: React.FC<{name: keyof typeof SFX; at: number; volume?: number; dur?: number}> = ({name, at, volume = 0.5, dur = 2}) => (
+  <Sequence from={Math.max(0, at)} durationInFrames={dur * FPS} layout="none">
     <Audio src={staticFile(SFX[name])} volume={volume} />
   </Sequence>
 );
@@ -412,6 +412,11 @@ const FACE: Record<VinReactKind, React.ReactNode> = {
       <path d="M72 146 h40 q14 0 20 -8" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
     </>
   ),
+};
+
+/** tiếng mặc định theo kiểu mặt (đổi bằng react.sfx) */
+const REACT_SFX: Record<VinReactKind, keyof typeof SFX> = {
+  cuoi: 'cheering', khoc: 'crying', soc: 'shocked', liec: 'quack', tim: 'cheering', tien: 'cheering', gat: 'boing', nghi: 'quack',
 };
 
 /** mặt cảm xúc + nhãn chữ xé, bật lò xo rồi lắc lư */
@@ -551,12 +556,9 @@ export const VinReel: React.FC<VinProps> = ({ep, dims = {}, showSafe}) => {
             </Sequence>
           ))
         : null}
-      <SfxAt name="tear" at={2} volume={0.45} />
-      {tl.segs.slice(1).map((s, i) => (
-        <SfxAt key={i} name="tear" at={s.from} volume={0.4} />
-      ))}
+      {/* thẻ xuất hiện KHÔNG có tiếng (kênh yêu cầu) — chỉ sticker phản ứng + màn kết có hiệu ứng */}
       {replies.map((c, j) =>
-        c.react ? <SfxAt key={`rs${j}`} name={c.react.kind === 'khoc' ? 'wahwah' : 'boing'} at={tl.segs[j + 1].reactAt} volume={c.react.kind === 'khoc' ? 0.38 : 0.5} /> : null,
+        c.react ? <SfxAt key={`rs${j}`} name={c.react.sfx ?? REACT_SFX[c.react.kind]} at={tl.segs[j + 1].reactAt} volume={c.react.volume ?? 0.7} dur={5} /> : null,
       )}
       <SfxAt name="whoosh" at={tl.outroFrom} volume={0.5} />
       <SfxAt name="impact" at={tl.outroFrom + 8} volume={0.5} />
