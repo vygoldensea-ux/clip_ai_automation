@@ -14,12 +14,13 @@ import {AbsoluteFill, Audio, Img, Sequence, interpolate, random, spring, staticF
 import type {CalculateMetadataFunction} from 'remotion';
 
 import {BODY, C, FPS, HEAD, SFX, VIN, fontCss} from './brand';
-import type {VinCard, VinEpisode} from './types';
+import type {VinCard, VinEpisode, VinReactKind} from './types';
 import {VOICE_DURATIONS} from './voice-durations';
 
 const GAP_SEC = 0.28; // nghỉ giữa 2 thẻ (mẫu gần như không có khoảng lặng)
 const OUTRO_SEC = 3.2;
 const MIN_CARD_SEC = 2.2;
+const REACT_HOLD = 0.9; // thẻ có sticker phản ứng: giữ thêm chút sau câu để kịp "thấm" miếng hài
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 // ─── TIMELINE ────────────────────────────────────────────────────────────────
@@ -35,11 +36,16 @@ export const vinTimeline = (ep: VinEpisode) => {
   const real = VOICE_DURATIONS[ep.id];
   const hasVoice = Boolean(real && real.length === lines.length);
   const secs = hasVoice ? real : lines.map(estimate);
+  const all = [ep.topic, ...ep.cards, ep.ask];
   let t = 0;
   const segs = secs.map((s, i) => {
+    const react = all[i].react;
     // thẻ rất ngắn (vd 'Bực mình!') vẫn hiện đủ lâu để kịp đọc
-    const len = Math.round((Math.max(s + GAP_SEC, MIN_CARD_SEC) + (i === 0 ? 0.25 : 0)) * FPS);
-    const seg = {from: t, len, voiceAt: t + (i === 0 ? Math.round(0.25 * FPS) : 0)};
+    const len = Math.round((Math.max(s + GAP_SEC + (react ? REACT_HOLD : 0), MIN_CARD_SEC) + (i === 0 ? 0.25 : 0)) * FPS);
+    const voiceAt = t + (i === 0 ? Math.round(0.25 * FPS) : 0);
+    // sticker bật đúng lúc câu vừa dứt (hoặc theo react.at)
+    const reactAt = react ? (react.at !== undefined ? t + Math.round(react.at * FPS) : voiceAt + Math.round(Math.max(0.3, s - 0.15) * FPS)) : -1;
+    const seg = {from: t, len, voiceAt, reactAt};
     t += len;
     return seg;
   });
@@ -98,10 +104,22 @@ const cardHeight = (card: VinCard, dims: Dims, topic?: boolean) => {
   return 88 + 86 + 22 + lines * size * 1.36 + (card.image ? 466 : 0);
 };
 
-/** 1 tỉ lệ cố định cho cả tập: thẻ chủ đề + thẻ cao nhất vẫn lọt vùng an toàn */
+/** thẻ trả lời đầu nhóm đang hiện (các thẻ `keep` xếp chồng dưới thẻ trước) */
+const groupStart = (replies: VinCard[], k: number) => {
+  let g = k;
+  while (g > 0 && replies[g].keep) g--;
+  return g;
+};
+
+/** chiều cao (chưa thu nhỏ) của các thẻ trả lời g..k đang xếp chồng */
+const stackHeight = (replies: VinCard[], g: number, k: number, dims: Dims) =>
+  replies.slice(g, k + 1).reduce((a, c) => a + cardHeight(c, dims), 0) + (k - g) * STACK_GAP;
+
+/** 1 tỉ lệ cố định cho cả tập: thẻ chủ đề + nhóm thẻ cao nhất vẫn lọt vùng an toàn */
 const fitScale = (ep: VinEpisode, dims: Dims) => {
   const topicH = cardHeight(ep.topic, dims, true);
-  const maxReply = Math.max(...[...ep.cards, ep.ask].map((c) => cardHeight(c, dims)));
+  const replies = [...ep.cards, ep.ask];
+  const maxReply = Math.max(...replies.map((_, k) => stackHeight(replies, groupStart(replies, k), k, dims)));
   return Math.min(1, (SAFE.bottom - STACK_TOP) / (topicH + STACK_GAP + maxReply));
 };
 
@@ -300,6 +318,129 @@ const SfxAt: React.FC<{name: keyof typeof SFX; at: number; volume?: number}> = (
   </Sequence>
 );
 
+// ─── STICKER PHẢN ỨNG (mặt cảm xúc tự vẽ, màu kênh) ─────────────────────────
+
+const INK = C.ink;
+const eye = (cx: number, cy: number, r = 13) => <ellipse cx={cx} cy={cy} rx={r * 0.8} ry={r} fill={INK} />;
+const squint = (cx: number, cy: number, flip = 1) => (
+  <path d={`M${cx - 18 * flip} ${cy - 12} L${cx + 14 * flip} ${cy} L${cx - 18 * flip} ${cy + 12}`} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+);
+const tear = (x: number, y: number, h = 60) => (
+  <path d={`M${x} ${y} q-16 ${h * 0.55} 0 ${h} q16 ${-h * 0.45} 0 ${-h}z`} fill="#5EC8FF" stroke={INK} strokeWidth={4} />
+);
+const heart = (cx: number, cy: number) => (
+  <path d={`M${cx} ${cy + 20} C${cx - 36} ${cy - 4} ${cx - 22} ${cy - 30} ${cx} ${cy - 12} C${cx + 22} ${cy - 30} ${cx + 36} ${cy - 4} ${cx} ${cy + 20}z`} fill={C.redHi} stroke={INK} strokeWidth={4} />
+);
+
+const FACE: Record<VinReactKind, React.ReactNode> = {
+  // cười chảy nước mắt: mắt > <, miệng há to, 2 giọt nước mắt văng
+  cuoi: (
+    <>
+      {squint(68, 84)}
+      {squint(132, 84, -1)}
+      <path d="M50 112 Q100 112 150 112 Q146 170 100 172 Q54 170 50 112z" fill={INK} />
+      <path d="M72 150 Q100 136 128 150 Q116 170 100 171 Q84 170 72 150z" fill={C.redHi} />
+      <g transform="rotate(-40 30 96)">{tear(30, 80, 46)}</g>
+      <g transform="rotate(40 170 96)">{tear(170, 80, 46)}</g>
+    </>
+  ),
+  // khóc tu tu: mắt nhắm cong, 2 dòng nước mắt, miệng méo
+  khoc: (
+    <>
+      <path d="M48 84 Q68 70 88 84" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+      <path d="M112 84 Q132 70 152 84" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+      <rect x={56} y={92} width={22} height={86} rx={11} fill="#5EC8FF" stroke={INK} strokeWidth={4} />
+      <rect x={122} y={92} width={22} height={86} rx={11} fill="#5EC8FF" stroke={INK} strokeWidth={4} />
+      <path d="M78 150 Q100 118 122 150 Q100 140 78 150z" fill={INK} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    </>
+  ),
+  // sốc: mắt tròn to, lông mày vọt, miệng chữ O
+  soc: (
+    <>
+      <path d="M46 56 Q66 40 86 52 M114 52 Q134 40 154 56" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />
+      <circle cx={68} cy={88} r={20} fill="#fff" stroke={INK} strokeWidth={6} />
+      <circle cx={132} cy={88} r={20} fill="#fff" stroke={INK} strokeWidth={6} />
+      <circle cx={68} cy={90} r={8} fill={INK} />
+      <circle cx={132} cy={90} r={8} fill={INK} />
+      <ellipse cx={100} cy={146} rx={20} ry={26} fill={INK} />
+    </>
+  ),
+  // liếc ngang: mí mắt nửa, con ngươi dồn sang phải, miệng nhếch
+  liec: (
+    <>
+      <path d="M44 86 h46 M110 86 h46" stroke={INK} strokeWidth={9} strokeLinecap="round" />
+      <path d="M46 88 Q67 112 88 88z M112 88 Q133 112 154 88z" fill="#fff" stroke={INK} strokeWidth={5} />
+      <circle cx={80} cy={95} r={8} fill={INK} />
+      <circle cx={146} cy={95} r={8} fill={INK} />
+      <path d="M78 146 Q112 148 134 132" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+    </>
+  ),
+  // mắt tim, cười tươi
+  tim: (
+    <>
+      {heart(68, 86)}
+      {heart(132, 86)}
+      <path d="M56 122 Q100 178 144 122z" fill={INK} />
+    </>
+  ),
+  // mắt tiền, lưỡi thè
+  tien: (
+    <>
+      <text x={68} y={104} textAnchor="middle" fontFamily="Goldman, sans-serif" fontWeight={700} fontSize={52} fill="#1E8A3A" stroke={INK} strokeWidth={2}>$</text>
+      <text x={132} y={104} textAnchor="middle" fontFamily="Goldman, sans-serif" fontWeight={700} fontSize={52} fill="#1E8A3A" stroke={INK} strokeWidth={2}>$</text>
+      <path d="M58 128 Q100 160 142 128" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+      <path d="M86 140 Q86 178 104 176 Q120 174 116 142z" fill={C.redHi} stroke={INK} strokeWidth={5} />
+    </>
+  ),
+  // gật gù "chuẩn": mắt cười cong, má hồng, miệng cười
+  gat: (
+    <>
+      <path d="M48 92 Q68 70 88 92" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+      <path d="M112 92 Q132 70 152 92" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+      <ellipse cx={48} cy={122} rx={16} ry={10} fill="#FF8A8A" opacity={0.8} />
+      <ellipse cx={152} cy={122} rx={16} ry={10} fill="#FF8A8A" opacity={0.8} />
+      <path d="M64 128 Q100 166 136 128" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+    </>
+  ),
+  // nhướng mày nghi ngờ
+  nghi: (
+    <>
+      <path d="M46 62 Q66 46 88 58" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />
+      <path d="M112 74 h40" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      {eye(68, 92, 14)}
+      {eye(132, 94, 11)}
+      <path d="M72 146 h40 q14 0 20 -8" stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+    </>
+  ),
+};
+
+/** mặt cảm xúc + nhãn chữ xé, bật lò xo rồi lắc lư */
+const ReactSticker: React.FC<{kind: VinReactKind; text?: string; at: number; seed: string; size?: number}> = ({kind, text, at, seed, size = 220}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const t = frame - at;
+  if (t < 0) return null;
+  const s = spring({frame: t, fps, config: {damping: 8, stiffness: 220, mass: 0.7}});
+  const wob = Math.sin(t * 0.55) * 9 * Math.exp(-t / 22) + Math.sin(t * 0.12) * 3;
+  const sc = s * (1 + 0.03 * Math.sin(t * 0.3));
+  const side = random(seed) > 0.5 ? 1 : -1;
+  return (
+    <div style={{width: size, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${sc}) rotate(${side * 8 + wob}deg)`, transformOrigin: '50% 60%'}}>
+      <svg viewBox="0 0 200 200" width={size} height={size} style={{filter: 'drop-shadow(0 10px 14px rgba(0,0,0,0.55))', overflow: 'visible'}}>
+        <circle cx={100} cy={100} r={92} fill={C.cream} />
+        <circle cx={100} cy={100} r={84} fill={C.yellow} stroke={C.red} strokeWidth={8} />
+        <ellipse cx={74} cy={46} rx={26} ry={12} fill="#fff" opacity={0.45} transform="rotate(-25 74 46)" />
+        {FACE[kind]}
+      </svg>
+      {text ? (
+        <div style={{marginTop: -26, transform: `scale(${interpolate(t, [4, 12], [0.3, 1], clamp)})`, opacity: interpolate(t, [4, 8], [0, 1], clamp)}}>
+          <Sticker text={text} bg={C.red} ink={C.yellow} size={34} seed={`${seed}-txt`} rot={side * -5} />
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
 // ─── OUTRO ───────────────────────────────────────────────────────────────────
 
 const Outro: React.FC = () => {
@@ -335,6 +476,20 @@ export const VinReel: React.FC<VinProps> = ({ep, dims = {}, showSafe}) => {
   const cur = tl.segs.findIndex((s) => frame >= s.from && frame < s.from + s.len);
   const exit = interpolate(frame, [tl.outroFrom - 2, tl.outroFrom + 8], [0, 1], clamp);
   const bed = ep.musicVolume ?? VIN.musicVolume;
+  // nhóm thẻ trả lời đang hiện + sticker phản ứng của thẻ hiện tại
+  const kNow = inOutro ? replies.length - 1 : cur - 1;
+  const g = kNow >= 0 ? groupStart(replies, kNow) : 0;
+  const topicH = cardHeight(ep.topic, dims, true);
+  const segNow = kNow >= 0 ? tl.segs[kNow + 1] : undefined;
+  const reactNow = !inOutro && kNow >= 0 ? replies[kNow].react : undefined;
+  const reactAt = reactNow && segNow ? segNow.reactAt : -1;
+  const sinceReact = frame - reactAt;
+  // rung màn nhẹ đúng lúc sticker bật
+  const shake = reactNow && sinceReact >= 0 && sinceReact < 12 ? Math.sin(sinceReact * 2.6) * 9 * (1 - sinceReact / 12) : 0;
+  const stackBottom = STACK_TOP + k * (topicH + STACK_GAP + (kNow >= 0 ? stackHeight(replies, g, kNow, dims) : 0));
+  // sticker đè nhẹ mép dưới thẻ (vùng nút Trả lời/Thích) — không che chữ bình luận; thẻ quá cao thì đè góc ảnh
+  const REACT_SIZE = 250;
+  const reactTop = Math.min(stackBottom - 70, SAFE.bottom - REACT_SIZE - 56);
   const musicVol = (f: number) =>
     interpolate(f, [0, 8, tl.outroFrom, tl.outroFrom + 10, tl.total - 18, tl.total], [0, bed, bed, Math.min(0.45, bed * 2.2), Math.min(0.45, bed * 2.2), 0], clamp);
 
@@ -349,21 +504,22 @@ export const VinReel: React.FC<VinProps> = ({ep, dims = {}, showSafe}) => {
           style={{
             position: 'absolute', top: STACK_TOP, left: SAFE.left, width: SAFE_W,
             display: 'flex', flexDirection: 'column', gap: STACK_GAP,
-            opacity: 1 - exit, transformOrigin: '50% 0', transform: `translateY(${-exit * 80}px) scale(${k})`,
+            opacity: 1 - exit, transformOrigin: '50% 0', transform: `translate(${shake}px, ${-exit * 80 + shake * 0.4}px) scale(${k})`,
           }}
         >
           <Pop at={2}>
             <PostCard card={ep.topic} date={ep.date} seed={`${ep.id}-topic`} topic epId={ep.id} />
           </Pop>
-          {cur >= 1 || inOutro ? (
-            <Pop key={cur} at={inOutro ? 0 : tl.segs[cur].from}>
-              {(() => {
-                const k = inOutro ? replies.length - 1 : cur - 1;
-                const c = replies[k];
-                return <PostCard card={c} date={ep.date} seed={`${ep.id}-c${k}`} epId={ep.id} index={k < n ? `${k + 1}/${n}` : undefined} />;
-              })()}
-            </Pop>
-          ) : null}
+          {kNow >= 0
+            ? replies.slice(g, kNow + 1).map((c, i) => {
+                const j = g + i;
+                return (
+                  <Pop key={j} at={inOutro && j === kNow ? 0 : tl.segs[j + 1].from}>
+                    <PostCard card={c} date={ep.date} seed={`${ep.id}-c${j}`} epId={ep.id} index={j < n ? `${j + 1}/${n}` : undefined} />
+                  </Pop>
+                );
+              })
+            : null}
         </div>
       ) : null}
 
@@ -371,6 +527,12 @@ export const VinReel: React.FC<VinProps> = ({ep, dims = {}, showSafe}) => {
         <Sequence from={tl.outroFrom}>
           <Outro />
         </Sequence>
+      ) : null}
+
+      {reactNow ? (
+        <div key={`r${kNow}`} style={{position: 'absolute', top: reactTop, left: SAFE.right - REACT_SIZE + 6, width: REACT_SIZE}}>
+          <ReactSticker kind={reactNow.kind} text={reactNow.text} at={reactAt} seed={`${ep.id}-r${kNow}`} size={REACT_SIZE} />
+        </div>
       ) : null}
 
       {!inOutro ? <Logo /> : null}
@@ -393,6 +555,9 @@ export const VinReel: React.FC<VinProps> = ({ep, dims = {}, showSafe}) => {
       {tl.segs.slice(1).map((s, i) => (
         <SfxAt key={i} name="tear" at={s.from} volume={0.4} />
       ))}
+      {replies.map((c, j) =>
+        c.react ? <SfxAt key={`rs${j}`} name={c.react.kind === 'khoc' ? 'wahwah' : 'boing'} at={tl.segs[j + 1].reactAt} volume={c.react.kind === 'khoc' ? 0.38 : 0.5} /> : null,
+      )}
       <SfxAt name="whoosh" at={tl.outroFrom} volume={0.5} />
       <SfxAt name="impact" at={tl.outroFrom + 8} volume={0.5} />
       <SfxAt name="pop" at={tl.outroFrom + 16} volume={0.5} />

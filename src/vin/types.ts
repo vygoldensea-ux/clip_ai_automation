@@ -16,6 +16,21 @@ export type VinCard = {
   /** ảnh minh hoạ trong thẻ (đặt trong public/vin/<id>/) — có viền giấy xé */
   image?: string;
   credit?: string;
+  /** sticker mặt cảm xúc (tự vẽ, màu kênh) bật ra ở chỗ "chốt" câu — kiểu meme phản ứng của clip mẫu */
+  react?: VinReact;
+  /** true = giữ thẻ trước, thẻ này xếp chồng ngay bên dưới (bình luận nối nhau) */
+  keep?: boolean;
+};
+
+export type VinReactKind = 'cuoi' | 'khoc' | 'soc' | 'liec' | 'tim' | 'tien' | 'gat' | 'nghi';
+export type VinReact = {
+  /** cuoi = cười chảy nước mắt · khoc = khóc tu tu · soc = há hốc · liec = liếc ngang
+   *  tim = mắt tim · tien = mắt tiền · gat = gật gù chuẩn · nghi = nhướng mày suy nghĩ */
+  kind: VinReactKind;
+  /** chữ trên nhãn dán dưới mặt, vd 'TOANG!' */
+  text?: string;
+  /** giây tính từ đầu thẻ — mặc định: ngay lúc giọng đọc xong câu */
+  at?: number;
 };
 
 export type VinEpisode = {

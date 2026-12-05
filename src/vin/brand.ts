@@ -48,4 +48,6 @@ export const SFX = {
   pop: 'bds/sfx/pop.wav',
   tear: 'bds/sfx/tear.wav',
   ding: 'bds/sfx/ding.wav',
+  boing: 'vin/sfx/boing.wav', // scripts/vin-sfx.py
+  wahwah: 'vin/sfx/wahwah.wav',
 } as const;

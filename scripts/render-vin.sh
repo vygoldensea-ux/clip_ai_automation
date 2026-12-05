@@ -23,7 +23,7 @@ else
   ffmpeg -v error -y -i "$RAW" -vn -af "loudnorm=I=-14:TP=-1.5:LRA=11" -ar 96000 "$TMP"  # 96 kHz: ép mạnh ở 48 kHz làm đỉnh vọt khi mã hoá AAC
   G=6; CHAIN=""
   while awk "BEGIN{exit !($G <= 20)}"; do
-    CHAIN="volume=${G}dB,asoftclip=type=tanh,volume=-1dB,alimiter=limit=0.84:attack=2:release=40:level=disabled"
+    CHAIN="volume=${G}dB,asoftclip=type=tanh,volume=-1dB,alimiter=limit=0.8:attack=1:release=60:level=disabled"
     ffmpeg -v error -y -i "$TMP" -af "$CHAIN" "outputs/vin/$EP.try.wav"
     I=$(measure "outputs/vin/$EP.try.wav")
     awk "BEGIN{exit !($I >= $TARGET - 0.15)}" && break

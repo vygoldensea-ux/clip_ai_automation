@@ -28,6 +28,12 @@ Từ khoá bọc `**…**` → tô vạch vàng, chữ đỏ.
 
 **Nhạc nền:** lót suốt clip như mẫu — `VIN.music` / `VIN.musicVolume` (0.18) trong `brand.ts`; màn kết tự to lên. Từng tập đổi bằng `music` / `musicVolume`, `music: ''` để tắt.
 
+**Bản HÀI (từ tập 4, học clip mẫu meme-phản-ứng):** giữ nguyên khung, thêm vào thẻ:
+- `react: {kind, text}` — sticker mặt cảm xúc tự vẽ (vàng viền đỏ) + nhãn chữ xé, bật lò xo đúng lúc giọng đọc dứt câu (đổi bằng `at` = giây từ đầu thẻ), rung màn nhẹ + tiếng `boing` (khóc → kèn buồn `wahwah`). Thẻ có react tự giữ thêm 0,9s. Kiểu: `cuoi` `khoc` `soc` `liec` `tim` `tien` `gat` `nghi`. Nhãn ngắn ≤ 12 ký tự, viết hoa: `TOANG!`, `LỌA THẶC!`, `CHUẨN!`.
+- `keep: true` — thẻ trước ở lại, thẻ này xếp chồng bên dưới (bình luận nối nhau / đồng tình).
+- Sắp thứ tự bình luận theo nhịp hài: hỏi → cà khịa → than → khen → câu chốt của trang.
+- Không dùng ảnh meme / nhân vật của người khác làm sticker — chỉ sticker tự vẽ trong `VinReel.tsx`. SFX tạo bằng `python3 scripts/vin-sfx.py`.
+
 ## 2. Nhận diện
 
 | Thứ | Giá trị |
