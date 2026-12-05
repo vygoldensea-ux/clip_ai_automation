@@ -60,4 +60,6 @@ export const SFX = {
   scream: 'vin/sfx/scream.wav', // hét
   reveal: 'vin/sfx/reveal.wav', // vút lên lộ diện (đỉnh ~1,1s sau khi bắt đầu)
   run: 'vin/sfx/run.wav', // chạy bịch bịch
+  confetti: 'vin/sfx/confetti.wav', // pháo giấy — vui / đồng tình
+  cricket: 'vin/sfx/cricket.wav', // dế kêu — im lặng ngượng / nghi ngờ
 } as const;

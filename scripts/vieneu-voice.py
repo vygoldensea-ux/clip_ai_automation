@@ -119,7 +119,7 @@ def main() -> None:
     src.add_argument('--text', help='văn bản cần đọc')
     ap.add_argument('--channel', choices=['bds', 'vin'], default='bds',
                     help='vin = kênh Vũ Trụ Nhà Vin: mỗi thẻ 1 file, giọng mô phỏng clip mẫu, tự ghi src/vin/voice-durations.ts')
-    ap.add_argument('--only', type=int, help='(vin) chỉ tạo lại thẻ thứ N, 0 = chủ đề')
+    ap.add_argument('--only', help='(vin) chỉ tạo lại thẻ N hoặc "2,3,9", 0 = chủ đề')
     ap.add_argument('--out', help='file wav đầu ra (mặc định public/bds/<episode>/voice.wav)')
     ap.add_argument('--ref', default=None, help='giọng mẫu 3–5 giây để clone')
     ap.add_argument('--voice', help='dùng giọng có sẵn của VieNeu (bỏ qua --ref)')
@@ -135,7 +135,7 @@ def main() -> None:
         spec = importlib.util.spec_from_file_location('vin_voice', ROOT / 'scripts/vin-voice.py')
         vin = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(vin)
-        vin.generate(a.episode, only=a.only, ref=a.ref or str(VIN_REF), voice=a.voice,
+        vin.generate(a.episode, only=[int(x) for x in a.only.split(',')] if a.only else None, ref=a.ref or str(VIN_REF), voice=a.voice,
                      speed=a.speed or 1.12, temperature=a.temperature)
         return
     a.ref = a.ref or str(DEFAULT_REF)

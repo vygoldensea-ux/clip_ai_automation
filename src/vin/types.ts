@@ -20,10 +20,13 @@ export type VinCard = {
   react?: VinReact;
   /** true = giữ thẻ trước, thẻ này xếp chồng ngay bên dưới (bình luận nối nhau) */
   keep?: boolean;
+  /** giọng đọc riêng cho thẻ này = tên giọng có sẵn của VieNeu (xem `npm run voice:vieneu -- --list-voices`),
+   *  chọn theo giới tính đoán từ tên / ảnh đại diện người bình luận. Bỏ trống = giọng kênh (clone clip mẫu). */
+  voice?: string;
 };
 
 /** tên hiệu ứng trong SFX (src/vin/brand.ts) */
-export type VinSfx = 'whoosh' | 'impact' | 'pop' | 'tear' | 'ding' | 'boing' | 'wahwah' | 'quack' | 'crying' | 'cheering' | 'shocked' | 'aww' | 'violin' | 'scream' | 'reveal' | 'run';
+export type VinSfx = 'whoosh' | 'impact' | 'pop' | 'tear' | 'ding' | 'boing' | 'wahwah' | 'quack' | 'crying' | 'cheering' | 'shocked' | 'aww' | 'violin' | 'scream' | 'reveal' | 'run' | 'confetti' | 'cricket';
 
 export type VinReactKind = 'cuoi' | 'khoc' | 'soc' | 'liec' | 'tim' | 'tien' | 'gat' | 'nghi';
 export type VinReact = {

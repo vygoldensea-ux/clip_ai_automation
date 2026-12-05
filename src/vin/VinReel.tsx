@@ -27,6 +27,8 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 export const spokenText = (c: VinCard) => (c.say ?? c.text).replace(/\*\*/g, '').replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim();
 export const episodeLines = (ep: VinEpisode) => [ep.topic, ...ep.cards, ep.ask].map(spokenText);
+/** giọng từng thẻ ('' = giọng kênh) — scripts/vin-voice.py đọc */
+export const episodeVoices = (ep: VinEpisode) => [ep.topic, ...ep.cards, ep.ask].map((c) => c.voice ?? '');
 
 /** ước lượng khi chưa tạo giọng: ~5 âm tiết/giây */
 const estimate = (s: string) => s.split(/\s+/).length / 5 + 0.4;
@@ -414,9 +416,10 @@ const FACE: Record<VinReactKind, React.ReactNode> = {
   ),
 };
 
-/** tiếng mặc định theo kiểu mặt (đổi bằng react.sfx) */
+/** tiếng mặc định theo kiểu mặt (đổi bằng react.sfx — chỉ khi thật cần) */
 const REACT_SFX: Record<VinReactKind, keyof typeof SFX> = {
-  cuoi: 'cheering', khoc: 'crying', soc: 'shocked', liec: 'quack', tim: 'cheering', tien: 'cheering', gat: 'boing', nghi: 'quack',
+  // ít loại tiếng thôi (kênh yêu cầu): vui → pháo giấy, ngượng / nghi → dế kêu, khóc → khóc
+  cuoi: 'confetti', khoc: 'crying', soc: 'confetti', liec: 'cricket', tim: 'confetti', tien: 'confetti', gat: 'confetti', nghi: 'cricket',
 };
 
 /** mặt cảm xúc + nhãn chữ xé, bật lò xo rồi lắc lư */
