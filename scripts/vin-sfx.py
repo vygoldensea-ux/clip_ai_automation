@@ -1,6 +1,7 @@
 """Tạo hiệu ứng âm thanh hài cho kênh Vũ Trụ Nhà Vin (tự tổng hợp, không dùng file ngoài).
   public/vin/sfx/boing.wav  — "boing" lò xo, dùng khi sticker cười / sốc / liếc bật ra
   public/vin/sfx/wahwah.wav — kèn buồn "wah wah wah waaah", dùng cho sticker khóc
+  public/vin/sfx/boom-synth.wav — tiếng nổ trầm tự tạo (dự phòng; boom.wav = file kênh cung cấp)
 Chạy: python3 scripts/vin-sfx.py
 """
 import wave
@@ -41,7 +42,25 @@ def wahwah():
     return np.concatenate(out)
 
 
+def boom():
+    """tiếng nổ: cú đấm trầm (sin quét xuống) + nhiễu lọc thấp tắt dần"""
+    rng = np.random.default_rng(7)
+    t = np.arange(int(SR * 1.6)) / SR
+    thump = np.sin(2 * np.pi * np.cumsum(30 + 90 * np.exp(-t * 9)) / SR) * np.exp(-t * 3.2)
+    n = rng.standard_normal(len(t))
+    for k in (0.08, 0.05, 0.03):  # lọc thấp đơn giản nhiều lớp
+        out = np.empty_like(n); acc = 0.0
+        for i, v in enumerate(n):
+            acc += k * (v - acc); out[i] = acc
+        n = out
+    rumble = n / np.max(np.abs(n)) * np.exp(-t * 2.4)
+    crack = rng.standard_normal(len(t)) * np.exp(-t * 40) * 0.5
+    return (1.0 * thump + 0.9 * rumble + crack) * np.minimum(1, t * 800)
+
+
 if __name__ == '__main__':
     save('public/vin/sfx/boing.wav', boing())
     save('public/vin/sfx/wahwah.wav', wahwah())
+    # boom.wav hiện dùng file nổ kênh cung cấp; bản tự tạo ghi ra boom-synth.wav để dự phòng
+    save('public/vin/sfx/boom-synth.wav', boom())
     print('ok')

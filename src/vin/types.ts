@@ -26,13 +26,15 @@ export type VinCard = {
 };
 
 /** tên hiệu ứng trong SFX (src/vin/brand.ts) */
-export type VinSfx = 'whoosh' | 'impact' | 'pop' | 'tear' | 'ding' | 'boing' | 'wahwah' | 'quack' | 'crying' | 'cheering' | 'shocked' | 'aww' | 'violin' | 'scream' | 'reveal' | 'run' | 'confetti' | 'cricket';
+export type VinSfx = 'whoosh' | 'impact' | 'pop' | 'tear' | 'ding' | 'boing' | 'wahwah' | 'quack' | 'crying' | 'cheering' | 'shocked' | 'aww' | 'violin' | 'scream' | 'reveal' | 'run' | 'confetti' | 'cricket' | 'boom';
 
 export type VinReactKind = 'cuoi' | 'khoc' | 'soc' | 'liec' | 'tim' | 'tien' | 'gat' | 'nghi';
 export type VinReact = {
   /** cuoi = cười chảy nước mắt · khoc = khóc tu tu · soc = há hốc · liec = liếc ngang
    *  tim = mắt tim · tien = mắt tiền · gat = gật gù chuẩn · nghi = nhướng mày suy nghĩ */
-  kind: VinReactKind;
+  kind?: VinReactKind;
+  /** ảnh meme (public/vin/<id>/) thay cho mặt tự vẽ — khung giấy xé; mặc định kêu tiếng vịt */
+  image?: string;
   /** chữ trên nhãn dán dưới mặt, vd 'TOANG!' */
   text?: string;
   /** giây tính từ đầu thẻ — mặc định: ngay lúc giọng đọc xong câu */

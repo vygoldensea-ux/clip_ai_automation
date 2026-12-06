@@ -80,7 +80,8 @@ const loadDims = (src: string) =>
 
 export const calcVinMetadata: CalculateMetadataFunction<VinProps> = async ({props}) => {
   const ep = props.ep;
-  const files = [ep.topic, ...ep.cards, ep.ask].map((c) => c.shot).filter(Boolean) as string[];
+  const all = [ep.topic, ...ep.cards, ep.ask];
+  const files = [...all.map((c) => c.shot), ...all.map((c) => c.react?.image)].filter(Boolean) as string[];
   const dims: Dims = {};
   if (typeof Image !== 'undefined') {
     for (const f of files) dims[f] = await loadDims(shotSrc(ep.id, f));
@@ -94,11 +95,19 @@ const textSize = (card: VinCard, topic?: boolean) => {
   return topic ? 46 : len > 200 ? 38 : 42;
 };
 
+/** ảnh thẻ chủ đề cao quá (meme vuông…) → thu hẹp cho thẻ trả lời còn chỗ */
+const TOPIC_MAX_IMG_H = 340; // chừa chỗ dưới bình luận cho meme phản ứng to
+const shotWidth = (card: VinCard, dims: Dims, topic?: boolean) => {
+  const [w, h] = dims[card.shot!] ?? [4, 3];
+  const full = SAFE_W - 40;
+  return topic ? Math.min(full, (TOPIC_MAX_IMG_H * w) / h) : full;
+};
+
 /** chiều cao ước tính 1 thẻ (px, chưa thu nhỏ) */
 const cardHeight = (card: VinCard, dims: Dims, topic?: boolean) => {
   if (card.shot) {
     const [w, h] = dims[card.shot] ?? [4, 3];
-    return ((SAFE_W - 40) * h) / w + 44;
+    return (shotWidth(card, dims, topic) * h) / w + 44;
   }
   const size = textSize(card, topic);
   const cpl = (SAFE_W - 96) / (size * 0.53);
@@ -253,8 +262,8 @@ const Avatar: React.FC = () => (
 );
 
 /** Ảnh chụp màn hình giữ nguyên, đặt trong giấy xé trắng (như mẫu đặt nguyên ảnh bài đăng) */
-const ShotCard: React.FC<{card: VinCard; seed: string; epId: string; topic?: boolean}> = ({card, seed, epId, topic}) => (
-  <div style={{position: 'relative'}}>
+const ShotCard: React.FC<{card: VinCard; seed: string; epId: string; topic?: boolean; width?: number}> = ({card, seed, epId, topic, width}) => (
+  <div style={{position: 'relative', width: width ? width + 40 : undefined, alignSelf: 'center', margin: width ? '0 auto' : undefined}}>
     <TornPaper seed={seed} paper="#FFFFFF" rim={C.cream} pad="22px 20px">
       <Img src={shotSrc(epId, card.shot!)} style={{display: 'block', width: '100%'}} />
     </TornPaper>
@@ -266,8 +275,8 @@ const ShotCard: React.FC<{card: VinCard; seed: string; epId: string; topic?: boo
   </div>
 );
 
-const PostCard: React.FC<{card: VinCard; date: string; seed: string; topic?: boolean; epId: string; index?: string}> = ({card, date, seed, topic, epId, index}) => {
-  if (card.shot) return <ShotCard card={card} seed={seed} epId={epId} topic={topic} />;
+const PostCard: React.FC<{card: VinCard; date: string; seed: string; topic?: boolean; epId: string; index?: string; width?: number}> = ({card, date, seed, topic, epId, index, width}) => {
+  if (card.shot) return <ShotCard card={card} seed={seed} epId={epId} topic={topic} width={width} />;
   const size = textSize(card, topic);
   return (
     <TornPaper seed={seed} paper={C.cream} rim="#FFFFFF" pad="42px 48px 46px">
@@ -421,8 +430,8 @@ const REACT_SFX: Record<VinReactKind, keyof typeof SFX> = {
   cuoi: 'cheering', khoc: 'crying', soc: 'shocked', liec: 'quack', tim: 'cheering', tien: 'cheering', gat: 'boing', nghi: 'quack',
 };
 
-/** mặt cảm xúc + nhãn chữ xé, bật lò xo rồi lắc lư */
-const ReactSticker: React.FC<{kind: VinReactKind; text?: string; at: number; seed: string; size?: number}> = ({kind, text, at, seed, size = 220}) => {
+/** mặt cảm xúc (hoặc ảnh meme) + nhãn chữ xé, bật lò xo rồi lắc lư */
+const ReactSticker: React.FC<{kind?: VinReactKind; image?: string; text?: string; at: number; seed: string; size?: number; maxH?: number}> = ({kind = 'cuoi', image, text, at, seed, size = 220, maxH}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame - at;
@@ -432,13 +441,19 @@ const ReactSticker: React.FC<{kind: VinReactKind; text?: string; at: number; see
   const sc = s * (1 + 0.03 * Math.sin(t * 0.3));
   const side = random(seed) > 0.5 ? 1 : -1;
   return (
-    <div style={{width: size, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${sc}) rotate(${side * 8 + wob}deg)`, transformOrigin: '50% 60%'}}>
-      <svg viewBox="0 0 200 200" width={size} height={size} style={{filter: 'drop-shadow(0 10px 14px rgba(0,0,0,0.55))', overflow: 'visible'}}>
-        <circle cx={100} cy={100} r={92} fill={C.cream} />
-        <circle cx={100} cy={100} r={84} fill={C.yellow} stroke={C.red} strokeWidth={8} />
-        <ellipse cx={74} cy={46} rx={26} ry={12} fill="#fff" opacity={0.45} transform="rotate(-25 74 46)" />
-        {FACE[kind]}
-      </svg>
+    <div style={{width: size, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${sc}) rotate(${image ? side * 2.5 + wob * 0.4 : side * 8 + wob}deg)`, transformOrigin: '50% 60%'}}>
+      {image ? (
+        <TornPaper seed={`${seed}-img`} paper="#FFFFFF" rim={C.cream} pad="12px" style={{width: '100%'}}>
+          <Img src={image} style={{display: 'block', width: '100%', maxHeight: maxH || size * 1.05, objectFit: 'cover'}} />
+        </TornPaper>
+      ) : (
+        <svg viewBox="0 0 200 200" width={size} height={size} style={{filter: 'drop-shadow(0 10px 14px rgba(0,0,0,0.55))', overflow: 'visible'}}>
+          <circle cx={100} cy={100} r={92} fill={C.cream} />
+          <circle cx={100} cy={100} r={84} fill={C.yellow} stroke={C.red} strokeWidth={8} />
+          <ellipse cx={74} cy={46} rx={26} ry={12} fill="#fff" opacity={0.45} transform="rotate(-25 74 46)" />
+          {FACE[kind]}
+        </svg>
+      )}
       {text ? (
         <div style={{marginTop: -26, transform: `scale(${interpolate(t, [4, 12], [0.3, 1], clamp)})`, opacity: interpolate(t, [4, 8], [0, 1], clamp)}}>
           <Sticker text={text} bg={C.red} ink={C.yellow} size={34} seed={`${seed}-txt`} rot={side * -5} />
@@ -495,8 +510,19 @@ export const VinReel: React.FC<VinProps> = ({ep, dims = {}, showSafe}) => {
   const shake = reactNow && sinceReact >= 0 && sinceReact < 12 ? Math.sin(sinceReact * 2.6) * 9 * (1 - sinceReact / 12) : 0;
   const stackBottom = STACK_TOP + k * (topicH + STACK_GAP + (kNow >= 0 ? stackHeight(replies, g, kNow, dims) : 0));
   // sticker đè nhẹ mép dưới thẻ (vùng nút Trả lời/Thích) — không che chữ bình luận; thẻ quá cao thì đè góc ảnh
-  const REACT_SIZE = 250;
-  const reactTop = Math.min(stackBottom - 70, SAFE.bottom - REACT_SIZE - 56);
+  const REACT_SIZE = reactNow?.image ? 330 : 250; // ảnh meme to hơn mặt vẽ cho rõ
+  let reactTop = Math.min(stackBottom - 70, SAFE.bottom - REACT_SIZE - 56);
+  let reactW = REACT_SIZE;
+  let reactLeft = SAFE.right - REACT_SIZE + 6;
+  let memeMaxH = 0;
+  if (reactNow?.image) {
+    // meme: đặt DƯỚI bình luận, phóng to lấp hết chỗ trống tới đáy vùng an toàn, căn giữa
+    const [iw, ih] = dims[reactNow.image] ?? [1, 1];
+    reactTop = stackBottom + 6;
+    memeMaxH = Math.max(160, SAFE.bottom - reactTop - 24 - 52); // trừ viền giấy + phần nhãn chữ thò xuống
+    reactW = Math.min(SAFE_W - 40, (memeMaxH * iw) / ih) + 24;
+    reactLeft = SAFE.left + (SAFE_W - reactW) / 2;
+  }
   const musicVol = (f: number) =>
     interpolate(f, [0, 8, tl.outroFrom, tl.outroFrom + 10, tl.total - 18, tl.total], [0, bed, bed, Math.min(0.45, bed * 2.2), Math.min(0.45, bed * 2.2), 0], clamp);
 
@@ -515,7 +541,7 @@ export const VinReel: React.FC<VinProps> = ({ep, dims = {}, showSafe}) => {
           }}
         >
           <Pop at={2}>
-            <PostCard card={ep.topic} date={ep.date} seed={`${ep.id}-topic`} topic epId={ep.id} />
+            <PostCard card={ep.topic} date={ep.date} seed={`${ep.id}-topic`} topic epId={ep.id} width={ep.topic.shot && shotWidth(ep.topic, dims, true) < SAFE_W - 40 ? shotWidth(ep.topic, dims, true) : undefined} />
           </Pop>
           {kNow >= 0
             ? replies.slice(g, kNow + 1).map((c, i) => {
@@ -537,8 +563,8 @@ export const VinReel: React.FC<VinProps> = ({ep, dims = {}, showSafe}) => {
       ) : null}
 
       {reactNow ? (
-        <div key={`r${kNow}`} style={{position: 'absolute', top: reactTop, left: SAFE.right - REACT_SIZE + 6, width: REACT_SIZE}}>
-          <ReactSticker kind={reactNow.kind} text={reactNow.text} at={reactAt} seed={`${ep.id}-r${kNow}`} size={REACT_SIZE} />
+        <div key={`r${kNow}`} style={{position: 'absolute', top: reactTop, left: reactLeft, width: reactW}}>
+          <ReactSticker kind={reactNow.kind} image={reactNow.image ? shotSrc(ep.id, reactNow.image) : undefined} text={reactNow.text} at={reactAt} seed={`${ep.id}-r${kNow}`} size={reactW} maxH={memeMaxH} />
         </div>
       ) : null}
 
@@ -560,7 +586,7 @@ export const VinReel: React.FC<VinProps> = ({ep, dims = {}, showSafe}) => {
         : null}
       {/* thẻ xuất hiện KHÔNG có tiếng (kênh yêu cầu) — chỉ sticker phản ứng + màn kết có hiệu ứng */}
       {replies.map((c, j) =>
-        c.react ? <SfxAt key={`rs${j}`} name={c.react.sfx ?? REACT_SFX[c.react.kind]} at={tl.segs[j + 1].reactAt} volume={c.react.volume ?? 0.7} dur={5} /> : null,
+        c.react ? <SfxAt key={`rs${j}`} name={c.react.sfx ?? (c.react.image ? 'quack' : REACT_SFX[c.react.kind ?? 'cuoi'])} at={tl.segs[j + 1].reactAt} volume={c.react.volume ?? 0.7} dur={5} /> : null,
       )}
       <SfxAt name="whoosh" at={tl.outroFrom} volume={0.5} />
       <SfxAt name="impact" at={tl.outroFrom + 8} volume={0.5} />

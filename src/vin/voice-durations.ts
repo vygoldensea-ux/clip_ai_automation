@@ -31,7 +31,6 @@ export const VOICE_DURATIONS: Record<string, number[]> = {
     4.51
   ],
   "ep04": [
-    11.49,
     5.97,
     4.33,
     2.23,

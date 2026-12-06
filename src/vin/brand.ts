@@ -62,4 +62,5 @@ export const SFX = {
   run: 'vin/sfx/run.wav', // chạy bịch bịch
   confetti: 'vin/sfx/confetti.wav', // pháo giấy — vui / đồng tình
   cricket: 'vin/sfx/cricket.wav', // dế kêu — im lặng ngượng / nghi ngờ
+  boom: 'vin/sfx/boom.wav', // nổ (kênh cung cấp)
 } as const;

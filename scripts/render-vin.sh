@@ -30,6 +30,17 @@ else
     G=$(awk "BEGIN{print $G + 0.5}")
   done
   ffmpeg -v error -y -i "$RAW" -i "outputs/vin/$EP.try.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$OUT"
+  # mã hoá AAC có thể làm đỉnh vọt quá 0 dB (tiếng nổ, hét…) → hạ dần 0,5 dB tới khi đỉnh thật ≤ -0,3 dBFS
+  peak() { ffmpeg -nostats -i "$1" -af ebur128=peak=true -f null - 2>&1 | awk '/^ +Peak:/{v=$2} END{print v}'; }
+  for _ in 1 2 3 4; do
+    P=$(peak "$OUT")
+    awk "BEGIN{exit !($P <= -0.3)}" && break
+    G=$(awk "BEGIN{print $G - 0.5}")
+    CHAIN="volume=${G}dB,asoftclip=type=tanh,volume=-1dB,alimiter=limit=0.78:attack=1:release=60:level=disabled"
+    ffmpeg -v error -y -i "$TMP" -af "$CHAIN" "outputs/vin/$EP.try.wav"
+    ffmpeg -v error -y -i "$RAW" -i "outputs/vin/$EP.try.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$OUT"
+    echo "Đỉnh $P dBFS > -0,3 → hạ còn ${G} dB"
+  done
   rm -f "$TMP" "outputs/vin/$EP.try.wav"
   echo "Âm lượng: tăng ${G} dB sau chuẩn hoá -14"
 fi
