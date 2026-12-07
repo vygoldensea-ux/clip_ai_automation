@@ -210,6 +210,7 @@ const LogoBadge: React.FC = () => <LogoBug size={0.8} dark />;
 // Bố cục theo safe zone TikTok: chữ x 60–940, y 250–1470; sticker không lấn cột icon (x > 940)
 const TEXT_W = 860;
 const STICKER_W = 790;
+const STICKER_W_LARGE = 840;
 
 // ─── TITLE + SEGMENT ─────────────────────────────────────────────────────────
 
@@ -233,7 +234,7 @@ export const AnalysisTitle: React.FC<{ep: Episode}> = ({ep}) => {
         <LogoBadge />
       </div>
       <KineticText src={src} left={SAFE.left + 10} top={390} width={TEXT_W} start={4} />
-      {media ? <StickerMedia media={media} left={100} top={800} width={STICKER_W} height={580} start={Math.min(end, 30)} doodle="arrow" id="title" /> : null}
+      {media ? <StickerMedia media={media} left={ep.mediaSize === 'large' ? 90 : 100} top={800} width={ep.mediaSize === 'large' ? STICKER_W_LARGE : STICKER_W} height={ep.mediaSize === 'large' ? 600 : 580} start={Math.min(end, 30)} doodle="arrow" id="title" /> : null}
       <Sfx name="whoosh" at={Math.min(end, 30)} volume={0.4} />
       {media?.credit ? <CreditTag text={media.credit} style={{left: 100, top: 1402, background: 'rgba(0,0,0,0.6)', opacity: interpolate(frame, [Math.min(end, 30) + 6, Math.min(end, 30) + 12], [0, 1], clamp)}} /> : null}
     </AbsoluteFill>
@@ -246,9 +247,10 @@ export const AnalysisSegment: React.FC<{seg: Segment; ep: Episode; index: number
   const end = kin ? kineticEnd(kin, 2) : 2;
   const textTop = hasMedia ? 380 : 640;
   const facts = seg.facts?.length ? seg.facts : undefined;
-  const mediaTop = kin ? 790 : 420;
+  const large = ep.mediaSize === 'large';
+  const mediaTop = kin ? (large ? 680 : 790) : 420;
   // sticker + credit (+ thẻ số) phải kết thúc trước y=1470
-  const mediaH = facts ? 360 : kin ? 560 : 900;
+  const mediaH = large ? (facts ? 580 : kin ? 720 : 900) : facts ? 360 : kin ? 560 : 900;
   const doodle = seg.doodle ?? DOODLES[index % DOODLES.length];
   const t = SERIES[ep.series];
   const frame = useCurrentFrame();
@@ -268,9 +270,9 @@ export const AnalysisSegment: React.FC<{seg: Segment; ep: Episode; index: number
         <>
           <StickerMedia
             media={seg.media}
-            left={index % 2 ? 90 : 120}
+            left={large ? (index % 2 ? 80 : 100) : index % 2 ? 90 : 120}
             top={mediaTop}
-            width={STICKER_W}
+            width={large ? STICKER_W_LARGE : STICKER_W}
             height={mediaH}
             start={mStart}
             doodle={doodle}

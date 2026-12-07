@@ -133,4 +133,94 @@ export const tn001: Episode = {
   ],
 };
 
-export const SEASON_TN: Episode[] = [tn001];
+// ─── TN002 · TỪ 1/7/2027, 4 TRƯỜNG HỢP BỊ THU HỒI SỔ ĐỎ ─────────────────────
+// Kênh gửi link Vietnamnet (07/12/2026); máy chủ không mở được báo → kiểm chứng qua trích đoạn Đại biểu Nhân dân, Thanh Niên,
+// Đời sống & Pháp luật, Công lý, Người Quan Sát (xem refs + CREDITS). Kênh yêu cầu ảnh đất đai + khung ảnh to hơn → mediaSize 'large'.
+export const tn002: Episode = {
+  id: 'tn002',
+  series: 'news',
+  date: '09/12/2026',
+  source: ['Nguồn: Luật Đất đai sửa đổi', 'qua báo ĐBND, Thanh Niên'],
+  sfx: 'light',
+  mediaSize: 'large',
+  title: {
+    headline: ['Từ 1/7/2027', '4 trường hợp', 'bị thu hồi sổ đỏ'],
+    sec: 9,
+    media: {kind: 'image', src: 'bds/tn001/hanoi-night-vertical.jpg', credit: 'Hà Nội · Ảnh minh hoạ · Quangnlnhe182394 / CC0', focus: '50% 45%'},
+  },
+  // Mở đầu: bản đồ VN → ghim Hà Nội (Quốc hội thông qua luật) → toàn cảnh → toà nhà dựng 3D (dùng lại ảnh tn001)
+  hookMap: {
+    map: {vector: true, startAt: [108.6, 15.6], at: [105.84, 21.03], spanKm: [1700, 45], label: 'HÀ NỘI', sub: 'QUỐC HỘI THÔNG QUA LUẬT'},
+    site: {media: {kind: 'image', src: 'bds/tn001/hanoi-skyline-nks.jpg'}, size: [1280, 720], at: [50, 36], zoom: [0.3, 2.2], label: 'LUẬT ĐẤT ĐAI', sub: 'HIỆU LỰC 1/7/2027'},
+    build: {
+      media: {kind: 'image', src: 'bds/tn001/hanoi-night-vertical.jpg', credit: 'Hà Nội · Ảnh minh hoạ · Quangnlnhe182394 / CC0', focus: '50% 50%'},
+      lines: 'bds/tn001/hanoi-night-vertical-lines.png',
+      outline: [[8, 61], [33, 61], [36, 64], [5, 64]],
+      labels: [{text: 'ÁP DỤNG TOÀN QUỐC', at: [50, 18]}],
+    },
+  },
+  cover: {
+    media: {kind: 'image', src: 'bds/tn001/hanoi-skyline-ba-vi.jpg', focus: '62% 50%'},
+    big: '4',
+    over: ['TRƯỜNG', 'HỢP'],
+    kicker: 'Bị thu hồi sổ đỏ · từ 1/7/2027',
+    name: 'Luật Đất đai sửa đổi',
+    place: 'Việt Nam',
+  },
+  // Công thức tin nóng: hook con số → tin chính (luật thông qua, 6 → 4 trường hợp) → 4 trường hợp → hệ quả không nộp sổ
+  // → cú lật "Nhưng… bị thu hồi sổ chưa chắc là mất đất" → giải thích (đã sang tên đúng luật · cấp lại) → câu chốt 2 vế → "tham khảo" + câu hỏi.
+  script: `[chậm] Bốn trường hợp… sổ đỏ đã cấp vẫn có thể bị thu hồi. Quy định này áp dụng từ ngày một tháng bảy năm hai nghìn không trăm hai mươi bảy.
+[thường] Ngày hai mươi mốt tháng mười một, Quốc hội thông qua Luật Đất đai sửa đổi, với bốn trăm sáu mươi sáu trên bốn trăm bảy mươi chín đại biểu tán thành. Luật hiện hành liệt kê sáu trường hợp thu hồi sổ, luật mới còn bốn.
+[thường] Thứ nhất: Nhà nước thu hồi toàn bộ diện tích đất ghi trên sổ.
+[thường] Thứ hai: sổ được cấp không đúng quy định, và có quyết định thu hồi của cơ quan có thẩm quyền.
+[nhanh] Thứ ba: sổ bị Tòa án hoặc cơ quan có thẩm quyền tuyên hủy, thu hồi.
+[thường] Thứ tư: đất bị đấu giá, giao cho người khác theo yêu cầu của Tòa án hay cơ quan thi hành án, mà người phải thi hành án không nộp lại sổ. Không giao nộp, cơ quan có thẩm quyền sẽ quyết định hủy sổ đã cấp.
+[chậm] Nhưng… bị thu hồi sổ, chưa chắc đã là mất đất.
+[thường] Với sổ cấp sai, nếu người được cấp đã chuyển nhượng đúng quy định, thì không thuộc diện thu hồi. Thu hồi xong, cơ quan có thẩm quyền phải cấp lại sổ cho người có quyền sử dụng đất.
+[chậm] Tờ sổ thì có thể bị thu hồi. Còn thông tin trên sổ… nên kiểm tra ngay từ bây giờ.
+[thường] Thông tin chỉ để tham khảo, không phải tư vấn pháp lý. Bạn đã từng kiểm tra lại thông tin trên sổ đỏ nhà mình chưa?`,
+  refs: [
+    // Bài kênh gửi (máy chủ cloud không mở được vietnamnet.vn — chưa đọc toàn văn)
+    'https://vietnamnet.vn/tu-2027-4-truong-hop-bi-thu-hoi-so-do-2582316.html',
+    // khoản 1 Điều 70 Luật Đất đai (sửa đổi): 4 trường hợp thu hồi GCN từ 1/7/2027; khoản 3 không nộp → hủy; khoản 4 cấp lại
+    'https://daibieunhandan.vn/luat-dat-dai-sua-doi-4-truong-hop-thu-hoi-giay-chung-nhan-dat-dai-tu-1-7-2027-10444954.html',
+    // Trường hợp thứ tư: đấu giá, giao QSDĐ theo yêu cầu Tòa án / thi hành án mà người phải thi hành án không nộp GCN
+    'https://doisongphapluat.com.vn/4-truong-hop-thu-hoi-so-do-tu-1-7-2027-theo-luat-dat-dai-sua-doi-moi-nhat-a739972.html',
+    'https://thanhnien.vn/nguoi-dan-can-luu-y-4-truong-hop-se-bi-thu-hoi-so-hong-185261207165522983.htm',
+    'https://congly.vn/4-truong-hop-bi-nha-nuoc-thu-hoi-so-do-549026.html',
+    // Thông qua 21/11/2026, 466/479 đại biểu (93,39%), 13 chương 112 điều, hiệu lực 1/7/2027
+    'https://www.vietnamplus.vn/quoc-hoi-chinh-thuc-thong-qua-luat-dat-dai-sua-doi-voi-nhieu-diem-moi-post1149780.vnp',
+    'https://moj.gov.vn/portal/tin-tuc/chi-tiet/quoc-hoi-thong-qua-luat-at-ai-sua-oi-toy2sz6bde.html',
+    // Luật Đất đai 2024 hiện hành: 6 trường hợp thu hồi GCN (khoản 2 Điều 152)
+    'https://hatinh.gov.vn/vi/bai-viet/6-truong-hop-so-do-se-bi-thu-hoi-tu-nam-2025',
+    'https://dansinh.dantri.com.vn/dien-dan-dan-sinh/6-truong-hop-bi-thu-hoi-so-do-theo-luat-dat-dai-nam-2024-20240519120437937.htm',
+  ],
+  // sec tạm — canh lại theo mốc câu sau khi tạo giọng
+  segments: [
+    {
+      media: {kind: 'image', src: '', hint: 'Nghị trường Quốc hội / toà nhà Quốc hội'},
+      sec: 9,
+      kinetic: 'Thông qua 21/11/2026\n# ==Luật Đất đai==\n466/479 đại biểu tán thành',
+      facts: [{label: 'LUẬT 2024', value: '6 TRƯỜNG HỢP THU HỒI SỔ'}],
+    },
+    {media: {kind: 'image', src: '', hint: 'Đất nông nghiệp / ruộng nhìn từ trên cao'}, sec: 4, kinetic: 'Trường hợp 1\n# ==Thu hồi toàn bộ==\ndiện tích đất ghi trên sổ'},
+    {media: {kind: 'image', src: '', hint: 'Sổ đỏ / giấy chứng nhận'}, sec: 5, kinetic: 'Trường hợp 2\n# Cấp ==không đúng==\nquy định của pháp luật'},
+    {media: {kind: 'image', src: '', hint: 'Toà án / búa phán quyết'}, sec: 4, kinetic: 'Trường hợp 3 · Toà án\n# Bị ==tuyên hủy==\nhoặc bị cơ quan thu hồi'},
+    {
+      media: {kind: 'image', src: '', hint: 'Lô đất trống / đất đấu giá'},
+      sec: 9,
+      kinetic: 'Trường hợp 4 · đấu giá\n# ==Không nộp lại sổ==\nngười phải thi hành án',
+      facts: [{label: 'KHÔNG NỘP', value: 'CƠ QUAN QUYẾT ĐỊNH HỦY SỔ'}],
+    },
+    {media: {kind: 'image', src: '', hint: ''}, sec: 3.5, kinetic: '# Nhưng…\nbị thu hồi sổ\n≠ chắc chắn mất đất'},
+    {
+      media: {kind: 'image', src: '', hint: 'Khu dân cư / nhà phố nhìn từ trên cao'},
+      sec: 9,
+      kinetic: 'Sổ cấp sai nhưng đã sang tên\n# ==Không thu hồi==\ncấp sai → cấp lại đúng người',
+    },
+    {media: {kind: 'image', src: '', hint: 'Người xem sổ đỏ / giấy tờ nhà đất'}, sec: 5, kinetic: 'Tờ sổ có thể bị thu hồi\n# Thông tin trên sổ\n==kiểm tra ngay=='},
+    {media: {kind: 'image', src: '', hint: ''}, sec: 6, kinetic: 'Thông tin tham khảo\n# Không phải\n==tư vấn pháp lý=='},
+  ],
+};
+
+export const SEASON_TN: Episode[] = [tn001, tn002];
