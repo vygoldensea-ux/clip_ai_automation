@@ -31,15 +31,16 @@ Có **2 điểm dừng chờ kênh** (⏸). Ngoài đó tự làm hết, không 
 
 ## Bước 2 · Kịch bản (~200–230 từ ≈ 50–55s giọng clone 1.05)
 Công thức đã chốt (tn001):
-1. `[chậm]` **Hook con số** + hướng đi ("Sáu mươi triệu… đó là giá rao bán bình quân… Và con số này đang đi xuống.")
+1. **Hook con số** + hướng đi ("Sáu mươi triệu… đó là giá rao bán bình quân… Và con số này đang đi xuống.")
 2. `[thường]` **Tin chính** nơi 1: số + % theo quý / theo năm, "theo <đơn vị>".
 3. `[nhanh]` **Tin chính** nơi 2 (nếu có).
 4. `[thường]` **Số liên quan** (sơ cấp, nguồn cung…).
 5. `[thường]` **Vì sao:** giao dịch / áp lực (định tính nếu không chắc số).
-6. `[chậm]` **Cú lật "Nhưng…"** ở ~55–65% clip.
+6. **Cú lật "Nhưng…"** ở ~55–65% clip.
 7. `[thường]` **Giải thích cú lật** + 1 con số minh hoạ (tn001: nội đô Hà Nội khoảng 102 triệu/m²).
-8. `[chậm]` **Câu chốt 2 vế** ("Báo cáo thì ghi giảm. // Còn giá trên hợp đồng… vẫn phải tự mặc cả.")
+8. **Câu chốt 2 vế** ("Báo cáo thì ghi giảm. // Còn giá trên hợp đồng… vẫn phải tự mặc cả.")
 9. `[thường]` **"Thông tin chỉ để tham khảo, không phải lời khuyên đầu tư."** // câu hỏi kéo bình luận.
+- **Không dùng nhãn `[chậm]`** (kênh 07/12/2026: đọc đều tốc độ thường); `[nhanh]` / `[thường]`, `//`, `…` vẫn dùng được.
 - Trung lập: không "nên mua / nên bán", không "đáy", không "chắc chắn tăng/giảm". Từ nhẹ: "đi xuống", "chững lại", không "sập", "bong bóng".
 - Số viết bằng chữ; viết tắt đọc dài ("Thành phố Hồ Chí Minh", "mét vuông", "phần trăm"). Đếm từ trước khi tạo giọng.
 
@@ -50,6 +51,7 @@ export const tn00X: Episode = {
   source: ['Nguồn: <đơn vị> <kỳ báo cáo>', 'qua <2 báo>'],   // mỗi dòng ≤ 28 ký tự
   voice: 'bds/tn00X/voice.wav', voiceSec: <s>,
   sfx: 'light',
+  mediaSize: 'large',   // kênh 07/12/2026: ảnh thân bài phóng to (840×680, 580 khi có thẻ số)
   title: {headline: ['<chủ thể>', '<nơi chốn>', '<con số cú hích>'], sec: <≥ 7,6>, media: {…ảnh dọc dựng 3D…}},
   hookMap: {map: {vector: true, startAt: [108.6, 15.6], at: [<lon>, <lat>], spanKm: [1700, 45], label: 'HÀ NỘI', sub: 'VÀ TP.HCM'},
             site: {…toàn cảnh thành phố…, zoom: [0.3, 2.2]}, build: {…ảnh dọc + -lines.png + outline + 1 nhãn…}},
@@ -65,6 +67,7 @@ export const tn00X: Episode = {
   `doodle` xoay vòng `arrow` / `circle` / `underline`. Đoạn "Nhưng…" và đoạn "tham khảo" để `media: {kind: 'image', src: '', hint: ''}`.
 - `facts` ≤ 1 thẻ/đoạn, nhãn ≤ 12 ký tự, giá trị ≤ 26 ký tự, "KHOẢNG", không `~`.
   **Đoạn có `facts` → `credit` ≤ ~40 ký tự** (dài hơn đè lên @handle).
+- Ảnh dạng giấy tờ / chủ đề pháp lý (tn002): ảnh Commons tiếng Việt `"<từ khoá> filetype:bitmap"` cho kết quả tốt hơn tiếng Anh (tiếng Anh ra toàn PDF); bỏ ảnh sự kiện mở bán có logo doanh nghiệp.
 - Thêm tập vào `SEASON_TN` (đã nằm trong `EPISODES`).
 
 ## Bước 4 · Ảnh + B-roll

@@ -250,7 +250,7 @@ export const AnalysisSegment: React.FC<{seg: Segment; ep: Episode; index: number
   const large = ep.mediaSize === 'large';
   const mediaTop = kin ? (large ? 680 : 790) : 420;
   // sticker + credit (+ thẻ số) phải kết thúc trước y=1470
-  const mediaH = large ? (facts ? 580 : kin ? 720 : 900) : facts ? 360 : kin ? 560 : 900;
+  const mediaH = large ? (facts ? 580 : kin ? 680 : 900) : facts ? 360 : kin ? 560 : 900;
   const doodle = seg.doodle ?? DOODLES[index % DOODLES.length];
   const t = SERIES[ep.series];
   const frame = useCurrentFrame();

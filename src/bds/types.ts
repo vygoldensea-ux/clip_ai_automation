@@ -215,7 +215,7 @@ export type Episode = {
   outroSec?: number;
   /**
    * Bộ edit kinetic (Phân tích / Tin nóng): cỡ khung ảnh/clip thân bài. 'large' = khung to hơn
-   * (840 rộng, cao 720 · 580 khi có thẻ số, đẩy lên sát chữ) — kênh yêu cầu 12/2026 (tn002). Mặc định khung cũ 790×560.
+   * (840 rộng, cao 680 · 580 khi có thẻ số, đẩy lên sát chữ) — kênh yêu cầu 12/2026 (tn002). Mặc định khung cũ 790×560.
    */
   mediaSize?: 'normal' | 'large';
 };

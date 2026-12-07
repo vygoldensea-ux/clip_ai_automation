@@ -137,16 +137,19 @@ export const tn001: Episode = {
 // Kênh gửi link Vietnamnet (07/12/2026); máy chủ không mở được báo → kiểm chứng qua trích đoạn Đại biểu Nhân dân, Thanh Niên,
 // Đời sống & Pháp luật, Công lý, Người Quan Sát (xem refs + CREDITS). Kênh yêu cầu ảnh đất đai + khung ảnh to hơn → mediaSize 'large'.
 export const tn002: Episode = {
+  // Kênh 07/12: bỏ nhãn [chậm] — đọc đều tốc độ thường
   id: 'tn002',
   series: 'news',
   date: '09/12/2026',
   source: ['Nguồn: Luật Đất đai sửa đổi', 'qua báo ĐBND, Thanh Niên'],
+  voice: 'bds/tn002/voice.wav', // clone giọng nam dẫn tin --ref voice-presets/bds-tin-nong-voice/segments/ref-10_76-17_42.wav --speed 1.05
+  voiceSec: 57.2,
   sfx: 'light',
   mediaSize: 'large',
   title: {
     headline: ['Từ 1/7/2027', '4 trường hợp', 'bị thu hồi sổ đỏ'],
-    sec: 9,
-    media: {kind: 'image', src: 'bds/tn001/hanoi-night-vertical.jpg', credit: 'Hà Nội · Ảnh minh hoạ · Quangnlnhe182394 / CC0', focus: '50% 45%'},
+    sec: 7.6, // hết câu hook 6.01s — zoom bản đồ cần ≥ 7,6s (đoạn 1 rút phần chênh)
+    media: {kind: 'image', src: 'bds/tn002/ruong-bac-thang-sa-pa.jpg', credit: 'Ruộng bậc thang Sa Pa · Ảnh minh hoạ · Vivu Vietnam / CC BY-SA 4.0'},
   },
   // Mở đầu: bản đồ VN → ghim Hà Nội (Quốc hội thông qua luật) → toàn cảnh → toà nhà dựng 3D (dùng lại ảnh tn001)
   hookMap: {
@@ -160,7 +163,7 @@ export const tn002: Episode = {
     },
   },
   cover: {
-    media: {kind: 'image', src: 'bds/tn001/hanoi-skyline-ba-vi.jpg', focus: '62% 50%'},
+    media: {kind: 'image', src: 'bds/tn002/ruong-bac-thang-mu-cang-chai.jpg', focus: '28% 50%'},
     big: '4',
     over: ['TRƯỜNG', 'HỢP'],
     kicker: 'Bị thu hồi sổ đỏ · từ 1/7/2027',
@@ -169,15 +172,15 @@ export const tn002: Episode = {
   },
   // Công thức tin nóng: hook con số → tin chính (luật thông qua, 6 → 4 trường hợp) → 4 trường hợp → hệ quả không nộp sổ
   // → cú lật "Nhưng… bị thu hồi sổ chưa chắc là mất đất" → giải thích (đã sang tên đúng luật · cấp lại) → câu chốt 2 vế → "tham khảo" + câu hỏi.
-  script: `[chậm] Bốn trường hợp… sổ đỏ đã cấp vẫn có thể bị thu hồi. Quy định này áp dụng từ ngày một tháng bảy năm hai nghìn không trăm hai mươi bảy.
+  script: `Bốn trường hợp… sổ đỏ đã cấp vẫn có thể bị thu hồi. Quy định này áp dụng từ ngày một tháng bảy năm hai nghìn không trăm hai mươi bảy.
 [thường] Ngày hai mươi mốt tháng mười một, Quốc hội thông qua Luật Đất đai sửa đổi, với bốn trăm sáu mươi sáu trên bốn trăm bảy mươi chín đại biểu tán thành. Luật hiện hành liệt kê sáu trường hợp thu hồi sổ, luật mới còn bốn.
 [thường] Thứ nhất: Nhà nước thu hồi toàn bộ diện tích đất ghi trên sổ.
 [thường] Thứ hai: sổ được cấp không đúng quy định, và có quyết định thu hồi của cơ quan có thẩm quyền.
 [nhanh] Thứ ba: sổ bị Tòa án hoặc cơ quan có thẩm quyền tuyên hủy, thu hồi.
 [thường] Thứ tư: đất bị đấu giá, giao cho người khác theo yêu cầu của Tòa án hay cơ quan thi hành án, mà người phải thi hành án không nộp lại sổ. Không giao nộp, cơ quan có thẩm quyền sẽ quyết định hủy sổ đã cấp.
-[chậm] Nhưng… bị thu hồi sổ, chưa chắc đã là mất đất.
+Nhưng… bị thu hồi sổ, chưa chắc đã là mất đất.
 [thường] Với sổ cấp sai, nếu người được cấp đã chuyển nhượng đúng quy định, thì không thuộc diện thu hồi. Thu hồi xong, cơ quan có thẩm quyền phải cấp lại sổ cho người có quyền sử dụng đất.
-[chậm] Tờ sổ thì có thể bị thu hồi. Còn thông tin trên sổ… nên kiểm tra ngay từ bây giờ.
+Tờ sổ thì có thể bị thu hồi. Còn thông tin trên sổ… nên kiểm tra ngay từ bây giờ.
 [thường] Thông tin chỉ để tham khảo, không phải tư vấn pháp lý. Bạn đã từng kiểm tra lại thông tin trên sổ đỏ nhà mình chưa?`,
   refs: [
     // Bài kênh gửi (máy chủ cloud không mở được vietnamnet.vn — chưa đọc toàn văn)
@@ -195,31 +198,32 @@ export const tn002: Episode = {
     'https://hatinh.gov.vn/vi/bai-viet/6-truong-hop-so-do-se-bi-thu-hoi-tu-nam-2025',
     'https://dansinh.dantri.com.vn/dien-dan-dan-sinh/6-truong-hop-bi-thu-hoi-so-do-theo-luat-dat-dai-nam-2024-20240519120437937.htm',
   ],
-  // sec tạm — canh lại theo mốc câu sau khi tạo giọng
+  // sec = khoảng giữa 2 mốc kết thúc câu (clone --speed 1.05, 57.2s; dòng trống = +0,2s):
+  // 2.84 6.01 | 12.46 15.7 15.9 | 18.85 19.06 | 23.39 23.6 | 26.7 26.88 | 33.36 36.54 | 39.16 39.37 | 43.45 47.29 | 48.94 51.7 51.91 | 54.63 57.3 (+0.6 đệm)
   segments: [
     {
-      media: {kind: 'image', src: '', hint: 'Nghị trường Quốc hội / toà nhà Quốc hội'},
-      sec: 9,
+      media: {kind: 'image', src: 'bds/tn002/quoc-hoi.jpg', credit: 'Nhà Quốc hội · Christophe95 / CC BY-SA 4.0'},
+      sec: 8.3,
       kinetic: 'Thông qua 21/11/2026\n# ==Luật Đất đai==\n466/479 đại biểu tán thành',
       facts: [{label: 'LUẬT 2024', value: '6 TRƯỜNG HỢP THU HỒI SỔ'}],
     },
-    {media: {kind: 'image', src: '', hint: 'Đất nông nghiệp / ruộng nhìn từ trên cao'}, sec: 4, kinetic: 'Trường hợp 1\n# ==Thu hồi toàn bộ==\ndiện tích đất ghi trên sổ'},
-    {media: {kind: 'image', src: '', hint: 'Sổ đỏ / giấy chứng nhận'}, sec: 5, kinetic: 'Trường hợp 2\n# Cấp ==không đúng==\nquy định của pháp luật'},
-    {media: {kind: 'image', src: '', hint: 'Toà án / búa phán quyết'}, sec: 4, kinetic: 'Trường hợp 3 · Toà án\n# Bị ==tuyên hủy==\nhoặc bị cơ quan thu hồi'},
+    {media: {kind: 'image', src: 'bds/tn002/ruong-bac-thang-mu-cang-chai.jpg', credit: 'Ruộng bậc thang Mù Cang Chải · Ảnh minh hoạ · Mebayluon Paragliding / CC BY-SA 4.0'}, sec: 3.16, kinetic: 'Trường hợp 1\n# ==Thu hồi toàn bộ==\ndiện tích đất ghi trên sổ'},
+    {media: {kind: 'image', src: 'bds/tn002/khu-do-thi-ha-tien.jpg', credit: 'Đất trống ở Hà Tiên · Ảnh minh hoạ · Trương Thành Ý / CC BY 4.0'}, sec: 4.54, kinetic: 'Trường hợp 2\n# Cấp ==không đúng==\nquy định của pháp luật'},
+    {media: {kind: 'image', src: 'bds/tn002/toa-an-ha-noi.jpg', credit: 'Toà án nhân dân TP Hà Nội · Ioe2015 / CC BY-SA 4.0'}, sec: 3.28, kinetic: 'Trường hợp 3 · Toà án\n# Bị ==tuyên hủy==\nhoặc bị cơ quan thu hồi'},
     {
-      media: {kind: 'image', src: '', hint: 'Lô đất trống / đất đấu giá'},
-      sec: 9,
+      media: {kind: 'image', src: 'bds/tn002/dat-nen-cityland.jpg', credit: 'Minh hoạ · Lê Thanh Giảng / CC BY-SA 4.0'},
+      sec: 9.72,
       kinetic: 'Trường hợp 4 · đấu giá\n# ==Không nộp lại sổ==\nngười phải thi hành án',
       facts: [{label: 'KHÔNG NỘP', value: 'CƠ QUAN QUYẾT ĐỊNH HỦY SỔ'}],
     },
-    {media: {kind: 'image', src: '', hint: ''}, sec: 3.5, kinetic: '# Nhưng…\nbị thu hồi sổ\n≠ chắc chắn mất đất'},
+    {media: {kind: 'image', src: '', hint: ''}, sec: 2.77, kinetic: '# Nhưng…\nbị thu hồi sổ\n≠ chắc chắn mất đất'},
     {
-      media: {kind: 'image', src: '', hint: 'Khu dân cư / nhà phố nhìn từ trên cao'},
-      sec: 9,
+      media: {kind: 'image', src: 'bds/tn002/ruong-bac-thang-sa-pa.jpg', credit: 'Sa Pa · Ảnh minh hoạ · Vivu Vietnam / CC BY-SA 4.0'},
+      sec: 7.92,
       kinetic: 'Sổ cấp sai nhưng đã sang tên\n# ==Không thu hồi==\ncấp sai → cấp lại đúng người',
     },
-    {media: {kind: 'image', src: '', hint: 'Người xem sổ đỏ / giấy tờ nhà đất'}, sec: 5, kinetic: 'Tờ sổ có thể bị thu hồi\n# Thông tin trên sổ\n==kiểm tra ngay=='},
-    {media: {kind: 'image', src: '', hint: ''}, sec: 6, kinetic: 'Thông tin tham khảo\n# Không phải\n==tư vấn pháp lý=='},
+    {media: {kind: 'image', src: 'bds/tn001/hoang-mai-apartments.jpg', credit: 'Khu dân cư Hoàng Mai, Hà Nội · Ảnh minh hoạ · Vuong Tri Binh / CC BY-SA 4.0'}, sec: 4.62, kinetic: 'Tờ sổ có thể bị thu hồi\n# Thông tin trên sổ\n==kiểm tra ngay=='},
+    {media: {kind: 'image', src: '', hint: ''}, sec: 5.89, kinetic: 'Thông tin tham khảo\n# Không phải\n==tư vấn pháp lý=='},
   ],
 };
 
