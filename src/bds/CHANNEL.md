@@ -69,6 +69,7 @@ Kiểm tra: `python3 scripts/bds-safezone.py khung1.png khung2.png -o outputs/bd
    - Cài 1 lần: `pip install vieneu==3.8.6 onnxruntime==1.22.1` (giữ onnxruntime 1.22.1 — bản mới hơn lỗi đọc model từ cache)
    - Tạo voice cho cả tập: `npm run voice:vieneu -- --episode epXXX` → ghi `public/bds/epXXX/voice.wav` và in `voiceSec`
    - Muốn giọng có sẵn của VieNeu: thêm `--voice "Mai Anh"` (xem `--list-voices`); chỉnh tốc độ: `--speed 1.1`
+   - **Tin nóng (12/2026):** giọng có sẵn của VieNeu **Minh Triết** (nam · miền Nam · tin tức): `npm run voice:vieneu -- --episode tnXXX --voice "Minh Triết" --speed 1.2`. Giọng nam miền Nam khác có sẵn: Thái Sơn (kể chuyện), Đức Trí (đọc truyện), Adam (tự nhiên) — xem `--list-voices`.
    - **Giọng kênh đã chốt (12/2026):** ref mặc định `bds-news-voice/segments/ref-5s-08_55-13_55.wav`, chạy `npm run voice:vieneu -- --episode epXXX --speed 1.1` (tăng tốc cả file 1,10×, giữ cao độ). Không nâng giọng, không làm mượt — kênh thích giọng gốc hơn. Tuỳ chọn thử: `--emo`, `--polish`, `--pitch N`, `--ref voice-presets/bds-28news-voice/...`
    - **Phát âm từ nước ngoài:** bảng `PRONOUNCE` trong `scripts/vieneu-voice.py` (script vẫn viết chữ gốc). Đã có: Florida → "phờ lo ri đa". Gặp từ đọc sai → thêm vào bảng rồi tạo lại giọng.
    - Canh lại `sec` từng đoạn theo chỗ ngắt câu: `ffmpeg -i voice.wav -af silencedetect=noise=-38dB:d=0.18 -f null -`

@@ -34,3 +34,5 @@ Bản đồ vector mở đầu: như pt001 (`src/bds/maps/vn-map.ts` — geoBoun
 | "Lần đầu sau 4 năm giá thứ cấp Hà Nội giảm" | ✅ quý II/2026 (CafeBiz 07/2026) | không đưa vào cho gọn |
 
 Ngày đăng dự kiến 08/12/2026. Nếu CBRE / Savills ra số quý IV trước ngày đăng → cập nhật.
+
+`voice.wav` = giọng tạo bằng VieNeu-TTS, giọng có sẵn **Minh Triết** (nam · miền Nam · phong cách tin tức), `--speed 1.2` — kênh chọn cho mạch Tin nóng (07/12/2026); có watermark AI mặc định của VieNeu.
