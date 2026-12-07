@@ -85,6 +85,7 @@ PRONOUNCE = {
     'Jay-Z': 'giây di',
     # tn001 · Tin nóng (chờ kênh duyệt)
     'CBRE': 'xi bi a i',
+    'Invest': 'in vét',  # tn003 Vĩnh Thanh Invest
 }
 
 

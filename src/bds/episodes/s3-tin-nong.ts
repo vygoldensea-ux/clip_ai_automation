@@ -228,4 +228,100 @@ Tờ sổ thì có thể bị thu hồi. Còn thông tin trên sổ… nên ki�
   ],
 };
 
-export const SEASON_TN: Episode[] = [tn001, tn002];
+// ─── TN003 · 1.820 CĂN NHÀ Ở XÃ HỘI SẮP KHỞI CÔNG Ở XÃ VĨNH THANH, HÀ NỘI ──────
+// Kênh gửi link infographic Lao Động + 2 ảnh (flycam lễ khởi công 1 toà NOXH, phối cảnh các toà tháp) — xem CREDITS.
+export const tn003: Episode = {
+  id: 'tn003',
+  series: 'news',
+  date: '10/12/2026',
+  source: ['Nguồn: báo Lao Động', 'Ảnh: kênh gửi, Commons'],
+  sfx: 'light',
+  mediaSize: 'large',
+  mediaColor: true,
+  title: {
+    headline: ['Hà Nội sắp khởi công', 'nhà ở xã hội', '1.820 căn hộ'],
+    sec: 7.6,
+    media: {kind: 'image', src: 'bds/tn003/phoi-canh-thap.jpg', credit: 'Phối cảnh minh hoạ (không phải ảnh thật) · Ảnh: kênh gửi'},
+  },
+  // Mở đầu: bản đồ VN → ghim xã Vĩnh Thanh (bắc sông Hồng, Đông Anh cũ) → toàn cảnh Hà Nội → toà nhà dựng 3D (ảnh tn001)
+  hookMap: {
+    map: {vector: true, startAt: [108.6, 15.6], at: [105.81, 21.1], spanKm: [1700, 45], label: 'XÃ VĨNH THANH', sub: 'HÀ NỘI'},
+    site: {media: {kind: 'image', src: 'bds/tn001/hanoi-skyline-nks.jpg'}, size: [1280, 720], at: [50, 36], zoom: [0.3, 2.2], label: 'NHÀ Ở XÃ HỘI', sub: 'KHOẢNG 14 HA'},
+    build: {
+      media: {kind: 'image', src: 'bds/tn001/hanoi-night-vertical.jpg', credit: 'Hà Nội · Ảnh minh hoạ · Quangnlnhe182394 / CC0', focus: '50% 50%'},
+      lines: 'bds/tn001/hanoi-night-vertical-lines.png',
+      outline: [[8, 61], [33, 61], [36, 64], [5, 64]],
+      labels: [{text: '1.820 CĂN NHÀ Ở XÃ HỘI', at: [50, 18]}],
+    },
+  },
+  cover: {
+    media: {kind: 'image', src: 'bds/tn003/noxh-khoi-cong-flycam.jpg', focus: '45% 50%'},
+    big: '1.820',
+    over: ['CĂN', 'HỘ'],
+    kicker: 'Nhà ở xã hội · sắp khởi công',
+    name: 'Xã Vĩnh Thanh',
+    place: 'Hà Nội',
+  },
+  // Công thức tin nóng: hook con số → tin chính (ai, ở đâu, khi nào) → quy mô, vốn → cơ cấu căn → giai đoạn đầu → bối cảnh Hà Nội
+  // → cú lật "Nhưng… khởi công chưa phải là sắp có nhà" → mốc hoàn thành → câu chốt 2 vế → "tham khảo" + câu hỏi. Không dùng [chậm].
+  script: `Một nghìn tám trăm hai mươi căn hộ nhà ở xã hội… sắp khởi công ở Hà Nội.
+Sáng mười tháng mười hai, Khu nhà ở xã hội Vĩnh Thanh, ở xã Vĩnh Thanh, dự kiến làm lễ khởi công. Chủ đầu tư là Công ty cổ phần Vĩnh Thanh Invest.
+Theo báo Lao Động, dự án rộng gần mười bốn héc ta, tổng vốn đầu tư dự kiến hơn sáu nghìn hai trăm năm mươi tỷ đồng.
+Ngoài một nghìn tám trăm hai mươi căn nhà ở xã hội, còn có khoảng tám trăm bốn mươi bốn căn nhà ở thương mại, trường học và bãi đỗ xe.
+[nhanh] Khởi công trước là toà nhà ở xã hội số hai: mười bảy tầng, một tầng hầm, sáu trăm linh bốn căn.
+[thường] Hà Nội đặt mục tiêu khởi công một trăm mười bốn dự án nhà ở xã hội trong sáu tháng cuối năm nay.
+Nhưng… khởi công, chưa phải là sắp có nhà.
+Theo kế hoạch, toà đầu tiên phấn đấu xong vào quý hai năm hai nghìn không trăm hai mươi tám. Toàn bộ dự án, quý ba năm hai nghìn không trăm ba mươi.
+Lễ khởi công thì diễn ra trong tuần này. // Còn chìa khoá nhà… phải chờ ít nhất khoảng một năm rưỡi.
+Thông tin chỉ để tham khảo, không phải lời khuyên đầu tư. Bạn có đang chờ một căn nhà ở xã hội ở Hà Nội không?`,
+  refs: [
+    // Bài kênh gửi (infographic) — máy chủ cloud không mở được laodong.vn, đọc qua trích đoạn bản tiếng Anh/Hàn cùng bài gốc 1812873
+    'https://laodong.vn/infographic/chi-tiet-du-an-1820-can-ho-nha-o-xa-hoi-sap-khoi-cong-tai-ha-noi-1812939.ldo',
+    // Vĩnh Thanh Invest; khởi công dự kiến sáng 10/12/2026; 13,98 ha; 6.257,279 tỷ; 1.820 căn NOXH + khoảng 844 căn thương mại; trường học, bãi đỗ xe;
+    // NOXH 02: 17 tầng + 1 hầm, 604 căn, khoảng 1.564 người
+    'https://news.laodong.vn/bat-dong-san/ha-noi-sap-khoi-cong-du-an-1820-can-ho-nha-o-xa-hoi-tai-xa-vinh-thanh-1812873.ldo',
+    // Mốc: NOXH 02 hoàn thành quý II/2028, toàn dự án quý III/2030 (bản tiếng Hàn cùng bài)
+    'https://ko.laodong.vn/bat-dong-san/ha-noi-sap-khoi-cong-du-an-1820-can-ho-nha-o-xa-hoi-tai-xa-vinh-thanh-1812873.ldo',
+    // Hà Nội: khởi công 114 dự án NOXH trong 6 tháng cuối năm 2026
+    'https://vneconomy.vn/ha-noi-se-khoi-cong-114-du-an-nha-o-xa-hoi-ngay-trong-6-thang-cuoi-nam-2026.htm',
+    'https://tienphong.vn/ha-noi-se-khoi-cong-dong-loat-114-du-an-nha-o-xa-hoi-trong-nam-2026-post1860212.tpo',
+    // Hải Bối (Đông Anh cũ) nay thuộc xã Vĩnh Thanh
+    'https://thuviennhadat.vn/bat-dong-san/danh-sach-nha-o-xa-hoi-tai-dong-anh-giai-doan-2026-2030-31248.html',
+  ],
+  // sec tạm — canh lại theo mốc câu sau khi tạo giọng
+  segments: [
+    {
+      media: {kind: 'image', src: 'bds/tn003/phoi-canh-thap.jpg', credit: 'Phối cảnh minh hoạ · Ảnh: kênh gửi'},
+      sec: 8,
+      kinetic: 'Sáng 10/12 · xã Vĩnh Thanh\n# ==Khởi công==\nchủ đầu tư Vĩnh Thanh Invest',
+    },
+    {
+      media: {kind: 'image', src: 'bds/tn003/cau-nhat-tan-dusk.jpg', credit: 'Cầu Nhật Tân · Quangpraha / PD'},
+      sec: 6,
+      kinetic: 'Gần 14 héc ta\n# ==6.257 tỷ đồng==\ntổng vốn đầu tư dự kiến',
+      facts: [{label: 'THEO', value: 'BÁO LAO ĐỘNG'}],
+    },
+    {
+      media: {kind: 'image', src: 'bds/tn003/noxh-my-phuoc.jpg', credit: 'Nhà ở xã hội Mỹ Phước · Ảnh minh hoạ · Lacviet222 / CC BY-SA 4.0'},
+      sec: 6,
+      kinetic: '1.820 căn nhà ở xã hội\n# ==+ 844 căn==\nnhà thương mại · trường học',
+    },
+    {
+      media: {kind: 'image', src: 'bds/tn003/noxh-khoi-cong-flycam.jpg', credit: 'Ảnh minh hoạ · kênh gửi'},
+      sec: 5,
+      kinetic: 'Khởi công trước · toà số 2\n# ==604 căn==\n17 tầng · 1 tầng hầm',
+      facts: [{label: 'CHO', value: 'KHOẢNG 1.564 NGƯỜI'}],
+    },
+    {media: {kind: 'image', src: '', hint: 'B-roll flycam Hà Nội'}, sec: 5, kinetic: 'Hà Nội · 6 tháng cuối 2026\n# ==114 dự án==\nnhà ở xã hội khởi công'},
+    {media: {kind: 'image', src: '', hint: ''}, sec: 3, kinetic: '# Nhưng…\nkhởi công\n≠ sắp có nhà'},
+    {
+      media: {kind: 'image', src: 'bds/tn003/dong-anh-le-huu-tuu.jpg', credit: 'Đường Lê Hữu Tựu, Đông Anh · Ảnh minh hoạ · Ltn12345 / CC BY-SA 4.0'},
+      sec: 8,
+      kinetic: 'Toà đầu tiên · quý II/2028\n# ==Toàn dự án==\nquý III/2030',
+    },
+    {media: {kind: 'image', src: '', hint: 'B-roll flycam Hà Nội'}, sec: 5, kinetic: 'Khởi công tuần này\n# Chìa khoá nhà\n==ít nhất 1,5 năm nữa=='},
+    {media: {kind: 'image', src: '', hint: ''}, sec: 6, kinetic: 'Thông tin tham khảo\n# Không phải\n==lời khuyên đầu tư=='},
+  ],
+};
+
+export const SEASON_TN: Episode[] = [tn001, tn002, tn003];
