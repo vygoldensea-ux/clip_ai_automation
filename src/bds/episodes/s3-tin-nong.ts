@@ -146,6 +146,7 @@ export const tn002: Episode = {
   voiceSec: 57.2,
   sfx: 'light',
   mediaSize: 'large',
+  mediaColor: true, // kênh 07/12: ảnh có màu, bỏ hiệu ứng đen trắng
   title: {
     headline: ['Từ 1/7/2027', '4 trường hợp', 'bị thu hồi sổ đỏ'],
     sec: 7.6, // hết câu hook 6.01s — zoom bản đồ cần ≥ 7,6s (đoạn 1 rút phần chênh)

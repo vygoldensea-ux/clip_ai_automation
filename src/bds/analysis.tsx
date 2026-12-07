@@ -160,7 +160,7 @@ const Doodle: React.FC<{kind: DoodleKind; w: number; h: number; draw: number}> =
 };
 
 /** Ảnh minh hoạ dạng sticker: bay vào có nhoè → lơ lửng; nét vẽ tay tự vẽ sau đó */
-export const StickerMedia: React.FC<{media: Media; left: number; top: number; width: number; height: number; start: number; doodle?: DoodleKind | 'none'; tilt?: number; id: string}> = ({
+export const StickerMedia: React.FC<{media: Media; left: number; top: number; width: number; height: number; start: number; doodle?: DoodleKind | 'none'; tilt?: number; id: string; color?: boolean}> = ({
   media,
   left,
   top,
@@ -170,6 +170,7 @@ export const StickerMedia: React.FC<{media: Media; left: number; top: number; wi
   doodle = 'arrow',
   tilt = -1.5,
   id,
+  color: keepColor,
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -178,8 +179,8 @@ export const StickerMedia: React.FC<{media: Media; left: number; top: number; wi
   const blur = interpolate(frame, [start, start + 12], [10, 0], clamp);
   const float = Math.sin((frame - start) / 30) * 5;
   const draw = interpolate(frame, [start + 18, start + 40], [0, 1], {...clamp, easing: Easing.out(Easing.quad)});
-  // clip video (cảnh quay / phim phối cảnh) giữ MÀU; ảnh tĩnh → đen trắng halftone
-  const color = media.kind === 'video';
+  // clip video (cảnh quay / phim phối cảnh) giữ MÀU; ảnh tĩnh → đen trắng halftone, trừ khi tập đặt mediaColor
+  const color = keepColor || media.kind === 'video';
   return (
     <div
       style={{
@@ -234,7 +235,7 @@ export const AnalysisTitle: React.FC<{ep: Episode}> = ({ep}) => {
         <LogoBadge />
       </div>
       <KineticText src={src} left={SAFE.left + 10} top={390} width={TEXT_W} start={4} />
-      {media ? <StickerMedia media={media} left={ep.mediaSize === 'large' ? 90 : 100} top={800} width={ep.mediaSize === 'large' ? STICKER_W_LARGE : STICKER_W} height={ep.mediaSize === 'large' ? 600 : 580} start={Math.min(end, 30)} doodle="arrow" id="title" /> : null}
+      {media ? <StickerMedia media={media} left={ep.mediaSize === 'large' ? 90 : 100} top={800} width={ep.mediaSize === 'large' ? STICKER_W_LARGE : STICKER_W} height={ep.mediaSize === 'large' ? 600 : 580} start={Math.min(end, 30)} doodle="arrow" id="title" color={ep.mediaColor} /> : null}
       <Sfx name="whoosh" at={Math.min(end, 30)} volume={0.4} />
       {media?.credit ? <CreditTag text={media.credit} style={{left: 100, top: 1402, background: 'rgba(0,0,0,0.6)', opacity: interpolate(frame, [Math.min(end, 30) + 6, Math.min(end, 30) + 12], [0, 1], clamp)}} /> : null}
     </AbsoluteFill>
@@ -278,6 +279,7 @@ export const AnalysisSegment: React.FC<{seg: Segment; ep: Episode; index: number
             doodle={doodle}
             tilt={index % 2 ? 1.5 : -1.5}
             id={`s${index}`}
+            color={ep.mediaColor}
           />
           <Sfx name="whoosh" at={mStart} volume={0.35} />
           <CreditTag text={seg.media.credit} style={{left: 120, top: mediaTop + mediaH + 18, background: 'rgba(0,0,0,0.6)', opacity: interpolate(frame, [mStart + 6, mStart + 12], [0, 1], clamp)}} />

@@ -52,6 +52,7 @@ export const tn00X: Episode = {
   voice: 'bds/tn00X/voice.wav', voiceSec: <s>,
   sfx: 'light',
   mediaSize: 'large',   // kênh 07/12/2026: ảnh thân bài phóng to (840×680, 580 khi có thẻ số)
+  mediaColor: true,     // kênh 07/12/2026: ảnh giữ MÀU, bỏ hiệu ứng đen trắng halftone
   title: {headline: ['<chủ thể>', '<nơi chốn>', '<con số cú hích>'], sec: <≥ 7,6>, media: {…ảnh dọc dựng 3D…}},
   hookMap: {map: {vector: true, startAt: [108.6, 15.6], at: [<lon>, <lat>], spanKm: [1700, 45], label: 'HÀ NỘI', sub: 'VÀ TP.HCM'},
             site: {…toàn cảnh thành phố…, zoom: [0.3, 2.2]}, build: {…ảnh dọc + -lines.png + outline + 1 nhãn…}},

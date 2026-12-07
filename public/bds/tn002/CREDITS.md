@@ -1,6 +1,6 @@
 # Nguồn ảnh + kiểm chứng · tn002 Từ 1/7/2027, 4 trường hợp bị thu hồi sổ đỏ (Tin nóng BĐS)
 
-## Ảnh Wikimedia Commons (bản 1280px) — đều là **ảnh minh hoạ**, khung lớn (`mediaSize: 'large'`, kênh yêu cầu "ảnh phóng to hơn")
+## Ảnh Wikimedia Commons (bản 1280px) — đều là **ảnh minh hoạ**, khung lớn (`mediaSize: 'large'`, kênh yêu cầu "ảnh phóng to hơn"), giữ màu (`mediaColor: true`, kênh bỏ hiệu ứng đen trắng)
 
 | File | Nội dung | Tác giả · giấy phép | Trang gốc | Dùng ở |
 |---|---|---|---|---|

@@ -218,4 +218,6 @@ export type Episode = {
    * (840 rộng, cao 680 · 580 khi có thẻ số, đẩy lên sát chữ) — kênh yêu cầu 12/2026 (tn002). Mặc định khung cũ 790×560.
    */
   mediaSize?: 'normal' | 'large';
+  /** Bộ edit kinetic: true = ảnh thân bài giữ MÀU (bỏ đen trắng + chấm halftone) — kênh yêu cầu 07/12/2026 (tn002). Mặc định đen trắng; clip video luôn giữ màu. */
+  mediaColor?: boolean;
 };
