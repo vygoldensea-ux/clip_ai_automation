@@ -89,9 +89,10 @@ export const tn001: Episode = {
   ],
   // sec = khoảng giữa 2 mốc kết thúc câu của voice (clone bds-tin-nong-voice --speed 1.05, 54.6s):
   // 1.63 6.02 7.78 | 15.31 | 19.61 | 20.66 23.05 24.71 | 25.87 30.52 32.72 | 37.11 | 40.98 44.59 | 46.25 49.04 | 51.64 53.49 54.68 (+0.6 đệm)
+  // B-roll màu (broll-hn-*.mp4): cắt từ video flycam Hà Nội kênh gửi 07/12, làm chậm cho dài hơn đoạn ~0,5s (xem CREDITS.md)
   segments: [
     {
-      media: {kind: 'image', src: 'bds/tn001/hoang-mai-apartments.jpg', credit: 'Minh hoạ · Vuong Tri Binh / CC BY-SA 4.0'},
+      media: {kind: 'video', src: 'bds/tn001/broll-hn-day.mp4', credit: 'Flycam Hà Nội · Video: kênh gửi'},
       sec: 6.86,
       kinetic: 'Thứ cấp Hà Nội\n# ==khoảng 60 triệu/m²==\n−5% theo quý · −8% theo năm',
       facts: [{label: 'NGUỒN', value: 'CBRE QUÝ III/2026'}],
@@ -103,13 +104,13 @@ export const tn001: Episode = {
       doodle: 'circle',
     },
     {
-      media: {kind: 'image', src: 'bds/tn001/le-grand-jardin.jpg', credit: 'Minh hoạ · Diaochanoi1 / CC BY-SA 4.0'},
+      media: {kind: 'video', src: 'bds/tn001/broll-hn-tower.mp4', credit: 'Flycam Hà Nội · Video: kênh gửi'},
       sec: 5.1,
       kinetic: 'Nhà mới mở bán\n# Hà Nội ==86 triệu==\nTP.HCM khoảng 75 triệu/m²',
       facts: [{label: 'HÀ NỘI', value: 'GIẢM 9% THEO QUÝ'}],
     },
     {
-      media: {kind: 'image', src: 'bds/tn001/minh-khai-apartments.jpg', credit: 'Minh hoạ · Vuong Tri Binh / CC BY-SA 4.0'},
+      media: {kind: 'video', src: 'bds/tn001/broll-hn-bridge.mp4', credit: 'Flycam Hà Nội · Video: kênh gửi'},
       sec: 8.01,
       kinetic: 'Quý III · Hà Nội bán được\n# ==3.900 căn==\n−66% so với cùng kỳ',
       facts: [{label: 'ÁP LỰC', value: 'LÃI VAY CAO'}],
@@ -117,7 +118,7 @@ export const tn001: Episode = {
     },
     {media: {kind: 'image', src: '', hint: ''}, sec: 4.39, kinetic: '# Nhưng…\ngiá ==bình quân== giảm\n≠ căn bạn nhắm rẻ đi'},
     {
-      media: {kind: 'image', src: 'bds/tn001/den-lu-evening.jpg', credit: 'Hồ Đền Lừ, Hà Nội · Ảnh minh hoạ · Vmosnokia31 / CC BY 4.0'},
+      media: {kind: 'video', src: 'bds/tn001/broll-hn-hoan-kiem.mp4', credit: 'Flycam Hồ Gươm, nội đô Hà Nội · Video: kênh gửi'},
       sec: 7.48,
       kinetic: 'Tuỳ dự án mở bán trong quý\n# Nội đô Hà Nội\nnhà mới ==khoảng 102 triệu/m²==',
       doodle: 'arrow',

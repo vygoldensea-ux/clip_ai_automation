@@ -16,6 +16,18 @@
 | q7-tan-hung.jpg | Phường Tân Hưng (Quận 7 cũ), TP.HCM | trungydang · CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Tân_Hưng,_District_7,_Ho_Chi_Minh,_Vietnam_-_panoramio_(3).jpg |
 | sunrise-city-vertical.jpg (chưa dùng) | Khu Sunrise City, Quận 7 cũ, TP.HCM | trungydang · CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Khu_đô_thị_Sunrise_City,_Tân_Hưng,_Quận_7,_TPHCM,_Vietnam_-_panoramio_(1).jpg |
 
+## B-roll video (giữ màu) — cắt từ video flycam Hà Nội **kênh gửi 07/12/2026** (22s, 1920×1080, không rõ tác giả gốc → kênh tự đảm bảo quyền dùng)
+
+| File | Cảnh (giây trong video gốc) | Dùng ở đoạn | Xử lý |
+|---|---|---|---|
+| broll-hn-day.mp4 | Hồ Tây nhìn từ trên, bán đảo Quảng An, khu chung cư (0,87–5,40) | Thứ cấp Hà Nội khoảng 60 triệu/m² | chậm ×1,62 |
+| broll-hn-tower.mp4 | Toà tháp văn phòng ban đêm (9,52–12,80) | Nhà mới mở bán, Hà Nội 86 triệu | chậm ×1,71 |
+| broll-hn-bridge.mp4 | Cầu vòm đổi màu đèn ban đêm (16,87–22,03) | Hà Nội bán được 3.900 căn | chậm ×1,65 |
+| broll-hn-hoan-kiem.mp4 | Hồ Gươm đêm + cụm cao ốc (5,47–9,42 và 12,87–16,80) | Nội đô Hà Nội khoảng 102 triệu/m² | ×1,01 |
+
+Xử lý: `trim` → 1280×720 → `setpts` làm chậm → `minterpolate` 30 fps (mci) → libx264 crf 20, bỏ tiếng. Credit trong clip: "Flycam Hà Nội · Video: kênh gửi". Các ảnh Commons cũ của 4 đoạn này (hoang-mai, le-grand-jardin, minh-khai, den-lu) giữ trong thư mục, hiện chưa dùng.
+Video flycam Commons tìm được nhưng chưa tải được (Commons chặn tạm máy chủ cloud): "Hà Nội và Tp. Hồ Chí Minh nhìn từ trên cao.webm" (1.61 Media, CC BY 3.0) — hợp cho các đoạn TP.HCM nếu cần.
+
 Bản đồ vector mở đầu: như pt001 (`src/bds/maps/vn-map.ts` — geoBoundaries VNM ADM0/ADM1 Public Domain, có Hoàng Sa, Trường Sa; ADM2 OCHA ROAP CC BY 3.0 IGO; Natural Earth). Ghim Hà Nội khoảng 105,84°E, 21,03°N.
 
 ## Kiểm chứng (07/12/2026) — tin chính: báo cáo CBRE quý III/2026, báo đăng 30/11–01/12/2026
