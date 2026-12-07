@@ -78,7 +78,8 @@ export type Theme = {
 };
 
 export const SERIES: Record<Series, Theme> = {
-  news: {tag: 'TIN NÓNG BĐS', bg: COLOR.black, ink: COLOR.white, accent: COLOR.gold, labelBg: COLOR.white, labelInk: COLOR.black, labelBorder: COLOR.white, valueBg: COLOR.white, valueInk: COLOR.black},
+  // Tin nóng (12/2026): cùng bộ edit kinetic nền sáng như Phân tích — nhãn trắng viền đen để phân biệt
+  news: {tag: 'TIN NÓNG BĐS', bg: COLOR.paperLight, ink: COLOR.black, accent: COLOR.highlight, labelBg: COLOR.white, labelInk: COLOR.black, labelBorder: COLOR.black, valueBg: COLOR.black, valueInk: COLOR.white},
   // Phân tích: NỀN SÁNG (giấy trắng xám + lưới), chữ đen, highlight vàng — theo video mẫu kinetic typography
   analysis: {tag: 'PHÂN TÍCH NHÀ Ở', bg: COLOR.paperLight, ink: COLOR.black, accent: COLOR.highlight, labelBg: COLOR.black, labelInk: COLOR.highlight, labelBorder: COLOR.black, valueBg: COLOR.black, valueInk: COLOR.white},
   celeb: {tag: 'NHÀ CỦA SAO', bg: COLOR.black, ink: COLOR.white, accent: COLOR.gold, labelBg: COLOR.gold, labelInk: COLOR.black, labelBorder: COLOR.gold, valueBg: COLOR.white, valueInk: COLOR.black},

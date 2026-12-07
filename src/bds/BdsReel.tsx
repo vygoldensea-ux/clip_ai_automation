@@ -12,6 +12,9 @@ import type {CalculateMetadataFunction} from 'remotion';
 
 import {BRAND, COLOR, FPS, SAFE, SAFE_Y, SERIES, FONT, fontCss} from './brand';
 import {AnalysisSegment, AnalysisTitle} from './analysis';
+
+/** Mạch dựng kinetic nền sáng (bộ edit Phân tích): Phân tích nhà ở + Tin nóng (12/2026) */
+const KINETIC: Episode['series'][] = ['analysis', 'news'];
 import {CoverCard, Hook3DCard, HookMapCard, HOOKMAP_MIN_SEC, TitleOverlay} from './intro';
 import {
   BandMedia,
@@ -202,14 +205,14 @@ export const BdsReel: React.FC<{ep: Episode}> = ({ep}) => {
         </Sequence>
       ) : null}
       <Sequence from={f.cover} durationInFrames={f.title}>
-        {ep.hookMap ? <HookMapCard ep={ep} hook={ep.hookMap} /> : ep.hook3d ? <Hook3DCard ep={ep} hook={ep.hook3d} /> : ep.series === 'analysis' ? <AnalysisTitle ep={ep} /> : <TitleCard ep={ep} />}
+        {ep.hookMap ? <HookMapCard ep={ep} hook={ep.hookMap} /> : ep.hook3d ? <Hook3DCard ep={ep} hook={ep.hook3d} /> : KINETIC.includes(ep.series) ? <AnalysisTitle ep={ep} /> : <TitleCard ep={ep} />}
       </Sequence>
       {ep.segments.map((seg, i) => {
         const from = cursor;
         cursor += f.segs[i];
         return (
           <Sequence key={i} from={from} durationInFrames={f.segs[i]}>
-            {ep.series === 'analysis' && seg.fit !== 'full' ? <AnalysisSegment seg={seg} ep={ep} index={i} /> : <SegmentView seg={seg} ep={ep} />}
+            {KINETIC.includes(ep.series) && seg.fit !== 'full' ? <AnalysisSegment seg={seg} ep={ep} index={i} /> : <SegmentView seg={seg} ep={ep} />}
           </Sequence>
         );
       })}

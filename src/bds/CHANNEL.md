@@ -108,7 +108,7 @@ Kiểm tra: `python3 scripts/bds-safezone.py khung1.png khung2.png -o outputs/bd
 | Font | **Goldman** 400/700 (`public/bds/fonts/`) — font của wordmark, hỗ trợ đủ dấu tiếng Việt. Không thêm font khác |
 | Màu (12/2026) | **Đen · trắng · vàng**: đen `#0A0A0A` · khối `#151515` · vàng `#F2C230` · vàng sáng (nét 3D) `#FFD866` · trắng · (Phân tích) nền sáng `#F1F1EF` + highlight `#FFE033` |
 | Phong cách | **Cạnh thẳng, KHÔNG còn giấy xé** (12/2026). Nền liền, ảnh tràn sát mép, dải ảnh thân bài cao 1000px kẻ vàng mảnh. Mở đầu: ảnh tràn màn + tiêu đề trắng ở nửa dưới (dòng cuối vàng), nhãn series chữ nhật |
-| Theme theo series | Tin nóng = nền đen + nhãn trắng · Nhà của sao = nền đen + nhãn vàng + **mở đầu mô hình 3D** · Phân tích = **nền sáng + lưới, chữ đen kinetic, highlight vàng, ảnh sticker halftone + nét vẽ tay vàng** |
+| Theme theo series | Tin nóng = **cùng bộ edit Phân tích** (12/2026: zoom bản đồ + kinetic nền sáng, nhãn trắng viền đen, dữ liệu `src/bds/episodes/s3-tin-nong.ts`, mẫu tn001) · Nhà của sao = nền đen + nhãn vàng + **mở đầu mô hình 3D** · Phân tích = **nền sáng + lưới, chữ đen kinetic, highlight vàng, ảnh sticker halftone + nét vẽ tay vàng** |
 
 - Logo trong video là **ảnh PNG nền trong suốt** (tách nền đỏ từ logo gốc). Logo góc màn hình = `LogoBug` (rộng 150px), màn kết = `LogoLockup` (520px) trong `parts.tsx`. Trên nền sáng (Phân tích) dùng `LogoBug dark` = bản chữ VINIVERS đen `logo-vinivers-dark.png`, **không đặt ô nền**. Đổi logo: thay file và `BRAND.logoImg` / `BRAND.logoImgDark`.
 - Tiêu đề: mỗi phần tử trong `headline` = đúng 1 dòng; template tự co chữ theo dòng dài nhất. Giữ mỗi dòng ≤ 22 ký tự để chữ to đẹp, tối đa 4 dòng.

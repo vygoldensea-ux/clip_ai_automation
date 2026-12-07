@@ -83,6 +83,8 @@ PRONOUNCE = {
     'Malibu': 'ma li bu',
     'Beyoncé': 'bi on xê',
     'Jay-Z': 'giây di',
+    # tn001 · Tin nóng (chờ kênh duyệt)
+    'CBRE': 'xi bi a i',
 }
 
 
