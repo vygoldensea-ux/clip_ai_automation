@@ -235,12 +235,14 @@ export const tn003: Episode = {
   series: 'news',
   date: '10/12/2026',
   source: ['Nguồn: báo Lao Động', 'Ảnh: kênh gửi, Commons'],
+  voice: 'bds/tn003/voice.wav', // clone giọng nam dẫn tin --ref voice-presets/bds-tin-nong-voice/segments/ref-10_76-17_42.wav --speed 1.05
+  voiceSec: 50.4,
   sfx: 'light',
   mediaSize: 'large',
   mediaColor: true,
   title: {
     headline: ['Hà Nội sắp khởi công', 'nhà ở xã hội', '1.820 căn hộ'],
-    sec: 7.6,
+    sec: 7.6, // hết câu hook 3.71s — zoom bản đồ cần ≥ 7,6s (đoạn 1 rút phần chênh)
     media: {kind: 'image', src: 'bds/tn003/phoi-canh-thap.jpg', credit: 'Phối cảnh minh hoạ (không phải ảnh thật) · Ảnh: kênh gửi'},
   },
   // Mở đầu: bản đồ VN → ghim xã Vĩnh Thanh (bắc sông Hồng, Đông Anh cũ) → toàn cảnh Hà Nội → toà nhà dựng 3D (ảnh tn001)
@@ -288,39 +290,41 @@ Thông tin chỉ để tham khảo, không phải lời khuyên đầu tư. Bạ
     // Hải Bối (Đông Anh cũ) nay thuộc xã Vĩnh Thanh
     'https://thuviennhadat.vn/bat-dong-san/danh-sach-nha-o-xa-hoi-tai-dong-anh-giai-doan-2026-2030-31248.html',
   ],
-  // sec tạm — canh lại theo mốc câu sau khi tạo giọng
+  // B-roll màu broll-hn-*.mp4: cắt từ video flycam Hà Nội kênh gửi 07/12 (như tn001), làm chậm cho dài hơn đoạn ~0,5s
+  // sec = khoảng giữa 2 mốc kết thúc câu (clone --speed 1.05, 50.4s; dòng trống = +0,2s):
+  // 3.71 | 8.57 11.04 | 16.25 | 22.19 22.4 | 26.9 27.07 | 31.25 | 33.75 | 37.42 40.27 | 42.3 45.17 | 47.95 50.55 (đệm tới 51.0)
   segments: [
     {
       media: {kind: 'image', src: 'bds/tn003/phoi-canh-thap.jpg', credit: 'Phối cảnh minh hoạ · Ảnh: kênh gửi'},
-      sec: 8,
+      sec: 3.44,
       kinetic: 'Sáng 10/12 · xã Vĩnh Thanh\n# ==Khởi công==\nchủ đầu tư Vĩnh Thanh Invest',
     },
     {
       media: {kind: 'image', src: 'bds/tn003/cau-nhat-tan-dusk.jpg', credit: 'Cầu Nhật Tân · Quangpraha / PD'},
-      sec: 6,
+      sec: 5.21,
       kinetic: 'Gần 14 héc ta\n# ==6.257 tỷ đồng==\ntổng vốn đầu tư dự kiến',
       facts: [{label: 'THEO', value: 'BÁO LAO ĐỘNG'}],
     },
     {
       media: {kind: 'image', src: 'bds/tn003/noxh-my-phuoc.jpg', credit: 'Nhà ở xã hội Mỹ Phước · Ảnh minh hoạ · Lacviet222 / CC BY-SA 4.0'},
-      sec: 6,
+      sec: 6.15,
       kinetic: '1.820 căn nhà ở xã hội\n# ==+ 844 căn==\nnhà thương mại · trường học',
     },
     {
       media: {kind: 'image', src: 'bds/tn003/noxh-khoi-cong-flycam.jpg', credit: 'Ảnh minh hoạ · kênh gửi'},
-      sec: 5,
+      sec: 4.67,
       kinetic: 'Khởi công trước · toà số 2\n# ==604 căn==\n17 tầng · 1 tầng hầm',
       facts: [{label: 'CHO', value: 'KHOẢNG 1.564 NGƯỜI'}],
     },
-    {media: {kind: 'image', src: '', hint: 'B-roll flycam Hà Nội'}, sec: 5, kinetic: 'Hà Nội · 6 tháng cuối 2026\n# ==114 dự án==\nnhà ở xã hội khởi công'},
-    {media: {kind: 'image', src: '', hint: ''}, sec: 3, kinetic: '# Nhưng…\nkhởi công\n≠ sắp có nhà'},
+    {media: {kind: 'video', src: 'bds/tn003/broll-hn-towers.mp4', credit: 'Flycam Hà Nội · Video: kênh gửi'}, sec: 4.18, kinetic: 'Hà Nội · 6 tháng cuối 2026\n# ==114 dự án==\nnhà ở xã hội khởi công'},
+    {media: {kind: 'image', src: '', hint: ''}, sec: 2.5, kinetic: '# Nhưng…\nkhởi công\n≠ sắp có nhà'},
     {
       media: {kind: 'image', src: 'bds/tn003/dong-anh-le-huu-tuu.jpg', credit: 'Đường Lê Hữu Tựu, Đông Anh · Ảnh minh hoạ · Ltn12345 / CC BY-SA 4.0'},
-      sec: 8,
+      sec: 6.52,
       kinetic: 'Toà đầu tiên · quý II/2028\n# ==Toàn dự án==\nquý III/2030',
     },
-    {media: {kind: 'image', src: '', hint: 'B-roll flycam Hà Nội'}, sec: 5, kinetic: 'Khởi công tuần này\n# Chìa khoá nhà\n==ít nhất 1,5 năm nữa=='},
-    {media: {kind: 'image', src: '', hint: ''}, sec: 6, kinetic: 'Thông tin tham khảo\n# Không phải\n==lời khuyên đầu tư=='},
+    {media: {kind: 'video', src: 'bds/tn003/broll-hn-apartments.mp4', credit: 'Flycam Hà Nội · Video: kênh gửi'}, sec: 4.9, kinetic: 'Khởi công tuần này\n# Chìa khoá nhà\n==ít nhất 1,5 năm nữa=='},
+    {media: {kind: 'image', src: '', hint: ''}, sec: 5.83, kinetic: 'Thông tin tham khảo\n# Không phải\n==lời khuyên đầu tư=='},
   ],
 };
 
