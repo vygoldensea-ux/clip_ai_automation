@@ -1,0 +1,23 @@
+{
+  "name": "bds-tin-nong-voice",
+  "channel": "Vũ Trụ Bất Động Sản — mạch Tin nóng",
+  "savedAt": "2026-12-07",
+  "engine": "VieNeu-TTS (clone từ ref_audio)",
+  "language": "vi",
+  "source": "Video mẫu kênh gửi 07/12/2026 (tin metro, TikTok dọc 576×1024, 90s) — chỉ dùng làm mẫu giọng, không dùng hình / nội dung",
+  "analysis": {
+    "gender": "nam",
+    "f0_median_hz": 157,
+    "f0_spread_p10_p90_hz": 84,
+    "pace_peaks_per_sec": 4.38,
+    "music_bed": "có nhạc nền nhỏ (lúc nghỉ ~ -45 dB, lúc nói ~ -30 dB) — ref đã chọn đoạn liền mạch, highpass 70 Hz, chuẩn hoá -18 LUFS"
+  },
+  "preferred_ref_audio": "voice-presets/bds-tin-nong-voice/segments/ref-10_76-17_42.wav",
+  "alternate_ref_audio": ["voice-presets/bds-tin-nong-voice/segments/ref-05_52-10_20.wav"],
+  "compare_2026_12_07": {
+    "ref B 10,76–17,42s (chọn)": "F0 156 Hz · biên độ 72 Hz · 4,24 nhịp/s ở 1.0× · lệch phổ 1,2 dB",
+    "ref A 5,52–10,20s": "F0 152 Hz · biên độ 59 Hz · 4,10 nhịp/s · lệch phổ 0,2 dB",
+    "Minh Triết 1.2 (giọng có sẵn, bản trước)": "F0 152 Hz · 4,44 nhịp/s · lệch phổ 6,4 dB"
+  },
+  "command": "npm run voice:vieneu -- --episode tnXXX --ref voice-presets/bds-tin-nong-voice/segments/ref-10_76-17_42.wav --speed 1.05"
+}

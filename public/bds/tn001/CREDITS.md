@@ -35,4 +35,4 @@ Bản đồ vector mở đầu: như pt001 (`src/bds/maps/vn-map.ts` — geoBoun
 
 Ngày đăng dự kiến 08/12/2026. Nếu CBRE / Savills ra số quý IV trước ngày đăng → cập nhật.
 
-`voice.wav` = giọng tạo bằng VieNeu-TTS, giọng có sẵn **Minh Triết** (nam · miền Nam · phong cách tin tức), `--speed 1.2` — kênh chọn cho mạch Tin nóng (07/12/2026); có watermark AI mặc định của VieNeu.
+`voice.wav` = giọng tạo bằng VieNeu-TTS, **clone giọng nam dẫn tin** từ video mẫu kênh gửi 07/12/2026 (`voice-presets/bds-tin-nong-voice`, ref 10,76–17,42s), `--speed 1.05`; có watermark AI mặc định của VieNeu. Bản trước dùng giọng có sẵn Minh Triết 1.2.

@@ -16,12 +16,12 @@ export const tn001: Episode = {
   series: 'news',
   date: '08/12/2026',
   source: ['Nguồn: CBRE quý III/2026', 'qua Dân Trí, Tiền Phong'],
-  voice: 'bds/tn001/voice.wav', // VieNeu giọng có sẵn "Minh Triết" (nam · miền Nam · tin tức) — npm run voice:vieneu -- --episode tn001 --voice "Minh Triết" --speed 1.2 (kênh chọn 12/2026)
-  voiceSec: 52.0,
+  voice: 'bds/tn001/voice.wav', // VieNeu clone giọng nam dẫn tin (video mẫu kênh gửi 07/12) — npm run voice:vieneu -- --episode tn001 --ref voice-presets/bds-tin-nong-voice/segments/ref-10_76-17_42.wav --speed 1.05
+  voiceSec: 54.6,
   sfx: 'light', // bộ edit Phân tích: chỉ còn bay vào bản đồ, nhà dựng xong, logo màn kết, chuông chốt
   title: {
     headline: ['Giá chung cư cũ', 'Hà Nội, TP.HCM', 'về quanh 60 triệu/m²'],
-    sec: 8.4, // hết câu hook 7.74s + ~0,65s đọc tiêu đề — zoom bản đồ cần ≥ 7,6s
+    sec: 8.45, // hết câu hook 7.78s + ~0,65s đọc tiêu đề — zoom bản đồ cần ≥ 7,6s
     media: {kind: 'image', src: 'bds/tn001/hanoi-night-vertical.jpg', credit: 'Hà Nội lúc hoàng hôn, núi Ba Vì phía xa · Quangnlnhe182394 / CC0', focus: '50% 45%'},
   },
   // Mở đầu: bản đồ VN → ghim Hà Nội → toàn cảnh Hà Nội nở ra từ ghim → các toà căn hộ dựng 3D (nét vàng → ảnh thật)
@@ -87,48 +87,48 @@ export const tn001: Episode = {
     // Quý II/2026: lần đầu sau khoảng 4 năm giá thứ cấp Hà Nội giảm theo quý (không đưa vào voice)
     'https://cafebiz.vn/dien-bien-la-tren-thi-truong-can-ho-thu-cap-tai-ha-noi-176260708164922942.chn',
   ],
-  // sec = khoảng giữa 2 mốc kết thúc câu của voice (Minh Triết --speed 1.2, 52.0s):
-  // 1.48 5.97 7.74 | 14.83 | 18.76 | 19.7 21.83 23.41 | 24.53 29.08 31.02 | 35.21 | 38.64 42.24 | 43.85 46.5 | 49.26 50.99 52.08 (+0.6 đệm)
+  // sec = khoảng giữa 2 mốc kết thúc câu của voice (clone bds-tin-nong-voice --speed 1.05, 54.6s):
+  // 1.63 6.02 7.78 | 15.31 | 19.61 | 20.66 23.05 24.71 | 25.87 30.52 32.72 | 37.11 | 40.98 44.59 | 46.25 49.04 | 51.64 53.49 54.68 (+0.6 đệm)
   segments: [
     {
       media: {kind: 'image', src: 'bds/tn001/hoang-mai-apartments.jpg', credit: 'Minh hoạ · Vuong Tri Binh / CC BY-SA 4.0'},
-      sec: 6.43,
+      sec: 6.86,
       kinetic: 'Thứ cấp Hà Nội\n# ==khoảng 60 triệu/m²==\n−5% theo quý · −8% theo năm',
       facts: [{label: 'NGUỒN', value: 'CBRE QUÝ III/2026'}],
     },
     {
       media: {kind: 'image', src: 'bds/tn001/hcmc-panorama-2019.jpg', credit: 'TP.HCM lúc hoàng hôn · Ảnh minh hoạ · Lê Minh Phát / CC BY 2.0'},
-      sec: 3.93,
+      sec: 4.3,
       kinetic: 'Thứ cấp TP.HCM\n# ==khoảng 60 triệu/m²==\n−4% theo quý · gần đi ngang',
       doodle: 'circle',
     },
     {
       media: {kind: 'image', src: 'bds/tn001/le-grand-jardin.jpg', credit: 'Minh hoạ · Diaochanoi1 / CC BY-SA 4.0'},
-      sec: 4.65,
+      sec: 5.1,
       kinetic: 'Nhà mới mở bán\n# Hà Nội ==86 triệu==\nTP.HCM khoảng 75 triệu/m²',
       facts: [{label: 'HÀ NỘI', value: 'GIẢM 9% THEO QUÝ'}],
     },
     {
       media: {kind: 'image', src: 'bds/tn001/minh-khai-apartments.jpg', credit: 'Minh hoạ · Vuong Tri Binh / CC BY-SA 4.0'},
-      sec: 7.61,
+      sec: 8.01,
       kinetic: 'Quý III · Hà Nội bán được\n# ==3.900 căn==\n−66% so với cùng kỳ',
       facts: [{label: 'ÁP LỰC', value: 'LÃI VAY CAO'}],
       doodle: 'underline',
     },
-    {media: {kind: 'image', src: '', hint: ''}, sec: 4.19, kinetic: '# Nhưng…\ngiá ==bình quân== giảm\n≠ căn bạn nhắm rẻ đi'},
+    {media: {kind: 'image', src: '', hint: ''}, sec: 4.39, kinetic: '# Nhưng…\ngiá ==bình quân== giảm\n≠ căn bạn nhắm rẻ đi'},
     {
       media: {kind: 'image', src: 'bds/tn001/den-lu-evening.jpg', credit: 'Hồ Đền Lừ, Hà Nội · Ảnh minh hoạ · Vmosnokia31 / CC BY 4.0'},
-      sec: 7.03,
+      sec: 7.48,
       kinetic: 'Tuỳ dự án mở bán trong quý\n# Nội đô Hà Nội\nnhà mới ==khoảng 102 triệu/m²==',
       doodle: 'arrow',
     },
     {
       media: {kind: 'image', src: 'bds/tn001/q7-tan-hung.jpg', credit: 'Phường Tân Hưng (Quận 7 cũ), TP.HCM · Ảnh minh hoạ · trungydang / CC BY 3.0'},
-      sec: 4.26,
+      sec: 4.45,
       kinetic: 'Báo cáo ghi giảm\n# Giá hợp đồng\n==tự mặc cả==',
       doodle: 'circle',
     },
-    {media: {kind: 'image', src: '', hint: ''}, sec: 6.18, kinetic: 'Thông tin tham khảo\n# Không phải\n==lời khuyên đầu tư=='},
+    {media: {kind: 'image', src: '', hint: ''}, sec: 6.24, kinetic: 'Thông tin tham khảo\n# Không phải\n==lời khuyên đầu tư=='},
   ],
 };
 
