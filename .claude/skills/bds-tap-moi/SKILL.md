@@ -5,7 +5,7 @@ description: Làm một tập video mới cho kênh Vũ Trụ Bất Động Sả
 
 # Làm 1 tập kênh Vũ Trụ BĐS — quy trình đã chạy thật (ep001–ep003)
 
-> Mạch **Nhà của sao** → dùng lệnh `/nhacuasao` (skill `nhacuasao`, trọn bộ edit ep003). File này là quy trình chung cho mọi mạch.
+> Mạch **Nhà của sao** → dùng lệnh `/nhacuasao` (skill `nhacuasao`, trọn bộ edit ep003). Mạch **Phân tích nhà ở** → `/phantichnhao`. Mạch **Tin nóng BĐS** → `/tinnongbds` (trọn bộ edit tn001). File này là quy trình chung cho mọi mạch.
 
 Đọc trước: `CLAUDE.md` (phần đầu), `src/bds/CHANNEL.md`, `src/bds/STYLE-DAN-CHUYEN.md`.
 Tập mẫu: `ep002` (Messi) và `ep003` (Beckham) trong `src/bds/episodes/s1-nha-cua-sao.ts`, kèm `public/bds/ep00X/CREDITS.md`.

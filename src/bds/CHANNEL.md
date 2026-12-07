@@ -22,7 +22,7 @@ Chế độ `band`: nền đen, ảnh cạnh thẳng kẻ vàng mảnh trên/dư
 
 **Độ dài khuyến nghị:** tin nóng 35–50s · nhà của sao 45–60s · phân tích 45–90s.
 
-> **Lệnh nhanh:** `/nhacuasao <epXXX> <tên sao>` làm trọn 1 tập Nhà của sao theo bộ edit ep003 (`.claude/skills/nhacuasao/SKILL.md`). `/phantichnhao <ptXXX> <dự án>` làm trọn 1 tập Phân tích nhà ở theo bộ edit pt001 (`.claude/skills/phantichnhao/SKILL.md`). Kiểm tra sau render: `python3 scripts/bds-check.py <ep> --title-sec <s>`.
+> **Lệnh nhanh:** `/nhacuasao <epXXX> <tên sao>` làm trọn 1 tập Nhà của sao theo bộ edit ep003 (`.claude/skills/nhacuasao/SKILL.md`). `/phantichnhao <ptXXX> <dự án>` làm trọn 1 tập Phân tích nhà ở theo bộ edit pt001 (`.claude/skills/phantichnhao/SKILL.md`). `/tinnongbds <tnXXX> [chủ đề]` làm trọn 1 tập Tin nóng BĐS theo bộ edit tn001 (`.claude/skills/tinnongbds/SKILL.md`). Kiểm tra sau render: `python3 scripts/bds-check.py <ep> --title-sec <s>`.
 
 ### Safe zone TikTok (12/2026) — BẮT BUỘC
 

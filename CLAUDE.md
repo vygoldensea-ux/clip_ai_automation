@@ -6,6 +6,7 @@ Mọi video bất động sản (tin nóng, phân tích nhà ở, nhà của sao
 
 - **Làm nhanh 1 tập Nhà của sao:** gõ `/nhacuasao <epXXX> <tên sao> [dàn ý]` (skill `.claude/skills/nhacuasao/`) — trọn bộ edit như ep003.
 - **Làm nhanh 1 tập Phân tích nhà ở:** gõ `/phantichnhao <ptXXX> <tên dự án> [ghi chú]` (skill `.claude/skills/phantichnhao/`) — trọn bộ edit như pt001 (zoom bản đồ vector → dự án → 3D; đặc điểm · tiện ích · môi trường sống).
+- **Làm nhanh 1 tập Tin nóng BĐS:** gõ `/tinnongbds <tnXXX> [chủ đề / link báo]` (skill `.claude/skills/tinnongbds/`) — trọn bộ edit như tn001 (tự tra tin mới nhất nếu không nêu chủ đề; bộ edit Phân tích + B-roll flycam giữ màu; giọng nam dẫn tin clone).
 - **Template:** composition `Bds-<id>` = `src/bds/BdsReel.tsx` (tông **đen · trắng · vàng**, cạnh thẳng — KHÔNG còn giấy xé; ảnh bìa 0,2s `cover`; Nhà của sao mở đầu **mô hình 3D** `hook3d`; Phân tích dạng **kinetic** nền sáng `kinetic`; logo ảnh VINIVERS nền trong suốt, font Goldman). **KHÔNG tự dựng layout / component mới.**
 - **Mỗi tập = 1 file dữ liệu** trong `src/bds/episodes/` (xem `s1-nha-cua-sao.ts`), thêm vào `EPISODES` trong `src/bds/episodes/index.ts`.
 - **Quy trình + checklist:** `src/bds/CHANNEL.md` · **Cách viết hook / dẫn / nhấn nhá:** `src/bds/STYLE-DAN-CHUYEN.md`
