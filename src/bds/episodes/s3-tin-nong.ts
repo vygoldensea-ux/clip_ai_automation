@@ -50,7 +50,7 @@ export const tn001: Episode = {
   cover: {
     media: {kind: 'image', src: 'bds/tn001/hanoi-skyline-ba-vi.jpg', focus: '62% 50%'},
     big: '60',
-    over: ['TRIỆU', 'MỖI M²'],
+    over: ['TRIỆU', '/ M²'],
     kicker: 'Giá căn hộ thứ cấp · CBRE quý III',
     name: 'Hà Nội · TP.HCM',
     place: 'Việt Nam',
